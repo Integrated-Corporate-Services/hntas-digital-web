@@ -106,22 +106,47 @@ namespace HNTAS.Web.UI.Services.Core
 
         public async Task<HeatNetworkResponse> AddHeatNetwork(HeatNetwork heatNetwork)
         {
-            // Implementation for adding a heat network
-            // _logger.LogInformation("Adding heat network: {HeatNetworkName}", heatNetwork.Name);
             try
             {
-                var response = await _heatNetworksApi.ApiHeatNetworksAddHeatNetworkPostAsync(heatNetwork);
+                _logger.LogInformation(
+                    "Creating heat network. Name={Name}, OrgId={OrgId}, UserId={UserId}",
+                    heatNetwork.Name,
+                    heatNetwork.OrgId,
+                    heatNetwork.CreatedBy);
+
+                var response = await _heatNetworksApi
+                    .ApiHeatNetworksAddHeatNetworkPostAsync(heatNetwork);
 
                 if (response.IsCreated)
                 {
-                    //_logger.LogInformation("Heat network created successfully with ID: {Id}", heatNetwork.Id);
-                    return response.Created();
+                    var createdHeatNetwork = response.Created();
+
+                    _logger.LogInformation(
+                        "Heat network created successfully. HnId={HnId}, Name={Name}",
+                        createdHeatNetwork.HnId,
+                        createdHeatNetwork.Name);
+
+                    return createdHeatNetwork;
                 }
-                throw new Exception($"Failed to add heat network with status code: {response.StatusCode}");
+
+                _logger.LogError(
+                    "Failed to create heat network. StatusCode={StatusCode}, Name={Name}, OrgId={OrgId}",
+                    response.StatusCode,
+                    heatNetwork.Name,
+                    heatNetwork.OrgId);
+
+                throw new Exception(
+                    $"Failed to add heat network with status code: {response.StatusCode}");
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error submitting heat network answers.");
+                _logger.LogError(
+                    ex,
+                    "Error creating heat network. Name={Name}, OrgId={OrgId}, UserId={UserId}",
+                    heatNetwork.Name,
+                    heatNetwork.OrgId,
+                    heatNetwork.CreatedBy);
+
                 throw;
             }
         }
