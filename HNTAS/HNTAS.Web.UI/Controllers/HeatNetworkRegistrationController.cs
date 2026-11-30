@@ -1200,28 +1200,58 @@ namespace HNTAS.Web.UI.Controllers
                 MainEnergyCentreStatus = mainEnergyCentreStatus
             };
 
-            HeatNetworkResponse heatNetworkResponse;
+            _logger.LogInformation("Submitting heat network registration. UserId={UserId}, OrgId={OrgId}", userId, orgId);
 
-            heatNetworkResponse = await _heatNetworkService.AddHeatNetwork(model);            
-
-            if (heatNetworkResponse?.HnId != null)
+            try
             {
-                await _organisationService.UpdateOrgHeatNetworkId(orgId, userId, heatNetworkResponse.HnId);
+                var heatNetworkResponse = await _heatNetworkService.AddHeatNetwork(model);
+
+                if (heatNetworkResponse?.HnId == null)
+                {
+                    _logger.LogError(
+                        "Heat network creation returned no HnId. UserId={UserId}, OrgId={OrgId}",
+                        userId,
+                        orgId);
+
+                    TempData["ErrorMessage"] = "An error occurred while submitting your heat network details. Please try again later";
+                    return View("HeatNetworkRegistration/CheckYourAnswers", viewModel);
+                }
+
+                _logger.LogInformation(
+                    "Heat network created successfully. HnId={HnId}, Name={Name}",
+                    heatNetworkResponse.HnId,
+                    heatNetworkResponse.Name);
+
+                await _organisationService.UpdateOrgHeatNetworkId(
+                    orgId,
+                    userId,
+                    heatNetworkResponse.HnId);
+
                 TempData["Confirmation_HN_Id"] = heatNetworkResponse.HnId;
                 TempData["HNName"] = heatNetworkResponse.Name;
                 TempData["AdditionalDescription"] = heatNetworkResponse.AdditionalDescription;
                 // safe to save HnId in session at this point as it maybe used for redirection to add hn details after registration
                 _sessionHelper.SaveToSession<string>(HttpContext, SessionKeys.HnId, heatNetworkResponse.HnId);
                 _sessionHelper.SaveToSession<string>(HttpContext, SessionKeys.HnName, heatNetworkResponse.Name);
+
+
+                _logger.LogInformation("Heat network registration completed. HnId={HnId}", heatNetworkResponse.HnId);
+
+                _sessionHelper.ClearAllHNRegistrationFlowRelatedSessionData(HttpContext);
+                _sessionHelper.SetIsCheckAnswerFlow(HttpContext, false);
+                return RedirectToAction("HeatNetworkRegistrationComplete");
             }
-            else
+            catch (Exception ex)
             {
+                _logger.LogError(
+                    ex,
+                    "Error creating heat network. UserId={UserId}, OrgId={OrgId}",
+                    userId,
+                    orgId);
+
                 TempData["ErrorMessage"] = "An error occurred while submitting your heat network details. Please try again later";
                 return View("HeatNetworkRegistration/CheckYourAnswers", viewModel);
             }
-            _sessionHelper.ClearAllHNRegistrationFlowRelatedSessionData(HttpContext);
-            _sessionHelper.SetIsCheckAnswerFlow(HttpContext, false);            
-            return RedirectToAction("HeatNetworkRegistrationComplete");
         }
 
         [HttpGet]
