@@ -7864,12 +7864,14 @@ components:
           heatNetworkIds:
           - heatNetworkIds
           - heatNetworkIds
+          companyHouseNumber: companyHouseNumber
         - organisationName: organisationName
           organisationId: organisationId
           userEmailId: userEmailId
           heatNetworkIds:
           - heatNetworkIds
           - heatNetworkIds
+          companyHouseNumber: companyHouseNumber
         errors:
         - errors
         - errors
@@ -10023,6 +10025,7 @@ components:
         heatNetworkIds:
         - heatNetworkIds
         - heatNetworkIds
+        companyHouseNumber: companyHouseNumber
       properties:
         heatNetworkIds:
           items:
@@ -10031,6 +10034,8 @@ components:
         organisationId:
           type: string
         organisationName:
+          type: string
+        companyHouseNumber:
           type: string
         userEmailId:
           type: string
