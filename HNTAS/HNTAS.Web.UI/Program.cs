@@ -286,7 +286,7 @@ builder.Services.AddSingleton<ImportApiEvents>();
 builder.Services.AddHttpClient<IImportApi, ImportApi>(client =>
 {
     client.BaseAddress = new Uri(coreApiBaseUrl);
-    client.DefaultRequestHeaders.Add("Accept", "text/plain");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
 builder.Services.AddSingleton<SuperUserApiEvents>();

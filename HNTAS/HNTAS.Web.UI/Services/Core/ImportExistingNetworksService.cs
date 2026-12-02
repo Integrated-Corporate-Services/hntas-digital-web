@@ -16,11 +16,11 @@ namespace HNTAS.Web.UI.Services.Core
             _logger = logger;
         }
 
-        public async Task<ImportResult> ImportCsv(string stream)
+        public async Task<ImportResult> ImportCsv(List<OfgemImportData> ofgemDataList)
         {
             try
             {                
-                var response = await _importApi.ApiImportUploadCsvPostAsync(stream);
+                var response = await _importApi.ApiImportUploadCsvPostAsync(ofgemDataList);
 
                 if (!response.IsOk)
                 {

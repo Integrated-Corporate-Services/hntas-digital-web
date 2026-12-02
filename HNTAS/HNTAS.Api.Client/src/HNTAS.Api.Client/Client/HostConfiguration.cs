@@ -183,6 +183,7 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new NullableOfUserStatusJsonConverter());
             _jsonOptions.Converters.Add(new NullableOfUserStatusNullableJsonConverter());
             _jsonOptions.Converters.Add(new OfgemDataModelForNotificationJsonConverter());
+            _jsonOptions.Converters.Add(new OfgemImportDataJsonConverter());
             _jsonOptions.Converters.Add(new OrgDetailsJsonConverter());
             _jsonOptions.Converters.Add(new OrganisationJsonConverter());
             _jsonOptions.Converters.Add(new OrganisationRequestJsonConverter());

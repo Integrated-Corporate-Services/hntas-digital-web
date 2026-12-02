@@ -4,6 +4,6 @@ namespace HNTAS.Web.UI.Services.Core
 {
     public interface IImportExistingNetworksService
     {
-        Task<ImportResult> ImportCsv(string stream);
+        Task<ImportResult> ImportCsv(List<OfgemImportData> ofgemDataList);
     }
 }

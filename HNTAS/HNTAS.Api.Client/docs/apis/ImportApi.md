@@ -8,7 +8,7 @@ All URIs are relative to *https://localhost:7117*
 
 <a id="apiimportuploadcsvpost"></a>
 # **ApiImportUploadCsvPost**
-> ImportResult ApiImportUploadCsvPost (string fileContent = null)
+> ImportResult ApiImportUploadCsvPost (List<OfgemImportData> ofgemImportData)
 
 
 
@@ -17,7 +17,7 @@ All URIs are relative to *https://localhost:7117*
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **fileContent** | **string** |  | [optional]  |
+| **ofgemImportData** | [**List&lt;OfgemImportData&gt;**](OfgemImportData.md) |  |  |
 
 ### Return type
 
@@ -29,7 +29,7 @@ All URIs are relative to *https://localhost:7117*
 
 ### HTTP request headers
 
- - **Content-Type**: Not defined
+ - **Content-Type**: application/json, application/*+json
  - **Accept**: text/plain, application/json, text/json
 
 
