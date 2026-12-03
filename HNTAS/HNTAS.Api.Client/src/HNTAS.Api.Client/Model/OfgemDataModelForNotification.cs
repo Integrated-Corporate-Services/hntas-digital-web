@@ -36,13 +36,15 @@ namespace HNTAS.Api.Client.Model
         /// <param name="heatNetworkIds">heatNetworkIds</param>
         /// <param name="organisationId">organisationId</param>
         /// <param name="organisationName">organisationName</param>
+        /// <param name="companyHouseNumber">companyHouseNumber</param>
         /// <param name="userEmailId">userEmailId</param>
         [JsonConstructor]
-        public OfgemDataModelForNotification(Option<List<string>?> heatNetworkIds = default, Option<string?> organisationId = default, Option<string?> organisationName = default, Option<string?> userEmailId = default)
+        public OfgemDataModelForNotification(Option<List<string>?> heatNetworkIds = default, Option<string?> organisationId = default, Option<string?> organisationName = default, Option<string?> companyHouseNumber = default, Option<string?> userEmailId = default)
         {
             HeatNetworkIdsOption = heatNetworkIds;
             OrganisationIdOption = organisationId;
             OrganisationNameOption = organisationName;
+            CompanyHouseNumberOption = companyHouseNumber;
             UserEmailIdOption = userEmailId;
             OnCreated();
         }
@@ -89,6 +91,19 @@ namespace HNTAS.Api.Client.Model
         public string? OrganisationName { get { return this.OrganisationNameOption; } set { this.OrganisationNameOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of CompanyHouseNumber
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<string?> CompanyHouseNumberOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets CompanyHouseNumber
+        /// </summary>
+        [JsonPropertyName("companyHouseNumber")]
+        public string? CompanyHouseNumber { get { return this.CompanyHouseNumberOption; } set { this.CompanyHouseNumberOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of UserEmailId
         /// </summary>
         [JsonIgnore]
@@ -112,6 +127,7 @@ namespace HNTAS.Api.Client.Model
             sb.Append("  HeatNetworkIds: ").Append(HeatNetworkIds).Append("\n");
             sb.Append("  OrganisationId: ").Append(OrganisationId).Append("\n");
             sb.Append("  OrganisationName: ").Append(OrganisationName).Append("\n");
+            sb.Append("  CompanyHouseNumber: ").Append(CompanyHouseNumber).Append("\n");
             sb.Append("  UserEmailId: ").Append(UserEmailId).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -153,6 +169,7 @@ namespace HNTAS.Api.Client.Model
             Option<List<string>?> heatNetworkIds = default;
             Option<string?> organisationId = default;
             Option<string?> organisationName = default;
+            Option<string?> companyHouseNumber = default;
             Option<string?> userEmailId = default;
 
             while (utf8JsonReader.Read())
@@ -179,6 +196,9 @@ namespace HNTAS.Api.Client.Model
                         case "organisationName":
                             organisationName = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
+                        case "companyHouseNumber":
+                            companyHouseNumber = new Option<string?>(utf8JsonReader.GetString()!);
+                            break;
                         case "userEmailId":
                             userEmailId = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -197,10 +217,13 @@ namespace HNTAS.Api.Client.Model
             if (organisationName.IsSet && organisationName.Value == null)
                 throw new ArgumentNullException(nameof(organisationName), "Property is not nullable for class OfgemDataModelForNotification.");
 
+            if (companyHouseNumber.IsSet && companyHouseNumber.Value == null)
+                throw new ArgumentNullException(nameof(companyHouseNumber), "Property is not nullable for class OfgemDataModelForNotification.");
+
             if (userEmailId.IsSet && userEmailId.Value == null)
                 throw new ArgumentNullException(nameof(userEmailId), "Property is not nullable for class OfgemDataModelForNotification.");
 
-            return new OfgemDataModelForNotification(heatNetworkIds, organisationId, organisationName, userEmailId);
+            return new OfgemDataModelForNotification(heatNetworkIds, organisationId, organisationName, companyHouseNumber, userEmailId);
         }
 
         /// <summary>
@@ -236,6 +259,9 @@ namespace HNTAS.Api.Client.Model
             if (ofgemDataModelForNotification.OrganisationNameOption.IsSet && ofgemDataModelForNotification.OrganisationName == null)
                 throw new ArgumentNullException(nameof(ofgemDataModelForNotification.OrganisationName), "Property is required for class OfgemDataModelForNotification.");
 
+            if (ofgemDataModelForNotification.CompanyHouseNumberOption.IsSet && ofgemDataModelForNotification.CompanyHouseNumber == null)
+                throw new ArgumentNullException(nameof(ofgemDataModelForNotification.CompanyHouseNumber), "Property is required for class OfgemDataModelForNotification.");
+
             if (ofgemDataModelForNotification.UserEmailIdOption.IsSet && ofgemDataModelForNotification.UserEmailId == null)
                 throw new ArgumentNullException(nameof(ofgemDataModelForNotification.UserEmailId), "Property is required for class OfgemDataModelForNotification.");
 
@@ -249,6 +275,9 @@ namespace HNTAS.Api.Client.Model
 
             if (ofgemDataModelForNotification.OrganisationNameOption.IsSet)
                 writer.WriteString("organisationName", ofgemDataModelForNotification.OrganisationName);
+
+            if (ofgemDataModelForNotification.CompanyHouseNumberOption.IsSet)
+                writer.WriteString("companyHouseNumber", ofgemDataModelForNotification.CompanyHouseNumber);
 
             if (ofgemDataModelForNotification.UserEmailIdOption.IsSet)
                 writer.WriteString("userEmailId", ofgemDataModelForNotification.UserEmailId);
