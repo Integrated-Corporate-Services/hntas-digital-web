@@ -51,7 +51,11 @@
                                 var fetched = await _userService.GetUserById(userId);
                                 hasOrg = fetched!.Roles!.Contains(HNTAS.Api.Client.Model.UserRole.ResponsibleParty) ? !string.IsNullOrWhiteSpace(fetched.OrgId) : !string.IsNullOrWhiteSpace(fetched.ActiveContributingOrgId);
 
-                                unreadNotifications = await _notificationHistoryService.GetUnreadNotificationCount(userId, fetched.Roles!.FirstOrDefault());
+                                var role = fetched.Roles?.FirstOrDefault();
+                                if (role.HasValue)
+                                {
+                                        unreadNotifications = await _notificationHistoryService.GetUnreadNotificationCount(userId, role.Value);
+                                }
                         }
                         catch
                         {
