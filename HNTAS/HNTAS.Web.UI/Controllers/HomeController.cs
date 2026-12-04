@@ -1,5 +1,5 @@
-﻿using DocumentFormat.OpenXml.Spreadsheet;
-using HNTAS.Api.Client.Model;
+﻿using HNTAS.Api.Client.Model;
+using HNTAS.Web.UI.Authorization;
 using HNTAS.Web.UI.Extensions;
 using HNTAS.Web.UI.Helpers;
 using HNTAS.Web.UI.Models;
@@ -17,18 +17,21 @@ public class HomeController : Controller
     private readonly ISessionHelper _sessionHelper;
     private readonly IInvitationService _invitationService;
     private readonly IConfiguration _configuration;
+    private readonly IRoleService _roleService;
 
     public HomeController(IUserService iUserService,
         ILogger<HomeController> logger,
         ISessionHelper sessionHelper,
         IInvitationService invitationService,
-        IConfiguration configuration)
+        IConfiguration configuration,
+        IRoleService roleService)
     {
         _iUserService = iUserService;
         _logger = logger;
         _sessionHelper = sessionHelper;
         _invitationService = invitationService;
         _configuration = configuration;
+        _roleService = roleService;
     }
 
     [Authorize]
@@ -36,12 +39,13 @@ public class HomeController : Controller
     {
         var email = User.FindFirstValue("email");
         var oneLoginId = User.GetOneLoginId(_logger);
+
+        //clear cache for user roles to ensure we always get the latest roles from the DB
+        _roleService.ClearRoleCache(oneLoginId);
+
         var isSuperUserEnabled = _configuration.GetValue<bool>("SuperUserLogin:Enabled");
 
         var isSuperUser = isSuperUserEnabled && await _iUserService.IsSuperUser(email);
-
-        
-
 
         if (isSuperUser)
         {
@@ -81,8 +85,14 @@ public class HomeController : Controller
             return BadRequest();
         }
 
-        //check for invitation flow
-        var invitationId = User.FindFirst("hntas.invitationId")?.Value;
+        // Get the invitation ID from session for authenticated users.
+        // Fall back to the claim for users returning from the One Login authentication flow.
+        var invitationId = HttpContext.Session.GetString(SessionKeys.InvitationId)?.Trim('"');
+
+        if (string.IsNullOrWhiteSpace(invitationId))
+        {
+            invitationId = User.FindFirst("hntas.invitationId")?.Value;
+        }
 
 
         try
@@ -111,6 +121,9 @@ public class HomeController : Controller
                         _logger.LogError("API returned no valid user object after accepting invitation.");
                         return BadRequest();
                     }
+
+                    // Clear the invitation ID from session after successful acceptance.
+                    _sessionHelper.ClearFromSession(HttpContext, SessionKeys.InvitationId);
 
                     _logger.LogInformation($"Invitation updated successfully for the invitationId: {invitationId}");
 
