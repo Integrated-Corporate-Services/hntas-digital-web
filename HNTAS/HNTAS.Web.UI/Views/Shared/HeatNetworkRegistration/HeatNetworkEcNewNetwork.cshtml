@@ -11,11 +11,12 @@
     var hasRadioError = ViewData.ModelState[nameof(Model.EnergyCentreOption)]?.Errors.Count > 0;
     var hasMainEnergyCentreNameError = ViewData.ModelState[nameof(Model.MainEnergyCentreName)]?.Errors.Count > 0;
     var showMainEnergyCentreName = firstOption != null && Model.EnergyCentreOption == firstOption.OptValue;
+    string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <form asp-controller="@ViewBag.ControllerName" asp-action="@ViewBag.PostMethod" method="post" novalidate>
+        <form asp-controller="@controllerName" asp-action="@ViewBag.PostMethod" method="post" novalidate>
             @Html.AntiForgeryToken()
 
             <span class="govuk-caption-l">Add a heat network</span>

@@ -9,6 +9,7 @@
     {
         ViewData["Title"] = "Error: " + ViewData["Title"];
     }
+    string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 
 
@@ -73,7 +74,7 @@
             Enter 0 if none apply for each connection type.
         </p>
 
-        <form asp-action="SaveHeatNetworkConnections" method="post" novalidate>
+        <form asp-controller="@controllerName" asp-action="SaveHeatNetworkConnections" method="post" novalidate>
             @Html.AntiForgeryToken()
 
             @* Preserve hidden flags across form posts *@

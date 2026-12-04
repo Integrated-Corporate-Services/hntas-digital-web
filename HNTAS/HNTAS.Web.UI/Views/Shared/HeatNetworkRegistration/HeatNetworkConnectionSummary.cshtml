@@ -4,6 +4,7 @@
 
 @{
     ViewData["Title"] = "Heat network connection summary – Certify your heat networks with the Heat Network Technical Assurance Scheme (HNTAS)";
+    string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 
 <div class="govuk-grid-row">
@@ -22,7 +23,7 @@
                     <h2 class="govuk-summary-card__title">Connections</h2>
                     <ul class="govuk-summary-card__actions">
                         <li class="govuk-summary-card__action">
-                            <a class="govuk-link" asp-action="@ViewBag.ChangeAction">
+                            <a class="govuk-link" asp-controller="@controllerName" asp-action="@ViewBag.ChangeAction">
                                 Change<span class="govuk-visually-hidden"> existing connections</span>
                             </a>
                         </li>
@@ -82,7 +83,7 @@
                     <h2 class="govuk-summary-card__title">Connections</h2>
                     <ul class="govuk-summary-card__actions">
                         <li class="govuk-summary-card__action">
-                            <a class="govuk-link" asp-action="@ViewBag.ChangeAction">
+                            <a class="govuk-link" asp-controller="@controllerName" asp-action="@ViewBag.ChangeAction">
                                 Change<span class="govuk-visually-hidden"> new connections</span>
                             </a>
                         </li>
@@ -147,7 +148,7 @@
             </div>
         }
 
-        <form asp-action="SaveHeatNetworkConnectionSummary" method="post">
+        <form asp-controller="@controllerName" asp-action="SaveHeatNetworkConnectionSummary" method="post">
             @Html.AntiForgeryToken()
             <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
         </form>
