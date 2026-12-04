@@ -47,6 +47,7 @@ namespace HNTAS.Api.Client.Model
         /// <param name="status">status</param>
         /// <param name="roles">roles</param>
         /// <param name="hnRoleMappings">hnRoleMappings</param>
+        /// <param name="roleMappings">roleMappings</param>
         /// <param name="organisation">organisation</param>
         /// <param name="heatNetworks">heatNetworks</param>
         /// <param name="contributingOrganisations">contributingOrganisations</param>
@@ -54,7 +55,7 @@ namespace HNTAS.Api.Client.Model
         /// <param name="invitedRoles">invitedRoles</param>
         /// <param name="workingOrgName">workingOrgName</param>
         [JsonConstructor]
-        public UserDetailsResponse(Option<string?> id = default, Option<string?> oneLoginId = default, Option<string?> emailId = default, Option<string?> firstName = default, Option<string?> lastName = default, Option<string?> fullName = default, Option<string?> jobTitle = default, Option<NullableOfPreferredContactType?> preferredContactType = default, Option<string?> landlineNumber = default, Option<string?> contactNumberExtension = default, Option<string?> mobileNumber = default, Option<UserStatus?> status = default, Option<List<UserRole>?> roles = default, Option<List<HnRoleMappingsUserResult>?> hnRoleMappings = default, Option<OrganisationResponse?> organisation = default, Option<List<HeatNetworkUserResponse>?> heatNetworks = default, Option<List<string>?> contributingOrganisations = default, Option<string?> activeContributingOrgId = default, Option<List<ContributorRole>?> invitedRoles = default, Option<string?> workingOrgName = default)
+        public UserDetailsResponse(Option<string?> id = default, Option<string?> oneLoginId = default, Option<string?> emailId = default, Option<string?> firstName = default, Option<string?> lastName = default, Option<string?> fullName = default, Option<string?> jobTitle = default, Option<NullableOfPreferredContactType?> preferredContactType = default, Option<string?> landlineNumber = default, Option<string?> contactNumberExtension = default, Option<string?> mobileNumber = default, Option<UserStatus?> status = default, Option<List<UserRole>?> roles = default, Option<List<HnRoleMappingsUserResult>?> hnRoleMappings = default, Option<List<RoleMappingsUserResult>?> roleMappings = default, Option<OrganisationResponse?> organisation = default, Option<List<HeatNetworkUserResponse>?> heatNetworks = default, Option<List<string>?> contributingOrganisations = default, Option<string?> activeContributingOrgId = default, Option<List<ContributorRole>?> invitedRoles = default, Option<string?> workingOrgName = default)
         {
             IdOption = id;
             OneLoginIdOption = oneLoginId;
@@ -70,6 +71,7 @@ namespace HNTAS.Api.Client.Model
             StatusOption = status;
             RolesOption = roles;
             HnRoleMappingsOption = hnRoleMappings;
+            RoleMappingsOption = roleMappings;
             OrganisationOption = organisation;
             HeatNetworksOption = heatNetworks;
             ContributingOrganisationsOption = contributingOrganisations;
@@ -264,6 +266,19 @@ namespace HNTAS.Api.Client.Model
         public List<HnRoleMappingsUserResult>? HnRoleMappings { get { return this.HnRoleMappingsOption; } set { this.HnRoleMappingsOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of RoleMappings
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<List<RoleMappingsUserResult>?> RoleMappingsOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets RoleMappings
+        /// </summary>
+        [JsonPropertyName("roleMappings")]
+        public List<RoleMappingsUserResult>? RoleMappings { get { return this.RoleMappingsOption; } set { this.RoleMappingsOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of Organisation
         /// </summary>
         [JsonIgnore]
@@ -363,6 +378,7 @@ namespace HNTAS.Api.Client.Model
             sb.Append("  Status: ").Append(Status).Append("\n");
             sb.Append("  Roles: ").Append(Roles).Append("\n");
             sb.Append("  HnRoleMappings: ").Append(HnRoleMappings).Append("\n");
+            sb.Append("  RoleMappings: ").Append(RoleMappings).Append("\n");
             sb.Append("  Organisation: ").Append(Organisation).Append("\n");
             sb.Append("  HeatNetworks: ").Append(HeatNetworks).Append("\n");
             sb.Append("  ContributingOrganisations: ").Append(ContributingOrganisations).Append("\n");
@@ -420,6 +436,7 @@ namespace HNTAS.Api.Client.Model
             Option<UserStatus?> status = default;
             Option<List<UserRole>?> roles = default;
             Option<List<HnRoleMappingsUserResult>?> hnRoleMappings = default;
+            Option<List<RoleMappingsUserResult>?> roleMappings = default;
             Option<OrganisationResponse?> organisation = default;
             Option<List<HeatNetworkUserResponse>?> heatNetworks = default;
             Option<List<string>?> contributingOrganisations = default;
@@ -488,6 +505,9 @@ namespace HNTAS.Api.Client.Model
                         case "hnRoleMappings":
                             hnRoleMappings = new Option<List<HnRoleMappingsUserResult>?>(JsonSerializer.Deserialize<List<HnRoleMappingsUserResult>>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "roleMappings":
+                            roleMappings = new Option<List<RoleMappingsUserResult>?>(JsonSerializer.Deserialize<List<RoleMappingsUserResult>>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         case "organisation":
                             organisation = new Option<OrganisationResponse?>(JsonSerializer.Deserialize<OrganisationResponse>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
@@ -524,7 +544,7 @@ namespace HNTAS.Api.Client.Model
             if (status.IsSet && status.Value == null)
                 throw new ArgumentNullException(nameof(status), "Property is not nullable for class UserDetailsResponse.");
 
-            return new UserDetailsResponse(id, oneLoginId, emailId, firstName, lastName, fullName, jobTitle, preferredContactType, landlineNumber, contactNumberExtension, mobileNumber, status, roles, hnRoleMappings, organisation, heatNetworks, contributingOrganisations, activeContributingOrgId, invitedRoles, workingOrgName);
+            return new UserDetailsResponse(id, oneLoginId, emailId, firstName, lastName, fullName, jobTitle, preferredContactType, landlineNumber, contactNumberExtension, mobileNumber, status, roles, hnRoleMappings, roleMappings, organisation, heatNetworks, contributingOrganisations, activeContributingOrgId, invitedRoles, workingOrgName);
         }
 
         /// <summary>
@@ -640,6 +660,14 @@ namespace HNTAS.Api.Client.Model
                 }
                 else
                     writer.WriteNull("hnRoleMappings");
+            if (userDetailsResponse.RoleMappingsOption.IsSet)
+                if (userDetailsResponse.RoleMappingsOption.Value != null)
+                {
+                    writer.WritePropertyName("roleMappings");
+                    JsonSerializer.Serialize(writer, userDetailsResponse.RoleMappings, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("roleMappings");
             if (userDetailsResponse.OrganisationOption.IsSet)
                 if (userDetailsResponse.OrganisationOption.Value != null)
                 {

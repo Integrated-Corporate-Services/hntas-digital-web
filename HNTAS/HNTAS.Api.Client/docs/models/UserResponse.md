@@ -18,6 +18,7 @@ Name | Type | Description | Notes
 **OrgId** | **string** |  | [optional] 
 **WorkingOrgName** | **string** |  | [optional] 
 **Roles** | [**List&lt;UserRole&gt;**](UserRole.md) |  | [optional] 
+**RoleMappings** | [**List&lt;RoleMapping&gt;**](RoleMapping.md) |  | [optional] 
 **Status** | **UserStatus** |  | [optional] 
 **HnRoleMappings** | [**List&lt;HnRoleMapping&gt;**](HnRoleMapping.md) |  | [optional] 
 **ContributingOrganisations** | **List&lt;string&gt;** |  | [optional] 

@@ -23,6 +23,8 @@ namespace HNTAS.Web.UI.Authorization
 
             if (oneloginId == null) return;
 
+            //_roleService.ClearRoleCache(oneloginId);
+
             // Get roles from your "Single Source of Truth" (the DB)
             var userRoles = await _roleService.GetRolesAsync(oneloginId);
 

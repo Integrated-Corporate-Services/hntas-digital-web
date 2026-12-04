@@ -7655,6 +7655,20 @@ components:
           nullable: true
           type: string
       type: object
+    HeatNetworkSummaryResponse:
+      example:
+        hnId: hnId
+        name: name
+        orgId: orgId
+      properties:
+        hnId:
+          type: string
+        name:
+          type: string
+        orgId:
+          nullable: true
+          type: string
+      type: object
     HeatNetworkType:
       enum:
       - Unset
@@ -10542,6 +10556,41 @@ components:
       - HNTAS
       - OFGEM
       type: string
+    RoleMapping:
+      example:
+        hnId: hnId
+        role: ResponsibleParty
+        orgId: orgId
+      properties:
+        orgId:
+          type: string
+        hnId:
+          nullable: true
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+      type: object
+    RoleMappingsUserResult:
+      example:
+        role: role
+        heatNetworks:
+        - hnId: hnId
+          name: name
+          orgId: orgId
+        - hnId: hnId
+          name: name
+          orgId: orgId
+        orgId: orgId
+      properties:
+        orgId:
+          type: string
+        heatNetworks:
+          items:
+            $ref: "#/components/schemas/HeatNetworkSummaryResponse"
+          type: array
+        role:
+          type: string
+      type: object
     SendInvitationEmailRequest:
       example:
         token: token
@@ -11246,9 +11295,16 @@ components:
         mobileNumber: mobileNumber
         jobTitle: jobTitle
         roles:
-        - ResponsibleParty
-        - ResponsibleParty
+        - null
+        - null
         oneLoginId: oneLoginId
+        roleMappings:
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
         emailId: emailId
         landlineNumber: landlineNumber
         contributingOrganisations:
@@ -11300,6 +11356,11 @@ components:
         contactNumberExtension:
           nullable: true
           type: string
+        roleMappings:
+          items:
+            $ref: "#/components/schemas/RoleMapping"
+          nullable: true
+          type: array
         roles:
           items:
             $ref: "#/components/schemas/UserRole"
@@ -11377,6 +11438,25 @@ components:
         - ResponsibleParty
         oneLoginId: oneLoginId
         fullName: fullName
+        roleMappings:
+        - role: role
+          heatNetworks:
+          - hnId: hnId
+            name: name
+            orgId: orgId
+          - hnId: hnId
+            name: name
+            orgId: orgId
+          orgId: orgId
+        - role: role
+          heatNetworks:
+          - hnId: hnId
+            name: name
+            orgId: orgId
+          - hnId: hnId
+            name: name
+            orgId: orgId
+          orgId: orgId
         organisation:
           registeredAddress:
             country: country
@@ -11471,6 +11551,11 @@ components:
             $ref: "#/components/schemas/HnRoleMappingsUserResult"
           nullable: true
           type: array
+        roleMappings:
+          items:
+            $ref: "#/components/schemas/RoleMappingsUserResult"
+          nullable: true
+          type: array
         organisation:
           $ref: "#/components/schemas/OrganisationResponse"
         heatNetworks:
@@ -11533,6 +11618,13 @@ components:
         - ResponsibleParty
         oneLoginId: oneLoginId
         fullName: fullName
+        roleMappings:
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
         emailId: emailId
         landlineNumber: landlineNumber
         contributingOrganisations:
@@ -11584,6 +11676,11 @@ components:
         roles:
           items:
             $ref: "#/components/schemas/UserRole"
+          nullable: true
+          type: array
+        roleMappings:
+          items:
+            $ref: "#/components/schemas/RoleMapping"
           nullable: true
           type: array
         status:

@@ -29,6 +29,14 @@ namespace HNTAS.Web.UI.Authorization
             {
                 var cachedUserModel = JsonSerializer.Deserialize<UserCacheModel>(cachedUser);
 
+                if (cachedUserModel?.RoleMappings?.Any() == true)
+                {
+                    return cachedUserModel.RoleMappings
+                      .Select(r => r.Role!.Value)
+                      .Distinct()
+                      .ToList();
+                }
+
                 return cachedUserModel?.Roles ?? [];
             }
 
@@ -38,7 +46,8 @@ namespace HNTAS.Web.UI.Authorization
             {
                 UserId = response.Id,
                 OneLoginId = oneLoginId,
-                Roles = response.Roles ?? []
+                Roles = response.Roles ?? [],
+                RoleMappings = response.RoleMappings ?? []
             };
 
             var durationMinutes = _configuration.GetValue<int>(
@@ -55,6 +64,14 @@ namespace HNTAS.Web.UI.Authorization
                 cacheKey,
                 JsonSerializer.Serialize(userCache),
                 options);
+
+            if (userCache.RoleMappings?.Any() == true)
+            {
+                return userCache.RoleMappings
+                    .Select(r => r.Role!.Value)
+                    .Distinct()
+                    .ToList();
+            }
 
             return userCache.Roles;
         }

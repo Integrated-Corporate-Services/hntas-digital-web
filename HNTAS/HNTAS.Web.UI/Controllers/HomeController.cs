@@ -40,9 +40,6 @@ public class HomeController : Controller
 
         var isSuperUser = isSuperUserEnabled && await _iUserService.IsSuperUser(email);
 
-        
-
-
         if (isSuperUser)
         {
             var existingUser = await _iUserService.GetUserByOneLoginId(oneLoginId);

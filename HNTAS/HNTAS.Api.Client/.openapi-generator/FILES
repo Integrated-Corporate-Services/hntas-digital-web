@@ -86,6 +86,7 @@ docs/models/HeatNetworkElementType.md
 docs/models/HeatNetworkExternalResponse.md
 docs/models/HeatNetworkInfo.md
 docs/models/HeatNetworkResponse.md
+docs/models/HeatNetworkSummaryResponse.md
 docs/models/HeatNetworkType.md
 docs/models/HeatNetworkUserResponse.md
 docs/models/HeatPumpInput.md
@@ -159,6 +160,8 @@ docs/models/RegisteredAddress.md
 docs/models/RegisteredAddress2.md
 docs/models/RegistrationSource.md
 docs/models/RegistrationSource2.md
+docs/models/RoleMapping.md
+docs/models/RoleMappingsUserResult.md
 docs/models/SendInvitationEmailRequest.md
 docs/models/Soa.md
 docs/models/SoaAssessor.md
@@ -300,6 +303,7 @@ src/HNTAS.Api.Client/Model/HeatNetworkElementType.cs
 src/HNTAS.Api.Client/Model/HeatNetworkExternalResponse.cs
 src/HNTAS.Api.Client/Model/HeatNetworkInfo.cs
 src/HNTAS.Api.Client/Model/HeatNetworkResponse.cs
+src/HNTAS.Api.Client/Model/HeatNetworkSummaryResponse.cs
 src/HNTAS.Api.Client/Model/HeatNetworkType.cs
 src/HNTAS.Api.Client/Model/HeatNetworkUserResponse.cs
 src/HNTAS.Api.Client/Model/HeatPumpInput.cs
@@ -373,6 +377,8 @@ src/HNTAS.Api.Client/Model/RegisteredAddress.cs
 src/HNTAS.Api.Client/Model/RegisteredAddress2.cs
 src/HNTAS.Api.Client/Model/RegistrationSource.cs
 src/HNTAS.Api.Client/Model/RegistrationSource2.cs
+src/HNTAS.Api.Client/Model/RoleMapping.cs
+src/HNTAS.Api.Client/Model/RoleMappingsUserResult.cs
 src/HNTAS.Api.Client/Model/SendInvitationEmailRequest.cs
 src/HNTAS.Api.Client/Model/Soa.cs
 src/HNTAS.Api.Client/Model/SoaAssessor.cs

@@ -172,7 +172,9 @@ builder.Services.AddSingleton(new JsonSerializerOptions
         new BoilerPlantJsonConverter(),
         new PagedResultOfContributorResultJsonConverter(),
         new ContributorResultJsonConverter(),
-        new HnRoleMappingsUserResultJsonConverter()
+        new HnRoleMappingsUserResultJsonConverter(),
+        new RoleMappingJsonConverter(),
+        new RoleMappingsUserResultJsonConverter()
     }
 });
 builder.Services.AddSingleton<JsonSerializerOptionsProvider>();

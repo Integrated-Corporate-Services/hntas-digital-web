@@ -47,6 +47,7 @@ namespace HNTAS.Web.UI.Controllers
                 {
                     throw new Exception("Unable to retrieve user information. Please try again later");
                 }
+
                 if (user.Roles != null && user.Roles.Contains(UserRole.ResponsibleParty) && user.Organisation == null)
                 {
                     throw new Exception("Your account is not associated with any organisation. Please contact support.");
@@ -84,7 +85,11 @@ namespace HNTAS.Web.UI.Controllers
 
                 user = await RetrieveUserDetails(userId);
 
-                if (user?.Roles?.Contains(UserRole.ResponsibleParty) == true)
+                var isResponsibleParty =
+                        user?.Roles?.Contains(UserRole.ResponsibleParty) == true ||
+                        user?.RoleMappings?.Any(r => r.Role == UserRole.ResponsibleParty.ToString()) == true;
+
+                if (isResponsibleParty)
                 {
                     try
                     {
@@ -93,7 +98,8 @@ namespace HNTAS.Web.UI.Controllers
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogWarning(ex,
+                        _logger.LogWarning(
+                            ex,
                             "Unable to retrieve network leads for the dashboard.");
                     }
                 }
@@ -133,13 +139,11 @@ namespace HNTAS.Web.UI.Controllers
                 user.Id!,
                 RegistrationSource2.HNTAS, 1, 1);
 
-           
-
             var dashboardModel = new DashboardModel
             {
                 OrganisationName = user.Organisation?.Name,
                 UserRoles = user.Roles,
-                IsResponsiblePerson = user.Roles.Contains(UserRole.ResponsibleParty),
+                RoleMappings = user.RoleMappings ?? new List<RoleMappingsUserResult>(),
                 HasHntasNetworks = hntasNetworks.TotalCount > 0,
                 HasOfgemNetworks = ofgemNetworks.TotalCount > 0,
                 HasMultipleContributingOrganisations = user.ContributingOrganisations?.Count > 1,
