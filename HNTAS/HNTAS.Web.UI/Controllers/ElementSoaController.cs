@@ -1,5 +1,4 @@
-﻿using DocumentFormat.OpenXml.EMMA;
-using HNTAS.Api.Client.Api;
+﻿using HNTAS.Api.Client.Api;
 using HNTAS.Api.Client.Model;
 using HNTAS.Web.UI.Authorization;
 using HNTAS.Web.UI.Helpers;
@@ -126,10 +125,12 @@ namespace HNTAS.Web.UI.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult SoaUpdateStatusContext(string stage, string elementType)
+        public IActionResult SoaUpdateStatusContext(string stage, string elementType, string soaPhase, string elementName)
         {
             TempData["SoaUpdateStatusStage"] = stage;
             TempData["SoaUpdateStatusElementType"] = elementType;
+            TempData["SoaUpdateStatusPhase"] = soaPhase;
+            TempData["SoaUpdateStatusElementName"] = elementName;
             return RedirectToAction(nameof(SoaUpdateStatus));
         }
 
@@ -138,6 +139,8 @@ namespace HNTAS.Web.UI.Controllers
         {
             var stage = TempData["SoaUpdateStatusStage"] as string;
             var elementType = TempData["SoaUpdateStatusElementType"] as string;
+            var soaPhase = TempData["SoaUpdateStatusPhase"] as string;
+            var elementName = TempData["SoaUpdateStatusElementName"] as string;
 
             if (string.IsNullOrEmpty(stage) || string.IsNullOrEmpty(elementType))
             {
@@ -146,10 +149,6 @@ namespace HNTAS.Web.UI.Controllers
 
             var selectedStage = (SoaStage)Enum.Parse(typeof(SoaStage), stage);
             var selectedElementType = (ElementTypeInShort)Enum.Parse(typeof(ElementTypeInShort), elementType);
-
-            var tempDataKey = $"Soa_{selectedElementType}_{selectedStage}";
-            string soaPhase = TempData[$"{tempDataKey}_Phase"] as string;
-            string elementName = TempData[$"{tempDataKey}_Element"] as string;
             var currentStageIndex = ElementSoaHelper.GetStageIndex(selectedStage);
             _sessionHelper.SaveToSession(HttpContext, SessionKeys.CurrentStageIndexSessionKey, currentStageIndex);
             var targetFragment = string.Concat("stage-", currentStageIndex);
