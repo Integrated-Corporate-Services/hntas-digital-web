@@ -734,7 +734,7 @@ namespace HNTAS.Web.UI.Controllers
             _sessionHelper.SaveToSession<HeatNetworkNameModel>(HttpContext, SessionKeys.HeatNetworkNameModelKey, model);
 
             //return RedirectToAction("DoesHNHaveAPostcode", "ExistingHeatNetworkRegistration");
-            return RedirectToAction("CheckYourAnswersAsync", "ExistingHeatNetworkRegistration");
+            return RedirectToAction("CheckYourAnswers", "ExistingHeatNetworkRegistration");
         }
 
         [HttpGet]
@@ -787,8 +787,7 @@ namespace HNTAS.Web.UI.Controllers
                 MainEnergyCentreStatusOptionText = mainEnergyCentreStatusModel?.MainEnergyCentreStatus ?? string.Empty,
                 MainEnergyCentreStatusOptionValue = mainEnergyCentreStatusModel?.MainEnergyCentreStatus ?? string.Empty
             };
-
-            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            
             ViewBag.HnId = hnId;
 
             _sessionHelper.SaveToSession<CheckYourAnswersHeatNetworkModel>(HttpContext, SessionKeys.CheckYourAnswersHeatNetworkModelKey, model);
@@ -950,7 +949,7 @@ namespace HNTAS.Web.UI.Controllers
                 Id = heatNetworkData.Id,
                 HnId = heatNetworkData.HnId,
                 UHnId = heatNetworkData.UHnId,
-                OrgId = heatNetworkData.OrgId,
+                //OrgId = heatNetworkData.OrgId,
                 Name = heatNetworkData.Name,
                 Address = heatNetworkData.Address,
                 EcDetails = heatNetworkData.EcDetails,
