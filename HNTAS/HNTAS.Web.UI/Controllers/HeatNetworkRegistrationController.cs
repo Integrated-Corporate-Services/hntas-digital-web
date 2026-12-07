@@ -1208,8 +1208,7 @@ namespace HNTAS.Web.UI.Controllers
 
                 if (heatNetworkResponse?.HnId == null)
                 {
-                    _logger.LogError(
-                        "Heat network creation returned no HnId. UserId={UserId}, OrgId={OrgId}",
+                    _logger.LogError("Heat network creation returned no HnId. UserId={UserId}, OrgId={OrgId}",
                         userId,
                         orgId);
 
@@ -1218,7 +1217,8 @@ namespace HNTAS.Web.UI.Controllers
                 }
 
                 _logger.LogInformation(
-                    "Heat network created successfully. HnId={HnId}, Name={Name}",
+                    "User {UserId} created heat network. HnId={HnId}, Name={Name}",
+                    userId,
                     heatNetworkResponse.HnId,
                     heatNetworkResponse.Name);
 

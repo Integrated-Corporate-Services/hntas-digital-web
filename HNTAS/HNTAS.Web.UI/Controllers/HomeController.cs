@@ -40,8 +40,13 @@ public class HomeController : Controller
         var email = User.FindFirstValue("email");
         var oneLoginId = User.GetOneLoginId(_logger);
 
-        //clear cache for user roles to ensure we always get the latest roles from the DB
-        _roleService.ClearRoleCache(oneLoginId);
+        var isFirstLoginInSession = string.IsNullOrEmpty(_sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.UserModel_Id_SessionKey));
+
+        if (isFirstLoginInSession)
+        {
+            // Clear cache for user roles to ensure we get the latest roles from the DB
+            _roleService.ClearRoleCache(oneLoginId);
+        }
 
         var isSuperUserEnabled = _configuration.GetValue<bool>("SuperUserLogin:Enabled");
 
@@ -67,33 +72,36 @@ public class HomeController : Controller
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.UserModel_Id_SessionKey, newUserId);
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.IsSuperUserKey, true);
 
+                if (isFirstLoginInSession)
+                {
+                    _logger.LogInformation("Super user successfully logged in. New user created. UserId: {UserId}", newUserId);
+                }
+
                 return RedirectToAction("Index", "AdminDashboard");
             }
             else
             {
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.UserModel_Id_SessionKey, existingUser.Id);
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.IsSuperUserKey, true);
+
+                if (isFirstLoginInSession)
+                {
+                    _logger.LogInformation("Super user successfully logged in. Existing user. UserId: {UserId}", existingUser.Id);
+                }
+
                 return RedirectToAction("Index", "AdminDashboard");
             }
-
         }
 
         if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(oneLoginId))
         {
-            _logger.LogError("Missing claims.");
+            _logger.LogError("Missing claims email or oneLoginId");
             TempData["ErrorMessage"] = "Unable to retrieve essential user info. Please try again later";
             return BadRequest();
         }
 
         // Get the invitation ID from session for authenticated users.
-        // Fall back to the claim for users returning from the One Login authentication flow.
-        var invitationId = HttpContext.Session.GetString(SessionKeys.InvitationId)?.Trim('"');
-
-        if (string.IsNullOrWhiteSpace(invitationId))
-        {
-            invitationId = User.FindFirst("hntas.invitationId")?.Value;
-        }
-
+        var invitationId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.InvitationId);
 
         try
         {
@@ -112,6 +120,8 @@ public class HomeController : Controller
 
                 if (invitation.Status == InvitationStatus.Invited)
                 {
+                    _logger.LogInformation("Processing invitation acceptance. InvitationId: {InvitationId}, OneLoginId: {OneLoginId}", invitationId, oneLoginId);
+
                     var userId = await _invitationService.AcceptInvitationAsync(new InvitedUserRequest(
                         invitationId: invitationId,
                         oneLoginId: oneLoginId));
@@ -125,7 +135,7 @@ public class HomeController : Controller
                     // Clear the invitation ID from session after successful acceptance.
                     _sessionHelper.ClearFromSession(HttpContext, SessionKeys.InvitationId);
 
-                    _logger.LogInformation($"Invitation updated successfully for the invitationId: {invitationId}");
+                    _logger.LogInformation("Invitation updated successfully for the invitationId: {InvitationId}", invitationId);
 
                     _sessionHelper.SaveToSession(HttpContext, SessionKeys.UserModel_Id_SessionKey, userId);
                 }
@@ -137,7 +147,7 @@ public class HomeController : Controller
             if (existingUser == null)
             {
                 var registration = new InitialUserRegistrationRequest(oneLoginId: oneLoginId, emailId: email, status: UserStatus.Active);
-                _logger.LogInformation("Submitting initial user entry.");
+                _logger.LogInformation("Submitting initial user entry for OneLoginId: {OneLoginId}", oneLoginId);
 
                 var newUserId = await _iUserService.CreateUser(registration);
 
@@ -148,14 +158,21 @@ public class HomeController : Controller
                     return BadRequest();
                 }
 
+                _logger.LogInformation("User successfully created and logged in. UserId: {UserId}", newUserId);
+
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.UserModel_Id_SessionKey, newUserId);
 
                 return RedirectToAction("StartRegistration", "Organisation");
             }
             // Existing user flow
-            else if (existingUser != null)
+            else
             {
                 _sessionHelper.SaveToSession(HttpContext, SessionKeys.UserModel_Id_SessionKey, existingUser.Id);
+
+                if (isFirstLoginInSession)
+                {
+                    _logger.LogInformation("User successfully logged in. UserId: {UserId}", existingUser.Id);
+                }
 
                 if (existingUser.OrgId == null && existingUser.Roles.Count() == 0)
                 {
@@ -170,12 +187,10 @@ public class HomeController : Controller
                     return RedirectToAction("UserAccount", "Dashboard");
                 }
             }
-
-            return RedirectToAction("UserAccount", "Dashboard");
         }
         catch (Exception ex)
         {
-            _logger.LogError(ex, "Exception during initial user registration");
+            _logger.LogError(ex, "Exception during initial user registration for OneLoginId: {OneLoginId}", oneLoginId);
             TempData["ErrorMessage"] = "Error during account setup. Please contact support";
             return BadRequest();
         }
