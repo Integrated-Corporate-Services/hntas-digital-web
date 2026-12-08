@@ -734,14 +734,19 @@ paths:
       - CountriesAndTerritories
   /api/Import/upload-csv:
     post:
-      parameters:
-      - explode: true
-        in: query
-        name: fileContent
-        required: false
-        schema:
-          type: string
-        style: form
+      requestBody:
+        content:
+          application/json:
+            schema:
+              items:
+                $ref: "#/components/schemas/OfgemImportData"
+              type: array
+          application/*+json:
+            schema:
+              items:
+                $ref: "#/components/schemas/OfgemImportData"
+              type: array
+        required: true
       responses:
         "200":
           content:
@@ -7859,12 +7864,14 @@ components:
           heatNetworkIds:
           - heatNetworkIds
           - heatNetworkIds
+          companyHouseNumber: companyHouseNumber
         - organisationName: organisationName
           organisationId: organisationId
           userEmailId: userEmailId
           heatNetworkIds:
           - heatNetworkIds
           - heatNetworkIds
+          companyHouseNumber: companyHouseNumber
         errors:
         - errors
         - errors
@@ -10018,6 +10025,7 @@ components:
         heatNetworkIds:
         - heatNetworkIds
         - heatNetworkIds
+        companyHouseNumber: companyHouseNumber
       properties:
         heatNetworkIds:
           items:
@@ -10027,7 +10035,85 @@ components:
           type: string
         organisationName:
           type: string
+        companyHouseNumber:
+          type: string
         userEmailId:
+          type: string
+      type: object
+    OfgemImportData:
+      example:
+        ecTown: ecTown
+        oneLoginId: oneLoginId
+        dateOfRegistration: dateOfRegistration
+        emailId: emailId
+        ecStreetAddress: ecStreetAddress
+        hnId: hnId
+        organisationName: organisationName
+        ecLongitude: ecLongitude
+        phoneNumber: phoneNumber
+        dateOfHnRegistration: dateOfHnRegistration
+        orgPostcode: orgPostcode
+        registrationSource: registrationSource
+        orgStreetAddress: orgStreetAddress
+        orgTown: orgTown
+        hnName: hnName
+        ecPostcode: ecPostcode
+        ecLatitude: ecLatitude
+        companiesHouseNo: companiesHouseNo
+      properties:
+        emailId:
+          nullable: true
+          type: string
+        oneLoginId:
+          nullable: true
+          type: string
+        organisationName:
+          nullable: true
+          type: string
+        orgStreetAddress:
+          nullable: true
+          type: string
+        orgTown:
+          nullable: true
+          type: string
+        orgPostcode:
+          nullable: true
+          type: string
+        phoneNumber:
+          nullable: true
+          type: string
+        companiesHouseNo:
+          nullable: true
+          type: string
+        dateOfRegistration:
+          nullable: true
+          type: string
+        hnId:
+          nullable: true
+          type: string
+        hnName:
+          nullable: true
+          type: string
+        dateOfHnRegistration:
+          nullable: true
+          type: string
+        registrationSource:
+          nullable: true
+          type: string
+        ecStreetAddress:
+          nullable: true
+          type: string
+        ecTown:
+          nullable: true
+          type: string
+        ecPostcode:
+          nullable: true
+          type: string
+        ecLatitude:
+          nullable: true
+          type: string
+        ecLongitude:
+          nullable: true
           type: string
       type: object
     Organisation:

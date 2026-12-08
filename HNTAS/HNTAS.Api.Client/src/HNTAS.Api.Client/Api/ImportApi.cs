@@ -42,10 +42,10 @@ namespace HNTAS.Api.Client.Api
         /// 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileContent"> (optional)</param>
+        /// <param name="ofgemImportData"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiImportUploadCsvPostApiResponse"/>&gt;</returns>
-        Task<IApiImportUploadCsvPostApiResponse> ApiImportUploadCsvPostAsync(Option<string> fileContent = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IApiImportUploadCsvPostApiResponse> ApiImportUploadCsvPostAsync(List<OfgemImportData> ofgemImportData, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -53,10 +53,10 @@ namespace HNTAS.Api.Client.Api
         /// <remarks>
         /// 
         /// </remarks>
-        /// <param name="fileContent"> (optional)</param>
+        /// <param name="ofgemImportData"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiImportUploadCsvPostApiResponse"/>?&gt;</returns>
-        Task<IApiImportUploadCsvPostApiResponse?> ApiImportUploadCsvPostOrDefaultAsync(Option<string> fileContent = default, System.Threading.CancellationToken cancellationToken = default);
+        Task<IApiImportUploadCsvPostApiResponse?> ApiImportUploadCsvPostOrDefaultAsync(List<OfgemImportData> ofgemImportData, System.Threading.CancellationToken cancellationToken = default);
     }
 
     /// <summary>
@@ -156,28 +156,28 @@ namespace HNTAS.Api.Client.Api
             BearerTokenProvider = bearerTokenProvider;
         }
 
-        partial void FormatApiImportUploadCsvPost(ref Option<string> fileContent);
+        partial void FormatApiImportUploadCsvPost(List<OfgemImportData> ofgemImportData);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
-        /// <param name="fileContent"></param>
+        /// <param name="ofgemImportData"></param>
         /// <returns></returns>
-        private void ValidateApiImportUploadCsvPost(Option<string> fileContent)
+        private void ValidateApiImportUploadCsvPost(List<OfgemImportData> ofgemImportData)
         {
-            if (fileContent.IsSet && fileContent.Value == null)
-                throw new ArgumentNullException(nameof(fileContent));
+            if (ofgemImportData == null)
+                throw new ArgumentNullException(nameof(ofgemImportData));
         }
 
         /// <summary>
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="fileContent"></param>
-        private void AfterApiImportUploadCsvPostDefaultImplementation(IApiImportUploadCsvPostApiResponse apiResponseLocalVar, Option<string> fileContent)
+        /// <param name="ofgemImportData"></param>
+        private void AfterApiImportUploadCsvPostDefaultImplementation(IApiImportUploadCsvPostApiResponse apiResponseLocalVar, List<OfgemImportData> ofgemImportData)
         {
             bool suppressDefaultLog = false;
-            AfterApiImportUploadCsvPost(ref suppressDefaultLog, apiResponseLocalVar, fileContent);
+            AfterApiImportUploadCsvPost(ref suppressDefaultLog, apiResponseLocalVar, ofgemImportData);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -187,8 +187,8 @@ namespace HNTAS.Api.Client.Api
         /// </summary>
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="fileContent"></param>
-        partial void AfterApiImportUploadCsvPost(ref bool suppressDefaultLog, IApiImportUploadCsvPostApiResponse apiResponseLocalVar, Option<string> fileContent);
+        /// <param name="ofgemImportData"></param>
+        partial void AfterApiImportUploadCsvPost(ref bool suppressDefaultLog, IApiImportUploadCsvPostApiResponse apiResponseLocalVar, List<OfgemImportData> ofgemImportData);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -196,11 +196,11 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="fileContent"></param>
-        private void OnErrorApiImportUploadCsvPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> fileContent)
+        /// <param name="ofgemImportData"></param>
+        private void OnErrorApiImportUploadCsvPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, List<OfgemImportData> ofgemImportData)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorApiImportUploadCsvPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, fileContent);
+            OnErrorApiImportUploadCsvPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, ofgemImportData);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -212,20 +212,20 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="fileContent"></param>
-        partial void OnErrorApiImportUploadCsvPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> fileContent);
+        /// <param name="ofgemImportData"></param>
+        partial void OnErrorApiImportUploadCsvPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, List<OfgemImportData> ofgemImportData);
 
         /// <summary>
         ///  
         /// </summary>
-        /// <param name="fileContent"> (optional)</param>
+        /// <param name="ofgemImportData"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiImportUploadCsvPostApiResponse"/>&gt;</returns>
-        public async Task<IApiImportUploadCsvPostApiResponse?> ApiImportUploadCsvPostOrDefaultAsync(Option<string> fileContent = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IApiImportUploadCsvPostApiResponse?> ApiImportUploadCsvPostOrDefaultAsync(List<OfgemImportData> ofgemImportData, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ApiImportUploadCsvPostAsync(fileContent, cancellationToken).ConfigureAwait(false);
+                return await ApiImportUploadCsvPostAsync(ofgemImportData, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -237,18 +237,18 @@ namespace HNTAS.Api.Client.Api
         ///  
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="fileContent"> (optional)</param>
+        /// <param name="ofgemImportData"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiImportUploadCsvPostApiResponse"/>&gt;</returns>
-        public async Task<IApiImportUploadCsvPostApiResponse> ApiImportUploadCsvPostAsync(Option<string> fileContent = default, System.Threading.CancellationToken cancellationToken = default)
+        public async Task<IApiImportUploadCsvPostApiResponse> ApiImportUploadCsvPostAsync(List<OfgemImportData> ofgemImportData, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateApiImportUploadCsvPost(fileContent);
+                ValidateApiImportUploadCsvPost(ofgemImportData);
 
-                FormatApiImportUploadCsvPost(ref fileContent);
+                FormatApiImportUploadCsvPost(ofgemImportData);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -259,12 +259,9 @@ namespace HNTAS.Api.Client.Api
                         ? "/api/Import/upload-csv"
                         : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Import/upload-csv");
 
-                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
-
-                    if (fileContent.IsSet)
-                        parseQueryStringLocalVar["fileContent"] = ClientUtils.ParameterToString(fileContent.Value);
-
-                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+                    httpRequestMessageLocalVar.Content = (ofgemImportData as object) is System.IO.Stream stream
+                        ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
+                        : httpRequestMessageLocalVar.Content = new StringContent(JsonSerializer.Serialize(ofgemImportData, _jsonSerializerOptions));
 
                     List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
                     httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
@@ -274,6 +271,16 @@ namespace HNTAS.Api.Client.Api
                     tokenBaseLocalVars.Add(bearerTokenLocalVar1);
 
                     bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] contentTypes = new string[] {
+                        "application/json",
+                        "application/*+json"
+                    };
+
+                    string? contentTypeLocalVar = ClientUtils.SelectHeaderContentType(contentTypes);
+
+                    if (contentTypeLocalVar != null && httpRequestMessageLocalVar.Content != null)
+                        httpRequestMessageLocalVar.Content.Headers.ContentType = new MediaTypeHeaderValue(contentTypeLocalVar);
 
                     string[] acceptLocalVars = new string[] {
                         "text/plain",
@@ -304,7 +311,7 @@ namespace HNTAS.Api.Client.Api
                             }
                         }
 
-                        AfterApiImportUploadCsvPostDefaultImplementation(apiResponseLocalVar, fileContent);
+                        AfterApiImportUploadCsvPostDefaultImplementation(apiResponseLocalVar, ofgemImportData);
 
                         Events.ExecuteOnApiImportUploadCsvPost(apiResponseLocalVar);
 
@@ -318,7 +325,7 @@ namespace HNTAS.Api.Client.Api
             }
             catch(Exception e)
             {
-                OnErrorApiImportUploadCsvPostDefaultImplementation(e, "/api/Import/upload-csv", uriBuilderLocalVar.Path, fileContent);
+                OnErrorApiImportUploadCsvPostDefaultImplementation(e, "/api/Import/upload-csv", uriBuilderLocalVar.Path, ofgemImportData);
                 Events.ExecuteOnErrorApiImportUploadCsvPost(e);
                 throw;
             }

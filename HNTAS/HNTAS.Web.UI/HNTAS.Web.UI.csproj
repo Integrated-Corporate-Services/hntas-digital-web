@@ -19,6 +19,7 @@
 	<PackageReference Include="Amazon.AspNetCore.DataProtection.SSM" Version="4.0.3" />
 	<PackageReference Include="AWSSDK.S3" Version="4.0.102.1" />
 	<PackageReference Include="ClosedXML" Version="0.105.1" />
+	<PackageReference Include="CsvHelper" Version="34.1.0" />
 	<PackageReference Include="Microsoft.CodeAnalysis.NetAnalyzers" Version="9.0.0" PrivateAssets="all" />
 </ItemGroup>
 

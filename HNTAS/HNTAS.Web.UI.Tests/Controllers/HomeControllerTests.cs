@@ -1,4 +1,5 @@
 ﻿using HNTAS.Api.Client.Model;
+using HNTAS.Web.UI.Authorization;
 using HNTAS.Web.UI.Controllers;
 using HNTAS.Web.UI.Helpers;
 using HNTAS.Web.UI.Models;
@@ -20,6 +21,8 @@ public class HomeControllerTests
     private readonly Mock<IInvitationService> _invitationServiceMock;
     private readonly Mock<IConfiguration> _configurationMock;
 
+    private readonly Mock<IRoleService> _roleServiceMock;
+
     public HomeControllerTests()
     {
         _userServiceMock = new Mock<IUserService>();
@@ -27,6 +30,7 @@ public class HomeControllerTests
         _sessionHelperMock = new Mock<ISessionHelper>();
         _invitationServiceMock = new Mock<IInvitationService>();
         _configurationMock = new Mock<IConfiguration>();
+        _roleServiceMock = new Mock<IRoleService>();
     }
 
     private HomeController CreateController(ClaimsPrincipal user = null)
@@ -36,7 +40,8 @@ public class HomeControllerTests
             _loggerMock.Object,
             _sessionHelperMock.Object,
             _invitationServiceMock.Object,
-            _configurationMock.Object
+            _configurationMock.Object,
+            _roleServiceMock.Object
         );
 
         var httpContext = new DefaultHttpContext();
@@ -100,6 +105,8 @@ public class HomeControllerTests
         _userServiceMock.Setup(s => s.GetUserByOneLoginId(It.IsAny<string>())).ThrowsAsync(new System.Exception("fail"));
         _userServiceMock.Setup(s => s.IsSuperUser(It.IsAny<string>())).ReturnsAsync(false);
         _configurationMock.Setup(c => c.GetSection("SuperUserLogin:Enabled").Value).Returns("false");
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.UserModel_Id_SessionKey)).Returns((string?)null);
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.InvitationId)).Returns((string?)null);
 
         // Act
         var result = await controller.Index();
@@ -118,6 +125,8 @@ public class HomeControllerTests
         _userServiceMock.Setup(s => s.CreateUser(It.IsAny<InitialUserRegistrationRequest>())).ReturnsAsync("new-user-id");
         _userServiceMock.Setup(s => s.IsSuperUser(It.IsAny<string>())).ReturnsAsync(false);
         _configurationMock.Setup(c => c.GetSection("SuperUserLogin:Enabled").Value).Returns("false");
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.UserModel_Id_SessionKey)).Returns((string?)null);
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.InvitationId)).Returns((string?)null);
 
         // Act
         var result = await controller.Index();
@@ -142,6 +151,8 @@ public class HomeControllerTests
         _userServiceMock.Setup(s => s.GetUserByOneLoginId(It.IsAny<string>())).ReturnsAsync(userResponse);
         _userServiceMock.Setup(s => s.IsSuperUser(It.IsAny<string>())).ReturnsAsync(false);
         _configurationMock.Setup(c => c.GetSection("SuperUserLogin:Enabled").Value).Returns("false");
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.UserModel_Id_SessionKey)).Returns((string?)null);
+        _sessionHelperMock.Setup(s => s.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.InvitationId)).Returns((string?)null);
 
         // Act
         var result = await controller.Index();

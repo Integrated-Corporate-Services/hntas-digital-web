@@ -286,7 +286,7 @@ builder.Services.AddSingleton<ImportApiEvents>();
 builder.Services.AddHttpClient<IImportApi, ImportApi>(client =>
 {
     client.BaseAddress = new Uri(coreApiBaseUrl);
-    client.DefaultRequestHeaders.Add("Accept", "text/plain");
+    client.DefaultRequestHeaders.Add("Accept", "application/json");
 });
 
 builder.Services.AddSingleton<SuperUserApiEvents>();
@@ -481,14 +481,6 @@ else
             // ... your existing OneLogin event handlers and configuration ...
             options.Events.OnRedirectToIdentityProvider = context =>
             {
-                var invitationId = context.HttpContext.Session.GetString(SessionKeys.InvitationId)?.Trim('"');
-
-                if (!string.IsNullOrWhiteSpace(invitationId))
-                {
-                    var customState = $"{invitationId}";
-                    context.ProtocolMessage.State = customState;
-                }
-
                 return Task.CompletedTask;
             };
 
@@ -502,14 +494,6 @@ else
                 var hntasJwt = jwtService.GenerateToken(oneLoginId!);
 
                 context.HttpContext.Session.SetString(SessionKeys.HntasJwt, hntasJwt);
-
-                var state = context.ProtocolMessage.State;
-
-                if (!string.IsNullOrWhiteSpace(state))
-                {
-                    var identity = (ClaimsIdentity)context.Principal.Identity!;
-                    identity.AddClaim(new Claim("hntas.invitationId", state));
-                }
 
                 return Task.CompletedTask;
             };
