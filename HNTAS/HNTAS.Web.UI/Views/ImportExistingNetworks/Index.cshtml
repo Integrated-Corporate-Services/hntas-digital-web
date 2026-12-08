@@ -42,3 +42,15 @@
         </table>
     }
 
+
+@if (Model != null && Model.Errors != null && Model.Errors.Count > 0)
+{
+    <h2 class="govuk-heading-m">Errors</h2>
+    <ul class="govuk-list govuk-list--bullet">
+        @foreach (var error in Model.Errors)
+        {
+            <li>@error</li>
+        }
+    </ul>
+}
+

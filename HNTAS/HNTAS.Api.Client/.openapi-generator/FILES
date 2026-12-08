@@ -144,6 +144,7 @@ docs/models/NullableOfSoaStage.md
 docs/models/NullableOfUserRole.md
 docs/models/NullableOfUserStatus.md
 docs/models/OfgemDataModelForNotification.md
+docs/models/OfgemImportData.md
 docs/models/OrgDetails.md
 docs/models/Organisation.md
 docs/models/OrganisationRequest.md
@@ -357,6 +358,7 @@ src/HNTAS.Api.Client/Model/NullableOfSoaStage.cs
 src/HNTAS.Api.Client/Model/NullableOfUserRole.cs
 src/HNTAS.Api.Client/Model/NullableOfUserStatus.cs
 src/HNTAS.Api.Client/Model/OfgemDataModelForNotification.cs
+src/HNTAS.Api.Client/Model/OfgemImportData.cs
 src/HNTAS.Api.Client/Model/OrgDetails.cs
 src/HNTAS.Api.Client/Model/Organisation.cs
 src/HNTAS.Api.Client/Model/OrganisationRequest.cs
