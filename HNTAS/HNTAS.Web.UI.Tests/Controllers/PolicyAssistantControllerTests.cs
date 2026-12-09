@@ -6,6 +6,7 @@ using HNTAS.Web.UI.Models;
 using HNTAS.Web.UI.Services;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Logging.Abstractions;
 using Moq;
 
@@ -15,13 +16,30 @@ public class PolicyAssistantControllerTests
 {
     private readonly Mock<IPolicyAssistantService> _service = new();
     private readonly PolicyAssistantController _controller;
+    private readonly IConfiguration _configuration = new ConfigurationBuilder().AddInMemoryCollection(
+        new Dictionary<string, string?> { ["PolicyAssistant:Enabled"] = "true" }).Build();
 
     public PolicyAssistantControllerTests()
     {
-        _controller = new PolicyAssistantController(_service.Object, NullLogger<PolicyAssistantController>.Instance)
+        _controller = new PolicyAssistantController(
+            _service.Object, NullLogger<PolicyAssistantController>.Instance, _configuration)
         {
             ControllerContext = new ControllerContext { HttpContext = new DefaultHttpContext() }
         };
+    }
+
+    [Theory]
+    [InlineData("false")]
+    [InlineData(null)]
+    public async Task Index_WhenDisabledOrUnset_ReturnsNotFoundForGetAndPost(string? enabled)
+    {
+        _configuration["PolicyAssistant:Enabled"] = enabled;
+
+        Assert.IsType<NotFoundResult>(_controller.Index());
+        Assert.IsType<NotFoundResult>(await _controller.Index(
+            new PolicyAssistantViewModel { Question = "What is HNTAS?" }, CancellationToken.None));
+
+        _service.VerifyNoOtherCalls();
     }
 
     [Fact]

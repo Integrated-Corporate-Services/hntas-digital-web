@@ -10,15 +10,25 @@ namespace HNTAS.Web.UI.Controllers;
 [AllowAnonymous]
 [ResponseCache(NoStore = true, Location = ResponseCacheLocation.None)]
 public sealed class PolicyAssistantController(
-    IPolicyAssistantService service, ILogger<PolicyAssistantController> logger) : Controller
+    IPolicyAssistantService service, ILogger<PolicyAssistantController> logger,
+    IConfiguration configuration) : Controller
 {
     [HttpGet]
-    public IActionResult Index() => View(new PolicyAssistantViewModel());
+    public IActionResult Index()
+    {
+        if (!configuration.GetValue<bool>("PolicyAssistant:Enabled"))
+            return NotFound();
+
+        return View(new PolicyAssistantViewModel());
+    }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Index(PolicyAssistantViewModel model, CancellationToken cancellationToken)
     {
+        if (!configuration.GetValue<bool>("PolicyAssistant:Enabled"))
+            return NotFound();
+
         if (!ModelState.IsValid)
         {
             Response.StatusCode = StatusCodes.Status400BadRequest;

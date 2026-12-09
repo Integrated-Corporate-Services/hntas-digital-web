@@ -60,7 +60,12 @@ dotnet run --launch-profile https
 
 ### Public policy assistant
 
-The **Policy assistant** link beside **Document library** opens `/policy-assistant/index`.
+The assistant is disabled by default. Set `PolicyAssistant:Enabled` to `true` in
+appsettings (or set the environment variable `PolicyAssistant__Enabled=true`) to enable it.
+When the flag is `false` or unset, the navigation link is hidden and both GET and POST
+requests to the assistant return 404 without calling the AI service.
+
+When enabled, the **Policy assistant** link beside **Document library** opens `/policy-assistant/index`.
 The page and question submissions are available without signing in. The GOV.UK-style
 form accepts up to 600 characters and displays AI-generated answers and their references.
 Questions are independent; no conversation history is sent.
