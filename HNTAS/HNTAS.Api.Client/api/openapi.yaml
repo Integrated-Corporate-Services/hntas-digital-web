@@ -3944,9 +3944,9 @@ components:
       type: object
     BoilerPlant:
       example:
-        maximumHeatOutput: 1
+        maximumHeatOutput: 2
         id: id
-        fuelId: 2
+        fuelId: 6
       properties:
         id:
           nullable: true
@@ -4510,24 +4510,26 @@ components:
         energyCentrePlantData:
           heatRecoverySources:
           - heatSource: heatSource
-            maximumHeatOutput: 6
+            maximumHeatOutput: 1
             id: id
           - heatSource: heatSource
-            maximumHeatOutput: 6
+            maximumHeatOutput: 1
             id: id
           energyCentreStatus: null
           boilerPlants:
-          - maximumHeatOutput: 1
+          - maximumHeatOutput: 2
             id: id
-            fuelId: 2
-          - maximumHeatOutput: 1
+            fuelId: 6
+          - maximumHeatOutput: 2
             id: id
-            fuelId: 2
+            fuelId: 6
           heatPumpSystems:
           - maximumHeatOutput: 3
             id: id
+            fuelId: 6
           - maximumHeatOutput: 3
             id: id
+            fuelId: 6
           combinedHeatAndPowerSystems:
           - maximumHeatOutput: 9
             id: id
@@ -4562,24 +4564,26 @@ components:
         energyCentrePlantData:
           heatRecoverySources:
           - heatSource: heatSource
-            maximumHeatOutput: 6
+            maximumHeatOutput: 1
             id: id
           - heatSource: heatSource
-            maximumHeatOutput: 6
+            maximumHeatOutput: 1
             id: id
           energyCentreStatus: null
           boilerPlants:
-          - maximumHeatOutput: 1
+          - maximumHeatOutput: 2
             id: id
-            fuelId: 2
-          - maximumHeatOutput: 1
+            fuelId: 6
+          - maximumHeatOutput: 2
             id: id
-            fuelId: 2
+            fuelId: 6
           heatPumpSystems:
           - maximumHeatOutput: 3
             id: id
+            fuelId: 6
           - maximumHeatOutput: 3
             id: id
+            fuelId: 6
           combinedHeatAndPowerSystems:
           - maximumHeatOutput: 9
             id: id
@@ -5187,24 +5191,26 @@ components:
       example:
         heatRecoverySources:
         - heatSource: heatSource
-          maximumHeatOutput: 6
+          maximumHeatOutput: 1
           id: id
         - heatSource: heatSource
-          maximumHeatOutput: 6
+          maximumHeatOutput: 1
           id: id
         energyCentreStatus: null
         boilerPlants:
-        - maximumHeatOutput: 1
+        - maximumHeatOutput: 2
           id: id
-          fuelId: 2
-        - maximumHeatOutput: 1
+          fuelId: 6
+        - maximumHeatOutput: 2
           id: id
-          fuelId: 2
+          fuelId: 6
         heatPumpSystems:
         - maximumHeatOutput: 3
           id: id
+          fuelId: 6
         - maximumHeatOutput: 3
           id: id
+          fuelId: 6
         combinedHeatAndPowerSystems:
         - maximumHeatOutput: 9
           id: id
@@ -5394,24 +5400,26 @@ components:
               energyCentrePlantData:
                 heatRecoverySources:
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 energyCentreStatus: null
                 boilerPlants:
-                - maximumHeatOutput: 1
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
-                - maximumHeatOutput: 1
+                  fuelId: 6
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
+                  fuelId: 6
                 heatPumpSystems:
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 combinedHeatAndPowerSystems:
                 - maximumHeatOutput: 9
                   id: id
@@ -5435,24 +5443,26 @@ components:
               energyCentrePlantData:
                 heatRecoverySources:
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 energyCentreStatus: null
                 boilerPlants:
-                - maximumHeatOutput: 1
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
-                - maximumHeatOutput: 1
+                  fuelId: 6
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
+                  fuelId: 6
                 heatPumpSystems:
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 combinedHeatAndPowerSystems:
                 - maximumHeatOutput: 9
                   id: id
@@ -5841,24 +5851,26 @@ components:
               energyCentrePlantData:
                 heatRecoverySources:
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 energyCentreStatus: null
                 boilerPlants:
-                - maximumHeatOutput: 1
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
-                - maximumHeatOutput: 1
+                  fuelId: 6
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
+                  fuelId: 6
                 heatPumpSystems:
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 combinedHeatAndPowerSystems:
                 - maximumHeatOutput: 9
                   id: id
@@ -5882,24 +5894,26 @@ components:
               energyCentrePlantData:
                 heatRecoverySources:
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 - heatSource: heatSource
-                  maximumHeatOutput: 6
+                  maximumHeatOutput: 1
                   id: id
                 energyCentreStatus: null
                 boilerPlants:
-                - maximumHeatOutput: 1
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
-                - maximumHeatOutput: 1
+                  fuelId: 6
+                - maximumHeatOutput: 2
                   id: id
-                  fuelId: 2
+                  fuelId: 6
                 heatPumpSystems:
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 - maximumHeatOutput: 3
                   id: id
+                  fuelId: 6
                 combinedHeatAndPowerSystems:
                 - maximumHeatOutput: 9
                   id: id
@@ -6297,24 +6311,26 @@ components:
             energyCentrePlantData:
               heatRecoverySources:
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               energyCentreStatus: null
               boilerPlants:
-              - maximumHeatOutput: 1
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
-              - maximumHeatOutput: 1
+                fuelId: 6
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
+                fuelId: 6
               heatPumpSystems:
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               combinedHeatAndPowerSystems:
               - maximumHeatOutput: 9
                 id: id
@@ -6338,24 +6354,26 @@ components:
             energyCentrePlantData:
               heatRecoverySources:
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               energyCentreStatus: null
               boilerPlants:
-              - maximumHeatOutput: 1
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
-              - maximumHeatOutput: 1
+                fuelId: 6
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
+                fuelId: 6
               heatPumpSystems:
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               combinedHeatAndPowerSystems:
               - maximumHeatOutput: 9
                 id: id
@@ -7217,24 +7235,26 @@ components:
             energyCentrePlantData:
               heatRecoverySources:
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               energyCentreStatus: null
               boilerPlants:
-              - maximumHeatOutput: 1
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
-              - maximumHeatOutput: 1
+                fuelId: 6
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
+                fuelId: 6
               heatPumpSystems:
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               combinedHeatAndPowerSystems:
               - maximumHeatOutput: 9
                 id: id
@@ -7258,24 +7278,26 @@ components:
             energyCentrePlantData:
               heatRecoverySources:
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               - heatSource: heatSource
-                maximumHeatOutput: 6
+                maximumHeatOutput: 1
                 id: id
               energyCentreStatus: null
               boilerPlants:
-              - maximumHeatOutput: 1
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
-              - maximumHeatOutput: 1
+                fuelId: 6
+              - maximumHeatOutput: 2
                 id: id
-                fuelId: 2
+                fuelId: 6
               heatPumpSystems:
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               - maximumHeatOutput: 3
                 id: id
+                fuelId: 6
               combinedHeatAndPowerSystems:
               - maximumHeatOutput: 9
                 id: id
@@ -7740,11 +7762,16 @@ components:
       example:
         maximumHeatOutput: 3
         id: id
+        fuelId: 6
       properties:
         id:
           nullable: true
           type: string
         maximumHeatOutput:
+          format: int32
+          nullable: true
+          type: integer
+        fuelId:
           format: int32
           nullable: true
           type: integer
@@ -7770,7 +7797,7 @@ components:
     HeatRecoverySource:
       example:
         heatSource: heatSource
-        maximumHeatOutput: 6
+        maximumHeatOutput: 1
         id: id
       properties:
         id:
@@ -8801,24 +8828,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
@@ -8842,24 +8871,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
@@ -9108,24 +9139,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
@@ -9149,24 +9182,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
@@ -9414,24 +9449,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
@@ -9455,24 +9492,26 @@ components:
           energyCentrePlantData:
             heatRecoverySources:
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             - heatSource: heatSource
-              maximumHeatOutput: 6
+              maximumHeatOutput: 1
               id: id
             energyCentreStatus: null
             boilerPlants:
-            - maximumHeatOutput: 1
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
-            - maximumHeatOutput: 1
+              fuelId: 6
+            - maximumHeatOutput: 2
               id: id
-              fuelId: 2
+              fuelId: 6
             heatPumpSystems:
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             - maximumHeatOutput: 3
               id: id
+              fuelId: 6
             combinedHeatAndPowerSystems:
             - maximumHeatOutput: 9
               id: id
