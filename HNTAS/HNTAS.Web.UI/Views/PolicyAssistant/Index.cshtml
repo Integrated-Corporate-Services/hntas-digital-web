@@ -11,6 +11,7 @@
         <p class="govuk-body">This experimental AI assistant uses published policy documents to answer general questions. It can make mistakes. Check the original guidance before relying on an answer.</p>
         <p class="govuk-body">Do not enter personal information, case details or commercially sensitive information.</p>
         <form asp-controller="PolicyAssistant" asp-action="Index" method="post">
+            @Html.AntiForgeryToken()
             <div class="govuk-form-group @(error is null ? "" : "govuk-form-group--error")">
                 <label class="govuk-label govuk-label--m" for="question">Your question</label>
                 <div id="question-hint" class="govuk-hint">You can enter up to 600 characters.</div>
