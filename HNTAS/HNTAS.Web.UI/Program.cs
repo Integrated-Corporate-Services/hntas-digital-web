@@ -30,6 +30,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
+var policyAssistantBaseUrl = Environment.GetEnvironmentVariable("POLICY_ASSISTANT_BASE_URL");
 
 
 if (builder.Environment.EnvironmentName == "Local")
@@ -345,7 +346,7 @@ builder.Services.AddHttpClient("PolicyAssistant", client =>
 {
     client.Timeout = TimeSpan.FromSeconds(20);
 }).AddTypedClient<IPolicyAssistantService>((client, _) =>
-    new PolicyAssistantService(client, Environment.GetEnvironmentVariable("POLICY_ASSISTANT_BASE_URL")));
+    new PolicyAssistantService(client, policyAssistantBaseUrl));
 builder.Services.AddScoped<IAddressLookupService, AddressLookupService>();
 builder.Services.AddScoped<IInvitationTokenService, InvitationTokenService>();
 builder.Services.AddScoped<IAuditService, AuditService>();
@@ -588,6 +589,8 @@ builder.Services.AddSession(options =>
 
 var app = builder.Build();
 
+app.Logger.LogInformation("Policy assistant base URL from POLICY_ASSISTANT_BASE_URL: {PolicyAssistantBaseUrl}",
+    policyAssistantBaseUrl);
 
 app.UseForwardedHeaders();
 
