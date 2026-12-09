@@ -70,18 +70,10 @@ The page and question submissions are available without signing in. The GOV.UK-s
 form accepts up to 600 characters and displays AI-generated answers and their references.
 Questions are independent; no conversation history is sent.
 
-Set `PolicyAssistant__BaseUrl` (or `PolicyAssistant:BaseUrl` in configuration) to the
-environment's deployed `hntas-ai-services` base URL. The web server calls
-`POST <base URL>/v1/answers` with `{"question":"..."}`; no browser CORS configuration
-or AWS credentials in this application are needed. Allow network access from the web
-application to that service and use HTTPS outside local development.
-
 The default URL is unset: questions display **The agent is offline** until configured.
 Network failures, invalid responses and timeouts also display an unavailable message;
 rate-limited requests ask the user to try again later. There are no sample-answer fallbacks.
-The AI service's existing request limits still apply. Before public deployment, configure
-appropriate abuse controls, monitoring and cost alerts for the AI service.
-Only published, publicly accessible policy documents should be indexed. Users are warned
+The AI service's existing request limits still apply. Users are warned
 not to submit personal, case-specific or commercially sensitive information.
 
 ---
