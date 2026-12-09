@@ -150,6 +150,12 @@
                                     <strong>Document library</strong>
                                 </a>
                             </li>
+                            <li class="govuk-service-navigation__item @(currentController == "PolicyAssistant" ? "govuk-service-navigation__item--active" : "")">
+                                <a class="govuk-service-navigation__link" href="@Url.Action("Index", "PolicyAssistant")"
+                                   @(currentController == "PolicyAssistant" ? "aria-current=page" : "")>
+                                    <strong>Policy assistant</strong>
+                                </a>
+                            </li>
 
                             @if (User.Identity.IsAuthenticated && hasOrg)
                             {

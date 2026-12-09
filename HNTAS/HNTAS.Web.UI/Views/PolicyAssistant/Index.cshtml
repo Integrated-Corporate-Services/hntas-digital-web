@@ -1,0 +1,55 @@
+@model HNTAS.Web.UI.Models.PolicyAssistantViewModel
+@{
+    var error = ViewData.ModelState["Question"]?.Errors.FirstOrDefault()?.ErrorMessage;
+    ViewData["Title"] = (error is null ? "" : "Error: ") + "Ask about HNTAS policy";
+}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+        <span class="govuk-caption-l">Heat network technical assurance scheme</span>
+        <h1 class="govuk-heading-l">Ask about HNTAS policy</h1>
+        <p class="govuk-body">This experimental AI assistant uses published policy documents to answer general questions. It can make mistakes. Check the original guidance before relying on an answer.</p>
+        <p class="govuk-body">Do not enter personal information, case details or commercially sensitive information.</p>
+        <form asp-controller="PolicyAssistant" asp-action="Index" method="post">
+            <div class="govuk-form-group @(error is null ? "" : "govuk-form-group--error")">
+                <label class="govuk-label govuk-label--m" for="question">Your question</label>
+                <div id="question-hint" class="govuk-hint">You can enter up to 600 characters.</div>
+                @if (error is not null)
+                {
+                    <p id="question-error" class="govuk-error-message"><span class="govuk-visually-hidden">Error:</span> @error</p>
+                }
+                <textarea class="govuk-textarea @(error is null ? "" : "govuk-textarea--error")"
+                          asp-for="Question" id="question" rows="4" maxlength="600"
+                          aria-describedby="@(error is null ? "question-hint" : "question-hint question-error")"></textarea>
+            </div>
+            <button class="govuk-button" data-module="govuk-button" data-prevent-double-click="true" type="submit">Ask the assistant</button>
+        </form>
+
+        @if (Model.ServiceError is not null)
+        {
+            <div class="govuk-error-summary" role="alert" aria-labelledby="service-error-heading">
+                <h2 class="govuk-error-summary__title" id="service-error-heading">@Model.ServiceError</h2>
+                <p class="govuk-body">Try again later or use the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
+            </div>
+        }
+        else if (Model.Reply is { Status: "answered" } reply)
+        {
+            <section aria-labelledby="answer-heading">
+                <h2 class="govuk-heading-m" id="answer-heading">AI-generated answer</h2>
+                <p class="govuk-body">@reply.Answer</p>
+                <h3 class="govuk-heading-s">References</h3>
+                <ul class="govuk-list govuk-list--bullet">
+                    @foreach (var source in reply.Sources)
+                    {
+                        <li><a class="govuk-link" href="@source.Url">@source.Title: @source.Section</a> (version @source.Version)</li>
+                    }
+                </ul>
+            </section>
+        }
+        else if (Model.Reply is not null)
+        {
+            <h2 class="govuk-heading-m">No answer found</h2>
+            <p class="govuk-body">The assistant could not find enough information to answer. Try rephrasing your question or use the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
+        }
+    </div>
+</div>
