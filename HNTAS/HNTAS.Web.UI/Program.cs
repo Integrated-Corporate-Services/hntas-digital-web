@@ -341,10 +341,11 @@ builder.Services.AddScoped<IOrganisationService, OrganisationService>();
 builder.Services.AddScoped<IOrganisationUserService, OrganisationUserService>();
 builder.Services.AddScoped<ICarbonCalculatorService, CarbonCalculatorService>();
 builder.Services.AddHttpClient<ICompaniesHouseService, CompaniesHouseService>();
-builder.Services.AddHttpClient<IPolicyAssistantService, PolicyAssistantService>(client =>
+builder.Services.AddHttpClient("PolicyAssistant", client =>
 {
     client.Timeout = TimeSpan.FromSeconds(20);
-});
+}).AddTypedClient<IPolicyAssistantService>((client, _) =>
+    new PolicyAssistantService(client, Environment.GetEnvironmentVariable("POLICY_ASSISTANT_BASE_URL")));
 builder.Services.AddScoped<IAddressLookupService, AddressLookupService>();
 builder.Services.AddScoped<IInvitationTokenService, InvitationTokenService>();
 builder.Services.AddScoped<IAuditService, AuditService>();

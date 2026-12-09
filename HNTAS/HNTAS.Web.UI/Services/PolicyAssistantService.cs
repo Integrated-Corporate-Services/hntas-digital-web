@@ -3,16 +3,15 @@ using HNTAS.Web.UI.Models;
 
 namespace HNTAS.Web.UI.Services;
 
-public sealed class PolicyAssistantService(HttpClient httpClient, IConfiguration configuration) : IPolicyAssistantService
+public sealed class PolicyAssistantService(HttpClient httpClient, string? baseUrl) : IPolicyAssistantService
 {
     public async Task<PolicyAssistantReply> AskAsync(string question, CancellationToken cancellationToken)
     {
-        var baseUrl = configuration["PolicyAssistant:BaseUrl"];
         if (!Uri.TryCreate(baseUrl, UriKind.Absolute, out var baseAddress) ||
             (baseAddress.Scheme != Uri.UriSchemeHttps && baseAddress.Scheme != Uri.UriSchemeHttp) ||
             baseAddress.UserInfo.Length != 0 || baseAddress.Query.Length != 0 || baseAddress.Fragment.Length != 0)
         {
-            throw new InvalidOperationException("Set PolicyAssistant:BaseUrl to the hntas-ai-services base URL.");
+            throw new InvalidOperationException("Set POLICY_ASSISTANT_BASE_URL to the hntas-ai-services base URL.");
         }
 
         var endpoint = new Uri(new Uri(baseAddress.AbsoluteUri.TrimEnd('/') + "/"), "v1/answers");

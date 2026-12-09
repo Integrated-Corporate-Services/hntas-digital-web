@@ -1,7 +1,6 @@
 using System.Net;
 using System.Text.Json;
 using HNTAS.Web.UI.Services;
-using Microsoft.Extensions.Configuration;
 using Moq;
 using Moq.Protected;
 
@@ -134,8 +133,6 @@ public class PolicyAssistantServiceTests
     private static PolicyAssistantService CreateService(Mock<HttpMessageHandler> handler,
         string? baseUrl = "https://assistant.example.gov.uk/")
     {
-        var configuration = new ConfigurationBuilder().AddInMemoryCollection(
-            new Dictionary<string, string?> { ["PolicyAssistant:BaseUrl"] = baseUrl }).Build();
-        return new PolicyAssistantService(new HttpClient(handler.Object), configuration);
+        return new PolicyAssistantService(new HttpClient(handler.Object), baseUrl);
     }
 }

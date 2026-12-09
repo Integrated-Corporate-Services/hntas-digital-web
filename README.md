@@ -60,8 +60,8 @@ dotnet run --launch-profile https
 
 ### Public policy assistant
 
-The assistant is disabled by default. Set `PolicyAssistant:Enabled` to `true` in
-appsettings (or set the environment variable `PolicyAssistant__Enabled=true`) to enable it.
+Set `PolicyAssistant:Enabled` in appsettings (or the environment variable
+`PolicyAssistant__Enabled`) to control the assistant. The checked-in appsettings enables it.
 When the flag is `false` or unset, the navigation link is hidden and both GET and POST
 requests to the assistant return 404 without calling the AI service.
 
@@ -70,7 +70,10 @@ The page and question submissions are available without signing in. The GOV.UK-s
 form accepts up to 600 characters and displays AI-generated answers and their references.
 Questions are independent; no conversation history is sent.
 
-The default URL is unset: questions display **The agent is offline** until configured.
+Set the `POLICY_ASSISTANT_BASE_URL` environment variable to the deployed
+`hntas-ai-services` base URL. The web server calls `POST <base URL>/v1/answers`;
+allow network access to the service and use HTTPS outside local development.
+If the URL is unset or invalid, questions display **The agent is offline**.
 Network failures, invalid responses and timeouts also display an unavailable message;
 rate-limited requests ask the user to try again later. There are no sample-answer fallbacks.
 The AI service's existing request limits still apply. Users are warned
