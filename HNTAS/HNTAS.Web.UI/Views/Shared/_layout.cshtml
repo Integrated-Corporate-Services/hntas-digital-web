@@ -4,6 +4,7 @@
 @inject Microsoft.AspNetCore.Http.IHttpContextAccessor HttpContextAccessor
 @inject HNTAS.Web.UI.Services.Core.INotificationHistoryService _notificationHistoryService
 @inject Microsoft.Extensions.Logging.ILogger<HNTAS.Web.UI.Services.Core.UserService> _logger
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 
 <!DOCTYPE html>
 <html lang="en" class="govuk-template govuk-template--rebranded app-html-class">
@@ -154,6 +155,15 @@
                                     <strong>Document library</strong>
                                 </a>
                             </li>
+                            @if (Configuration.GetValue<bool>("PolicyAssistant:Enabled"))
+                            {
+                                <li class="govuk-service-navigation__item @(currentController == "PolicyAssistant" ? "govuk-service-navigation__item--active" : "")">
+                                    <a class="govuk-service-navigation__link" href="@Url.Action("Index", "PolicyAssistant")"
+                                       @(currentController == "PolicyAssistant" ? "aria-current=page" : "")>
+                                        <strong>Policy assistant</strong>
+                                    </a>
+                                </li>
+                            }
 
                             @if (User.Identity.IsAuthenticated && hasOrg)
                             {
