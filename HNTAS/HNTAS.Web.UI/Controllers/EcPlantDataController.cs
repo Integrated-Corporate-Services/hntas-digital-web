@@ -201,8 +201,9 @@ namespace HNTAS.Web.UI.Controllers
             ViewBag.SelectedElementName = TempData.Peek("EcElementName")?.ToString();
 
             var fuelTypes = await _energyCentrePlantDataService.GetFuelTypes();
-            
-                      
+            // Remove the fuel where Type is "Electricity" from the list of fuel types
+            fuelTypes = fuelTypes?.Where(f => !string.Equals(f.Type, "Electricity", StringComparison.OrdinalIgnoreCase)).ToList();
+
             ViewBag.FuelTypes = fuelTypes;           
 
             foreach (var chpInfo in model.ChpInformationList)
