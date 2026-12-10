@@ -17,7 +17,6 @@
             @for (int i = 0; i < heatPumpInformationListCount; i++)
             {
                 var hasNumberOfMaximumHeatOutputError = ViewData.ModelState[$"heatpumpinformationlist[{i}].maximumheatoutput"]?.Errors.Count > 0;
-                var hasFuelOrHeatSourceError = ViewData.ModelState[$"heatpumpinformationlist[{i}].fuelorheatsource"]?.Errors.Count > 0;
 
                 var heatPumpInfo = Model.HeatPumpInformationList[i];
                 <div class="govuk-!-margin-top-6">
@@ -37,28 +36,7 @@
                                 }
                                 <input class="govuk-input govuk-input--width-5 @(hasNumberOfMaximumHeatOutputError ? "govuk-input--error" : "")" id="@($"heatpumpinformationlist[{i}].maximumheatoutput")" asp-for="HeatPumpInformationList[i].MaximumHeatOutput" type="number">
                             </div>
-                        </div>
-                        <div class="govuk-grid-column-one-half">
-                            <div class="govuk-form-group">
-                                <label class="govuk-label" asp-for="HeatPumpInformationList[i].FuelOrHeatSource">
-                                    Fuel
-                                </label>
-                                @if (hasFuelOrHeatSourceError)
-                                {
-                                    <p id="fuelorheatsource-error" class="govuk-error-message">
-                                        <span class="govuk-visually-hidden">Error:</span>
-                                        @Html.ValidationMessageFor(m => m.HeatPumpInformationList[i].FuelOrHeatSource)
-                                    </p>
-                                }
-                                <select class="govuk-select @(hasFuelOrHeatSourceError ? "govuk-select--error" : "")" id="@($"heatpumpinformationlist[{i}].fuelorheatsource")" asp-for="HeatPumpInformationList[i].FuelOrHeatSource">
-                                    <option value="" selected="">Select a fuel</option>
-                                    @foreach (var fuelType in ViewBag.FuelTypes)
-                                    {
-                                        <option value="@fuelType.FuelId">@fuelType.Type</option>
-                                    }
-                                </select>
-                            </div>
-                        </div>                        
+                        </div>                                               
                     </div>
                 </div>
                 @if (heatPumpInformationListCount > 1 && i < heatPumpInformationListCount - 1)
