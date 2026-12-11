@@ -801,9 +801,9 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 .Returns(new AddContributorViewModel { InviteNewContributor = true });
 
             _sessionHelperMock
-                .Setup(x => x.GetFromSession<NewContributorRoleViewModel>(
-                    It.IsAny<HttpContext>(), SessionKeys.NewContributorRoleViewModelSessionKey))
-                .Returns(new NewContributorRoleViewModel { IsDDH = true });
+              .Setup(x => x.GetFromSession<NewContributorRoleViewModel>(
+                  It.IsAny<HttpContext>(), SessionKeys.NewContributorRoleViewModelSessionKey))
+              .Returns(new NewContributorRoleViewModel() { IsDDH = true });
 
             var result = _controller.CheckYourAnswers();
             Assert.IsType<ViewResult>(result);
