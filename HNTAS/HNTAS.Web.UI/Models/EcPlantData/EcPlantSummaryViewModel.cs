@@ -17,8 +17,7 @@
     }
     public class HeatPumpInformationSummary
     {
-        public string? MaximumHeatOutput { get; set; }
-        public string? FuelOrHeatSourceValue { get; set; }
+        public string? MaximumHeatOutput { get; set; }        
     }
     public class HighHeatRecoveryInformationSummary
     {
