@@ -2,7 +2,7 @@
 @model HntasElementDocumentsLinksViewModel
 
 @{
-    ViewData["Title"] = "Consumer Connection (CC)";
+    ViewData["Title"] = "Consumer connection (CC)";
     var overviewPdfs = new List<PdfRow>
     {
         new PdfRow
@@ -101,7 +101,7 @@
 
     var pageData = new HntasElementDocumentsLinksViewModel
     {
-        ElementName = "Consumer Connection (CC)",
+        ElementName = "Consumer connection (CC)",
         Description = "The Consumer Connection includes the interface elements between the communal distribution network and an individual dwelling or premises. This covers isolation valves, heat interface units and associated controls. ",
         DocumentListSections = new List<DocumentListSection>
         {
@@ -137,6 +137,24 @@
             }
         }
     };
+}
+
+
+@section BeforeMain {
+
+    <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+        <ol class="govuk-breadcrumbs__list">
+            <li class="govuk-breadcrumbs__list-item">
+                <a class="govuk-breadcrumbs__link" href="@Url.Action("DocumentLibrary", "Home")">Document library</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item">
+                <a class="govuk-breadcrumbs__link" href="@Url.Action("Index", "NewBuild")">New build</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item">
+                Consumer connection
+            </li>
+        </ol>
+    </nav>
 }
 
 @await Html.PartialAsync("_DocumentLibraryDocLinks", pageData)

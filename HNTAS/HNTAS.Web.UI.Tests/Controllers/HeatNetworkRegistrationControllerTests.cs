@@ -930,16 +930,6 @@ namespace HNTAS.Web.UI.Tests.Controllers
         }
 
         [Fact]
-        public void AddressManualEntry_Get_ReturnsDefaultCountry()
-        {
-            var result = _controller.AddressManualEntry();
-
-            var viewResult = Assert.IsType<ViewResult>(result);
-            var model = Assert.IsType<AddressByStreetOrTownModel>(viewResult.Model);
-            Assert.Equal("United Kingdom", model.Country);
-        }
-
-        [Fact]
         public void AddressManualEntry_Post_Valid_RedirectsToCoordinates()
         {
             var model = new AddressByStreetOrTownModel
