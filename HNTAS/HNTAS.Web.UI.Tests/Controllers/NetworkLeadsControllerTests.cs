@@ -139,7 +139,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             var result = Assert.IsType<ViewResult>(await controller.SaveLeadEmail(model));
 
             Assert.Equal(nameof(NetworkLeadsController.InviteLeadByEmail), result.ViewName);
-            Assert.Equal("This user cannot be added as a Network Manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
+            Assert.Equal("This user cannot be added as a Heat network manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
         }
 
         [Fact]
@@ -156,7 +156,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             var result = Assert.IsType<ViewResult>(await controller.SaveLeadEmail(model));
 
-            Assert.Equal("This user cannot be added as a Network Manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
+            Assert.Equal("This user cannot be added as a Heat network manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
             Assert.Same(model, result.Model);
         }
 
@@ -244,7 +244,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             Assert.Equal("Jane", model.FirstName);
             Assert.Equal("jane@example.com", model.EmailAddress);
             Assert.Equal("Another Organisation", model.WorkingOrganisationName);
-            Assert.Equal("Network Manager", model.InvitedRole);
+            Assert.Equal("Heat network manager", model.InvitedRole);
         }
 
         [Fact]

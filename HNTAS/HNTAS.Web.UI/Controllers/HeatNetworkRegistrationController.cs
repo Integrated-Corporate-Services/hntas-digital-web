@@ -804,7 +804,7 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("DoesHNHaveAPostcode", "HeatNetworkRegistration");
             ViewBag.ControllerName = nameof(HeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.addressFor = _sessionHelper.GetFromSession<string>(HttpContext, "addressFor");
-            var model = _sessionHelper.GetFromSession<HeatNetworkLocationModel>(HttpContext, SessionKeys.HeatNetworkLocationModelKey)?.HNAddressByStreet ?? new AddressByStreetOrTownModel { Country = "United Kingdom" };
+            var model = _sessionHelper.GetFromSession<HeatNetworkLocationModel>(HttpContext, SessionKeys.HeatNetworkLocationModelKey)?.HNAddressByStreet ?? new AddressByStreetOrTownModel();
             return View("HeatNetworkRegistration/AddressManualEntry", model);
         }
 
@@ -819,6 +819,11 @@ namespace HNTAS.Web.UI.Controllers
             if (string.IsNullOrEmpty(model.Postalcode))
             {
                 ModelState.AddModelError(nameof(model.Postalcode), "Enter the postcode");
+            }
+
+            if (string.IsNullOrEmpty(model.Country))
+            {
+                ModelState.AddModelError(nameof(model.Country), "Enter the country");
             }
 
             if (!ModelState.IsValid)
