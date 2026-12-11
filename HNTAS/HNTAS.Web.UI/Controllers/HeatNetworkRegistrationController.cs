@@ -1210,19 +1210,13 @@ namespace HNTAS.Web.UI.Controllers
 
                 if (heatNetworkResponse?.HnId == null)
                 {
-                    _logger.LogError(
-                        "Heat network creation returned no HnId. UserId={UserId}, OrgId={OrgId}",
+                    _logger.LogError("Heat network creation returned no HnId. UserId: {UserId}, OrgId: {OrgId}",
                         userId,
                         orgId);
 
                     TempData["ErrorMessage"] = "An error occurred while submitting your heat network details. Please try again later";
                     return View("HeatNetworkRegistration/CheckYourAnswers", viewModel);
                 }
-
-                _logger.LogInformation(
-                    "Heat network created successfully. HnId={HnId}, Name={Name}",
-                    heatNetworkResponse.HnId,
-                    heatNetworkResponse.Name);
 
                 await _organisationService.UpdateOrgHeatNetworkId(
                     orgId,
@@ -1237,7 +1231,7 @@ namespace HNTAS.Web.UI.Controllers
                 _sessionHelper.SaveToSession<string>(HttpContext, SessionKeys.HnName, heatNetworkResponse.Name);
 
 
-                _logger.LogInformation("Heat network registration completed. HnId={HnId}", heatNetworkResponse.HnId);
+                _logger.LogInformation("Heat network registration completed. HnId: {HnId}, Name: {Name}", heatNetworkResponse.HnId, heatNetworkResponse.Name);
 
                 _sessionHelper.ClearAllHNRegistrationFlowRelatedSessionData(HttpContext);
                 _sessionHelper.SetIsCheckAnswerFlow(HttpContext, false);
@@ -1247,7 +1241,7 @@ namespace HNTAS.Web.UI.Controllers
             {
                 _logger.LogError(
                     ex,
-                    "Error creating heat network. UserId={UserId}, OrgId={OrgId}",
+                    "Error creating heat network. UserId: {UserId}, OrgId: {OrgId}",
                     userId,
                     orgId);
 

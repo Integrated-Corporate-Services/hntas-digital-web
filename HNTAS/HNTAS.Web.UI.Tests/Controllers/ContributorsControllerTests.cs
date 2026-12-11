@@ -799,6 +799,12 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 .Setup(x => x.GetFromSession<AddContributorViewModel>(
                     It.IsAny<HttpContext>(), SessionKeys.AddContributorViewModelSessionKey))
                 .Returns(new AddContributorViewModel { InviteNewContributor = true });
+
+            _sessionHelperMock
+              .Setup(x => x.GetFromSession<NewContributorRoleViewModel>(
+                  It.IsAny<HttpContext>(), SessionKeys.NewContributorRoleViewModelSessionKey))
+              .Returns(new NewContributorRoleViewModel() { IsDDH = true });
+
             var result = _controller.CheckYourAnswers();
             Assert.IsType<ViewResult>(result);
         }

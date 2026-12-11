@@ -161,6 +161,8 @@ namespace HNTAS.Web.UI.Controllers
             ViewBag.SelectedElementName = TempData.Peek("EcElementName")?.ToString();
 
             var fuelTypes = await _energyCentrePlantDataService.GetFuelTypes();
+            // Remove the fuel where Type is "Electricity" from the list of fuel types
+            fuelTypes = fuelTypes?.Where(f => !string.Equals(f.Type, "Electricity", StringComparison.OrdinalIgnoreCase)).ToList();
             ViewBag.FuelTypes = fuelTypes;            
 
             var plantOptionsModel = _sessionHelper.GetFromSession<EcPlantOptionsViewModel>(HttpContext, SessionKeys.EcPlantOptionsViewModelSessionKey);
@@ -199,8 +201,9 @@ namespace HNTAS.Web.UI.Controllers
             ViewBag.SelectedElementName = TempData.Peek("EcElementName")?.ToString();
 
             var fuelTypes = await _energyCentrePlantDataService.GetFuelTypes();
-            
-                      
+            // Remove the fuel where Type is "Electricity" from the list of fuel types
+            fuelTypes = fuelTypes?.Where(f => !string.Equals(f.Type, "Electricity", StringComparison.OrdinalIgnoreCase)).ToList();
+
             ViewBag.FuelTypes = fuelTypes;           
 
             foreach (var chpInfo in model.ChpInformationList)
@@ -301,11 +304,7 @@ namespace HNTAS.Web.UI.Controllers
                 else if (heatPumpInfo.MaximumHeatOutput < 0 || heatPumpInfo.MaximumHeatOutput > 9999)
                 {
                     ModelState.AddModelError($"HeatPumpInformationList[{model.HeatPumpInformationList.IndexOf(heatPumpInfo)}].MaximumHeatOutput", $"Enter a whole number of 0 or more for the maximum heat output for heat pump {model.HeatPumpInformationList.IndexOf(heatPumpInfo) + 1}");
-                }
-                if (!heatPumpInfo.FuelOrHeatSource.HasValue)
-                {
-                    ModelState.AddModelError($"HeatPumpInformationList[{model.HeatPumpInformationList.IndexOf(heatPumpInfo)}].FuelOrHeatSource", $"Select a fuel for heat pump {model.HeatPumpInformationList.IndexOf(heatPumpInfo) + 1}");
-                }                
+                }                                
             }
             if (!ModelState.IsValid)
             {                
@@ -508,8 +507,7 @@ namespace HNTAS.Web.UI.Controllers
                 {
                     var heatPumpSummary = new HeatPumpInformationSummary
                     {
-                        MaximumHeatOutput = $"Maximum heat output (kWth) - {heatPumpInfo.MaximumHeatOutput}",
-                        FuelOrHeatSourceValue = $"Fuel - {fuelTypes?.FirstOrDefault(f => f.FuelId == heatPumpInfo.FuelOrHeatSource)?.Type}"
+                        MaximumHeatOutput = $"Maximum heat output (kWth) - {heatPumpInfo.MaximumHeatOutput}",                        
                     };
                     model.HeatPumpInformationSummaryList.Add(heatPumpSummary);
                 }
@@ -595,8 +593,7 @@ namespace HNTAS.Web.UI.Controllers
                             return new HeatPumpSystem
                             {
                                 Id = plantId,
-                                MaximumHeatOutput = hp.MaximumHeatOutput,
-                                FuelId = hp.FuelOrHeatSource
+                                MaximumHeatOutput = hp.MaximumHeatOutput,                                
                             };
                         })
                         .ToList(),
@@ -675,8 +672,7 @@ namespace HNTAS.Web.UI.Controllers
                 HeatPumpInformationList = ecPlantData?.HeatPumpSystems?
                     .Select(hp => new HeatPumpInformation
                     {
-                        MaximumHeatOutput = hp.MaximumHeatOutput,
-                        FuelOrHeatSource = hp.FuelId
+                        MaximumHeatOutput = hp.MaximumHeatOutput,                        
                     })
                     .ToList() ?? new List<HeatPumpInformation>()
             };
@@ -728,7 +724,6 @@ namespace HNTAS.Web.UI.Controllers
                     var heatPumpSummary = new HeatPumpInformationSummary
                     {
                         MaximumHeatOutput = $"Maximum heat output (kWth) - {heatPumpInfo.MaximumHeatOutput}",
-                        FuelOrHeatSourceValue = $"Fuel - {fuelTypes?.FirstOrDefault(f => f.FuelId == heatPumpInfo.FuelOrHeatSource)?.Type}"
                     };
                     model.HeatPumpInformationSummaryList.Add(heatPumpSummary);
                 }

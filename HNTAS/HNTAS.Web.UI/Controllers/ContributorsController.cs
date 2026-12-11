@@ -770,6 +770,7 @@ namespace HNTAS.Web.UI.Controllers
 
             var addContributorModel = _sessionHelper.GetFromSession<AddContributorViewModel>(HttpContext, SessionKeys.AddContributorViewModelSessionKey);
             ViewBag.ChangeEmailAction = addContributorModel!.InviteNewContributor == true ? nameof(NewContributorEmail) : "ExistingContributorsList";
+            ViewBag.InvitedRole = GetRole().ToLowerInvariant();
             var model = _sessionHelper.GetFromSession<CheckYourAnswersViewModel>(HttpContext, SessionKeys.CheckYourAnswersContributorsModelSessionKey) ?? CreateCYAModel();            
             return View(model);
         }
@@ -781,6 +782,7 @@ namespace HNTAS.Web.UI.Controllers
             var backAction = _sessionHelper.GetFromSession<string>(HttpContext, "backAction");
             this.ShowBackButton(backAction);
             ViewBag.RegistrationSource = _sessionHelper.GetFromSession<RegistrationSource>(HttpContext, SessionKeys.RegistrationSourceKey);
+            ViewBag.InvitedRole = GetRole().ToLowerInvariant();
             model = CreateCYAModel();
             if (!ModelState.IsValid)
             {

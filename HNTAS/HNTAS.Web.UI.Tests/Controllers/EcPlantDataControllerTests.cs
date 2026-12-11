@@ -102,8 +102,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 [
                     new HeatPumpInformation
                     {
-                        MaximumHeatOutput = 12,
-                        FuelOrHeatSource = 2
+                        MaximumHeatOutput = 12,                        
                     }
                 ]
             };
@@ -484,8 +483,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
                                 [
                                     new HeatPumpSystem
                                     {
-                                        MaximumHeatOutput = 12,
-                                        FuelId = 2
+                                        MaximumHeatOutput = 12,                                        
                                     }
                                 ],
                                 HeatRecoverySources =
