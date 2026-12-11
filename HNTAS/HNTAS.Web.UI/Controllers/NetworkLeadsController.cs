@@ -85,13 +85,13 @@ namespace HNTAS.Web.UI.Controllers
             //check if the user is rp
             if (existingUser != null && existingUser.Roles.Contains(UserRole.ResponsibleParty))
             {
-                ModelState.AddModelError("EmailAddress", "This user cannot be added as a Network Manager");
+                ModelState.AddModelError("EmailAddress", "This user cannot be added as a Heat network manager");
                 return View(nameof(InviteLeadByEmail), model);
             }
             else if (existingUser != null && existingUser.ContributingOrganisations?.Contains(orgId!) == true)
             {
                 ModelState.AddModelError(
-                    "EmailAddress","This user cannot be added as a Network Manager");
+                    "EmailAddress","This user cannot be added as a Heat network manager");
 
                 return View(nameof(InviteLeadByEmail), model);
             }
@@ -253,7 +253,7 @@ namespace HNTAS.Web.UI.Controllers
             {
                 ModelState.AddModelError(
                    nameof(model.WorksForSameOrganisation),
-                   $"Select whether you and the network manager work for the same organisation");
+                   $"Select whether you and the heat network manager work for the same organisation");
             }
 
             if (model.WorksForSameOrganisation == false && string.IsNullOrWhiteSpace(model.OrganisationName))
@@ -373,7 +373,7 @@ namespace HNTAS.Web.UI.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An error occurred while processing the network manager invitation.");
+                _logger.LogError(ex, "An error occurred while processing the heat network manager invitation.");
 
                 return View(nameof(CheckYourAnswers), model);
             }
@@ -412,7 +412,7 @@ namespace HNTAS.Web.UI.Controllers
                 WorkForSameOrganisation = sameOrgDetails?.WorksForSameOrganisation,
                 WorkingOrganisationName = sameOrgDetails?.OrganisationName,
                 InviteForFirstTime = leadDetails?.InviteForFirstTime ?? false,
-                InvitedRole = "Network Manager"
+                InvitedRole = "Heat network manager"
             };
         }
     }

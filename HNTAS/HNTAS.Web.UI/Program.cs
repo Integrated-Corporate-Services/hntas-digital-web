@@ -633,47 +633,6 @@ app.Use(async (context, next) =>
     await next();
 });
 
-app.UseForwardedHeaders();
-
-// Security clickjacking fix : Add Security Headers Middleware
-app.Use(async (context, next) =>
-{
-    context.Response.Headers["X-Frame-Options"] = "SAMEORIGIN";
-
-    var connectSrc = string.Join(" ",
-    [
-        "connect-src",
-        "'self'",
-        "https://*.powerbi.com",
-        "https://*.analysis.windows.net",
-        "https://login.microsoftonline.com",
-        "https://*.google-analytics.com"
-    ]);
-
-    if (builder.Environment.EnvironmentName == "Local")
-    {
-        connectSrc += " http://localhost:* ws://localhost:*";
-    }
-
-    var csp =
-           "default-src 'self'; " +
-           "font-src 'self'; " +
-           "img-src 'self' data: https://*.powerbi.com https://www.googletagmanager.com https://*.google-analytics.com; " + 
-           "object-src 'none'; " +
-           "script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com; " + 
-           "style-src 'self' 'unsafe-inline'; " +
-           "frame-src 'self' https://app.powerbi.com https://*.powerbi.com; " +
-           connectSrc + ";";
-
-    context.Response.Headers["Content-Security-Policy"] = csp;
-
-    context.Response.Headers["X-Content-Type-Options"] = "nosniff";
-    context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-    context.Response.Headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=(), accelerometer=()";
-
-    await next();
-});
-
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
