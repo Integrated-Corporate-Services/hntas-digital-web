@@ -2,7 +2,7 @@
 @model HNTAS.Web.UI.Models.User.ManageLeadsModel
 
 @{
-    ViewData["Title"] = "Network managers";
+    ViewData["Title"] = "Heat network managers";
 }
 
 @section BeforeMain {
@@ -13,7 +13,7 @@
                 <a class="govuk-breadcrumbs__link" href="@Url.Action("UserAccount", "Dashboard")">Dashboard</a>
             </li>
             <li class="govuk-breadcrumbs__list-item">
-                Network managers
+                Heat network managers
             </li>
         </ol>
     </nav>
@@ -22,7 +22,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
         <span class="govuk-caption-l">@ViewBag.OrganisationName</span>
-        <h1 class="govuk-heading-l" id="network-leads-list-heading">Network managers</h1>
+        <h1 class="govuk-heading-l" id="network-leads-list-heading">Heat network managers</h1>
         
         @if (Model.NetworkLeads.Count == 0)
         {
@@ -30,12 +30,12 @@
         }
         
         <a href="@Url.Action("Start", "NetworkLeads")" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-            Invite a network manager
+            Invite a heat network manager
         </a>
 
         @if(Model.NetworkLeads.Count != 0)
         {
-            <h2 class="govuk-heading-m">Current network managers</h2>
+            <h2 class="govuk-heading-m">Current heat network managers</h2>
             <div class="govuk-overflow-container">
                 <table class="govuk-table moj-sortable-table" data-module="moj-sortable-table">
                     <thead class="govuk-table__head">

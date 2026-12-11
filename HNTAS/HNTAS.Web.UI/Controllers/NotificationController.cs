@@ -114,6 +114,11 @@ namespace HNTAS.Web.UI.Controllers
             {
                 return RedirectToAction("ManageContributors", "Contributors");
             }
+            else if (actionDetails["action"] == NotificationHistoryActions.HeatNetworkManagers)
+            {
+                return RedirectToAction("ManageLeads", "NetworkLeads");
+            }
+            //this is suport for the old notification history actions, which are no longer used but may still be present in the database
             else if (actionDetails["action"] == NotificationHistoryActions.NetworkManagers)
             {
                 return RedirectToAction("ManageLeads", "NetworkLeads");
