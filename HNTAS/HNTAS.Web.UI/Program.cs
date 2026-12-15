@@ -93,7 +93,7 @@ builder.Services.AddSingleton(new JsonSerializerOptions
         new OrganisationResponseJsonConverter(),
         new HeatNetworkResponseJsonConverter(),
         new RegisteredAddressJsonConverter(),
-        new ManagedUserResponseJsonConverter(),
+        new InvitedUserDetailsResponseJsonConverter(),
         new InvitedUserResponseJsonConverter(),
         new HnRoleMappingJsonConverter(),
         new SoaJourneyDataJsonConverter(),
@@ -158,7 +158,7 @@ builder.Services.AddSingleton(new JsonSerializerOptions
         new SoaStatusWithCountExistingNetworkJsonConverter(),
         new PagedResultOfUserNetworkDetailsResponseJsonConverter(),
         new UserNetworkDetailsResponseJsonConverter(),
-        new PagedResultOfManagedUserResponseJsonConverter(),
+        new PagedResultOfInvitedUserDetailsResponseJsonConverter(),
         new InvitationJsonConverter(),
         new FuelTypeJsonConverter(),        
         new HeatRecoveryJsonConverter(),
@@ -171,8 +171,8 @@ builder.Services.AddSingleton(new JsonSerializerOptions
         new HeatPumpSystemJsonConverter(),
         new HeatRecoverySourceJsonConverter(),
         new BoilerPlantJsonConverter(),
-        new PagedResultOfContributorResultJsonConverter(),
-        new ContributorResultJsonConverter(),
+        new PagedResultOfGroupedUserResultJsonConverter(),
+        new GroupedUserResultJsonConverter(),
         new HnRoleMappingsUserResultJsonConverter()
     }
 });

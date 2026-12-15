@@ -26,12 +26,12 @@ using HNTAS.Api.Client.Client;
 namespace HNTAS.Api.Client.Model
 {
     /// <summary>
-    /// ManagedUserResponse
+    /// InvitedUserDetailsResponse
     /// </summary>
-    public partial class ManagedUserResponse : IValidatableObject
+    public partial class InvitedUserDetailsResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ManagedUserResponse" /> class.
+        /// Initializes a new instance of the <see cref="InvitedUserDetailsResponse" /> class.
         /// </summary>
         /// <param name="id">id</param>
         /// <param name="name">name</param>
@@ -41,7 +41,7 @@ namespace HNTAS.Api.Client.Model
         /// <param name="roles">roles</param>
         /// <param name="invitedAt">invitedAt</param>
         [JsonConstructor]
-        public ManagedUserResponse(Option<string?> id = default, Option<string?> name = default, Option<string?> emailId = default, Option<string?> status = default, Option<List<HeatNetworkInfo>?> heatNetworks = default, Option<List<string>?> roles = default, Option<DateTimeOffset?> invitedAt = default)
+        public InvitedUserDetailsResponse(Option<string?> id = default, Option<string?> name = default, Option<string?> emailId = default, Option<string?> status = default, Option<List<HeatNetworkInfo>?> heatNetworks = default, Option<List<string>?> roles = default, Option<DateTimeOffset?> invitedAt = default)
         {
             IdOption = id;
             NameOption = name;
@@ -153,7 +153,7 @@ namespace HNTAS.Api.Client.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ManagedUserResponse {\n");
+            sb.Append("class InvitedUserDetailsResponse {\n");
             sb.Append("  Id: ").Append(Id).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  EmailId: ").Append(EmailId).Append("\n");
@@ -177,9 +177,9 @@ namespace HNTAS.Api.Client.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="ManagedUserResponse" />
+    /// A Json converter for type <see cref="InvitedUserDetailsResponse" />
     /// </summary>
-    public class ManagedUserResponseJsonConverter : JsonConverter<ManagedUserResponse>
+    public class InvitedUserDetailsResponseJsonConverter : JsonConverter<InvitedUserDetailsResponse>
     {
         /// <summary>
         /// The format to use to serialize InvitedAt
@@ -187,14 +187,14 @@ namespace HNTAS.Api.Client.Model
         public static string InvitedAtFormat { get; set; } = "yyyy'-'MM'-'dd'T'HH':'mm':'ss'.'fffffffK";
 
         /// <summary>
-        /// Deserializes json to <see cref="ManagedUserResponse" />
+        /// Deserializes json to <see cref="InvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override ManagedUserResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override InvitedUserDetailsResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -254,87 +254,87 @@ namespace HNTAS.Api.Client.Model
             }
 
             if (id.IsSet && id.Value == null)
-                throw new ArgumentNullException(nameof(id), "Property is not nullable for class ManagedUserResponse.");
+                throw new ArgumentNullException(nameof(id), "Property is not nullable for class InvitedUserDetailsResponse.");
 
             if (name.IsSet && name.Value == null)
-                throw new ArgumentNullException(nameof(name), "Property is not nullable for class ManagedUserResponse.");
+                throw new ArgumentNullException(nameof(name), "Property is not nullable for class InvitedUserDetailsResponse.");
 
             if (emailId.IsSet && emailId.Value == null)
-                throw new ArgumentNullException(nameof(emailId), "Property is not nullable for class ManagedUserResponse.");
+                throw new ArgumentNullException(nameof(emailId), "Property is not nullable for class InvitedUserDetailsResponse.");
 
             if (status.IsSet && status.Value == null)
-                throw new ArgumentNullException(nameof(status), "Property is not nullable for class ManagedUserResponse.");
+                throw new ArgumentNullException(nameof(status), "Property is not nullable for class InvitedUserDetailsResponse.");
 
-            return new ManagedUserResponse(id, name, emailId, status, heatNetworks, roles, invitedAt);
+            return new InvitedUserDetailsResponse(id, name, emailId, status, heatNetworks, roles, invitedAt);
         }
 
         /// <summary>
-        /// Serializes a <see cref="ManagedUserResponse" />
+        /// Serializes a <see cref="InvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="managedUserResponse"></param>
+        /// <param name="invitedUserDetailsResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, ManagedUserResponse managedUserResponse, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, InvitedUserDetailsResponse invitedUserDetailsResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, managedUserResponse, jsonSerializerOptions);
+            WriteProperties(writer, invitedUserDetailsResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="ManagedUserResponse" />
+        /// Serializes the properties of <see cref="InvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="managedUserResponse"></param>
+        /// <param name="invitedUserDetailsResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, ManagedUserResponse managedUserResponse, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, InvitedUserDetailsResponse invitedUserDetailsResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (managedUserResponse.IdOption.IsSet && managedUserResponse.Id == null)
-                throw new ArgumentNullException(nameof(managedUserResponse.Id), "Property is required for class ManagedUserResponse.");
+            if (invitedUserDetailsResponse.IdOption.IsSet && invitedUserDetailsResponse.Id == null)
+                throw new ArgumentNullException(nameof(invitedUserDetailsResponse.Id), "Property is required for class InvitedUserDetailsResponse.");
 
-            if (managedUserResponse.NameOption.IsSet && managedUserResponse.Name == null)
-                throw new ArgumentNullException(nameof(managedUserResponse.Name), "Property is required for class ManagedUserResponse.");
+            if (invitedUserDetailsResponse.NameOption.IsSet && invitedUserDetailsResponse.Name == null)
+                throw new ArgumentNullException(nameof(invitedUserDetailsResponse.Name), "Property is required for class InvitedUserDetailsResponse.");
 
-            if (managedUserResponse.EmailIdOption.IsSet && managedUserResponse.EmailId == null)
-                throw new ArgumentNullException(nameof(managedUserResponse.EmailId), "Property is required for class ManagedUserResponse.");
+            if (invitedUserDetailsResponse.EmailIdOption.IsSet && invitedUserDetailsResponse.EmailId == null)
+                throw new ArgumentNullException(nameof(invitedUserDetailsResponse.EmailId), "Property is required for class InvitedUserDetailsResponse.");
 
-            if (managedUserResponse.StatusOption.IsSet && managedUserResponse.Status == null)
-                throw new ArgumentNullException(nameof(managedUserResponse.Status), "Property is required for class ManagedUserResponse.");
+            if (invitedUserDetailsResponse.StatusOption.IsSet && invitedUserDetailsResponse.Status == null)
+                throw new ArgumentNullException(nameof(invitedUserDetailsResponse.Status), "Property is required for class InvitedUserDetailsResponse.");
 
-            if (managedUserResponse.IdOption.IsSet)
-                writer.WriteString("id", managedUserResponse.Id);
+            if (invitedUserDetailsResponse.IdOption.IsSet)
+                writer.WriteString("id", invitedUserDetailsResponse.Id);
 
-            if (managedUserResponse.NameOption.IsSet)
-                writer.WriteString("name", managedUserResponse.Name);
+            if (invitedUserDetailsResponse.NameOption.IsSet)
+                writer.WriteString("name", invitedUserDetailsResponse.Name);
 
-            if (managedUserResponse.EmailIdOption.IsSet)
-                writer.WriteString("emailId", managedUserResponse.EmailId);
+            if (invitedUserDetailsResponse.EmailIdOption.IsSet)
+                writer.WriteString("emailId", invitedUserDetailsResponse.EmailId);
 
-            if (managedUserResponse.StatusOption.IsSet)
-                writer.WriteString("status", managedUserResponse.Status);
+            if (invitedUserDetailsResponse.StatusOption.IsSet)
+                writer.WriteString("status", invitedUserDetailsResponse.Status);
 
-            if (managedUserResponse.HeatNetworksOption.IsSet)
-                if (managedUserResponse.HeatNetworksOption.Value != null)
+            if (invitedUserDetailsResponse.HeatNetworksOption.IsSet)
+                if (invitedUserDetailsResponse.HeatNetworksOption.Value != null)
                 {
                     writer.WritePropertyName("heatNetworks");
-                    JsonSerializer.Serialize(writer, managedUserResponse.HeatNetworks, jsonSerializerOptions);
+                    JsonSerializer.Serialize(writer, invitedUserDetailsResponse.HeatNetworks, jsonSerializerOptions);
                 }
                 else
                     writer.WriteNull("heatNetworks");
-            if (managedUserResponse.RolesOption.IsSet)
-                if (managedUserResponse.RolesOption.Value != null)
+            if (invitedUserDetailsResponse.RolesOption.IsSet)
+                if (invitedUserDetailsResponse.RolesOption.Value != null)
                 {
                     writer.WritePropertyName("roles");
-                    JsonSerializer.Serialize(writer, managedUserResponse.Roles, jsonSerializerOptions);
+                    JsonSerializer.Serialize(writer, invitedUserDetailsResponse.Roles, jsonSerializerOptions);
                 }
                 else
                     writer.WriteNull("roles");
-            if (managedUserResponse.InvitedAtOption.IsSet)
-                if (managedUserResponse.InvitedAtOption.Value != null)
-                    writer.WriteString("invitedAt", managedUserResponse.InvitedAtOption.Value!.Value.ToString(InvitedAtFormat));
+            if (invitedUserDetailsResponse.InvitedAtOption.IsSet)
+                if (invitedUserDetailsResponse.InvitedAtOption.Value != null)
+                    writer.WriteString("invitedAt", invitedUserDetailsResponse.InvitedAtOption.Value!.Value.ToString(InvitedAtFormat));
                 else
                     writer.WriteNull("invitedAt");
         }

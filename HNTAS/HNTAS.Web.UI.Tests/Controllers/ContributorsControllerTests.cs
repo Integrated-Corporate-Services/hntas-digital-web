@@ -2,6 +2,7 @@
 using HNTAS.Web.UI.Controllers;
 using HNTAS.Web.UI.Helpers;
 using HNTAS.Web.UI.Models.Contributors;
+using HNTAS.Web.UI.Models.Users;
 using HNTAS.Web.UI.Services;
 using HNTAS.Web.UI.Services.Core;
 using Microsoft.AspNetCore.Http;
@@ -84,17 +85,18 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 .Returns(orgName);
 
             _invitationServiceMock
-                .Setup(x => x.GetOrganisationGroupedDdhAndContributor(
+                .Setup(x => x.GetOrganisationGroupedUsersAsync(
                     orgId,
+                    It.IsAny<List<string>>(),
                     It.IsAny<int>(),
                     It.IsAny<int>(),
                     It.IsAny<string>(),
                     It.IsAny<string>()))
-                .ReturnsAsync(new PagedResultOfContributorResult
+                .ReturnsAsync(new PagedResultOfGroupedUserResult
                 {
-                    Items = new List<ContributorResult>
+                    Items = new List<GroupedUserResult>
                     {
-                        new ContributorResult
+                        new GroupedUserResult
                         {
                             UserId = "1",
                             Name = "Test User",
@@ -112,7 +114,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
 
-            var model = Assert.IsType<ManageContributorsViewModel>(
+            var model = Assert.IsType<GroupedUsersViewModel>(
                 viewResult.Model);
 
             Assert.Single(model.Contributors);
@@ -133,7 +135,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             Assert.Equal("Test Organisation", _controller.ViewBag.OrganisationName);
 
             _invitationServiceMock.Verify(
-                x => x.GetOrganisationGroupedDdhAndContributor(orgId, 1, 20, "name", "asc"), Times.Once);
+                x => x.GetOrganisationGroupedUsersAsync(orgId, It.IsAny<List<string>>(), 1, 20, "name", "asc"), Times.Once);
         }
 
         [Fact]

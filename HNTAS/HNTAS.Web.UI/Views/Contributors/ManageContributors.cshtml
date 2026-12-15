@@ -1,5 +1,5 @@
-﻿@using HNTAS.Web.UI.Models.Contributors
-@model ManageContributorsViewModel
+﻿@using HNTAS.Web.UI.Models.Users
+@model GroupedUsersViewModel
 
 @{
     ViewData["Title"] = "Duty holders and contributors – Certify your heat networks";
@@ -100,9 +100,9 @@
                                     Email @GetSortIcon("Email")
                                 </a>
                             </th>
-                            <th scope="col" class="govuk-table__header">
-                                <a class="govuk-link govuk-link--no-visited-state">
-                                    Organisation name
+                            <th scope="col" class="govuk-table__header" aria-sort="@GetAriaSort("OrganisationName")">
+                                <a class="govuk-link govuk-link--no-visited-state" href="@GetSortUrl("OrganisationName")">
+                                    Organisation name @GetSortIcon("OrganisationName")
                                 </a>
                             </th>
                         </tr>

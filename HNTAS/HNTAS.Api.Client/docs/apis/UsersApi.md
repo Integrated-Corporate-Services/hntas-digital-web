@@ -5,7 +5,6 @@ All URIs are relative to *https://localhost:7117*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**ApiUsersContributorRolesGet**](UsersApi.md#apiuserscontributorrolesget) | **GET** /api/Users/contributor-roles |  |
-| [**ApiUsersDdhAndContributorsPaginatedGet**](UsersApi.md#apiusersddhandcontributorspaginatedget) | **GET** /api/Users/ddh-and-contributors-paginated |  |
 | [**ApiUsersEmailEmailIdGet**](UsersApi.md#apiusersemailemailidget) | **GET** /api/Users/email/{emailId} |  |
 | [**ApiUsersGet**](UsersApi.md#apiusersget) | **GET** /api/Users |  |
 | [**ApiUsersHeatNetworkHnIdRolesGet**](UsersApi.md#apiusersheatnetworkhnidrolesget) | **GET** /api/Users/heat-network/{hnId}/roles |  |
@@ -13,6 +12,7 @@ All URIs are relative to *https://localhost:7117*
 | [**ApiUsersIdOrgDetailsPatch**](UsersApi.md#apiusersidorgdetailspatch) | **PATCH** /api/Users/{id}/org-details |  |
 | [**ApiUsersIdUserDetailsPatch**](UsersApi.md#apiusersiduserdetailspatch) | **PATCH** /api/Users/{id}/user-details |  |
 | [**ApiUsersInitialEntryPost**](UsersApi.md#apiusersinitialentrypost) | **POST** /api/Users/initial-entry |  |
+| [**ApiUsersInvitedUsersPaginatedGet**](UsersApi.md#apiusersinviteduserspaginatedget) | **GET** /api/Users/invited-users-paginated |  |
 | [**ApiUsersIsActiveUserEmailIdGet**](UsersApi.md#apiusersisactiveuseremailidget) | **GET** /api/Users/is-active-user/{emailId} |  |
 | [**ApiUsersIsRpUserEmailIdGet**](UsersApi.md#apiusersisrpuseremailidget) | **GET** /api/Users/is-rp-user/{emailId} |  |
 | [**ApiUsersManagedUsersGet**](UsersApi.md#apiusersmanagedusersget) | **GET** /api/Users/managed-users |  |
@@ -54,46 +54,6 @@ This endpoint does not need any parameter.
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 | **200** | OK |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
-<a id="apiusersddhandcontributorspaginatedget"></a>
-# **ApiUsersDdhAndContributorsPaginatedGet**
-> PagedResultOfManagedUserResponse ApiUsersDdhAndContributorsPaginatedGet (string invitationId = null, string organisationId = null, int pageNumber = null, int pageSize = null, string sortBy = null, string sortDirection = null)
-
-
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **invitationId** | **string** |  | [optional]  |
-| **organisationId** | **string** |  | [optional]  |
-| **pageNumber** | **int** |  | [optional] [default to 1] |
-| **pageSize** | **int** |  | [optional] [default to 10] |
-| **sortBy** | **string** |  | [optional] [default to &quot;firstName&quot;] |
-| **sortDirection** | **string** |  | [optional] [default to &quot;asc&quot;] |
-
-### Return type
-
-[**PagedResultOfManagedUserResponse**](PagedResultOfManagedUserResponse.md)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: Not defined
- - **Accept**: application/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **200** | OK |  -  |
-| **404** | Not Found |  -  |
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
@@ -350,6 +310,47 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
+<a id="apiusersinviteduserspaginatedget"></a>
+# **ApiUsersInvitedUsersPaginatedGet**
+> PagedResultOfInvitedUserDetailsResponse ApiUsersInvitedUsersPaginatedGet (string invitationId = null, string organisationId = null, List<string> roles = null, int pageNumber = null, int pageSize = null, string sortBy = null, string sortDirection = null)
+
+
+
+
+### Parameters
+
+| Name | Type | Description | Notes |
+|------|------|-------------|-------|
+| **invitationId** | **string** |  | [optional]  |
+| **organisationId** | **string** |  | [optional]  |
+| **roles** | [**List&lt;string&gt;**](string.md) |  | [optional]  |
+| **pageNumber** | **int** |  | [optional] [default to 1] |
+| **pageSize** | **int** |  | [optional] [default to 10] |
+| **sortBy** | **string** |  | [optional] [default to &quot;firstName&quot;] |
+| **sortDirection** | **string** |  | [optional] [default to &quot;asc&quot;] |
+
+### Return type
+
+[**PagedResultOfInvitedUserDetailsResponse**](PagedResultOfInvitedUserDetailsResponse.md)
+
+### Authorization
+
+[Bearer](../README.md#Bearer)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+
+### HTTP response details
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+| **200** | OK |  -  |
+| **404** | Not Found |  -  |
+
+[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
+
 <a id="apiusersisactiveuseremailidget"></a>
 # **ApiUsersIsActiveUserEmailIdGet**
 > bool ApiUsersIsActiveUserEmailIdGet (string emailId)
@@ -423,7 +424,7 @@ void (empty response body)
 
 <a id="apiusersmanagedusersget"></a>
 # **ApiUsersManagedUsersGet**
-> List&lt;ManagedUserResponse&gt; ApiUsersManagedUsersGet (string userId = null, bool networkManagersOnly = null)
+> List&lt;InvitedUserDetailsResponse&gt; ApiUsersManagedUsersGet (string userId = null, bool networkManagersOnly = null)
 
 
 
@@ -437,7 +438,7 @@ void (empty response body)
 
 ### Return type
 
-[**List&lt;ManagedUserResponse&gt;**](ManagedUserResponse.md)
+[**List&lt;InvitedUserDetailsResponse&gt;**](InvitedUserDetailsResponse.md)
 
 ### Authorization
 

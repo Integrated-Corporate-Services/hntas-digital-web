@@ -1,8 +1,54 @@
-﻿@using HNTAS.Web.UI.Helpers
-@model HNTAS.Web.UI.Models.User.ManageLeadsModel
+﻿@using HNTAS.Web.UI.Models.Users
+@model GroupedUsersViewModel
 
 @{
     ViewData["Title"] = "Heat network managers";
+
+    string GetNextDirection(string column)
+    {
+        if (Model.SortBy.Equals(column, StringComparison.OrdinalIgnoreCase))
+        {
+            return Model.SortDirection == "asc" ? "desc" : "asc";
+        }
+        return "asc";
+    }
+
+    string GetAriaSort(string column)
+    {
+        if (Model.SortBy.Equals(column, StringComparison.OrdinalIgnoreCase))
+        {
+            return Model.SortDirection == "asc" ? "ascending" : "descending";
+        }
+        return "none";
+    }
+
+    string GetSortUrl(string column)
+    {
+        return Url.Action("ManageLeads", new
+        {
+            pageNumber = Model.PageNumber,
+            pageSize = Model.PageSize,
+            sortBy = column,
+            sortDirection = GetNextDirection(column)
+        }) ?? "#";
+    }
+
+    Microsoft.AspNetCore.Html.IHtmlContent GetSortIcon(string column)
+    {
+        if (Model.SortBy.Equals(column, StringComparison.OrdinalIgnoreCase))
+        {
+            if (Model.SortDirection == "asc")
+            {
+                return Html.Raw("<svg class='govuk-!-margin-left-1' width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><path d='M6 2L10 8H2L6 2Z' fill='currentColor'/></svg>");
+            }
+            else
+            {
+                return Html.Raw("<svg class='govuk-!-margin-left-1' width='12' height='12' viewBox='0 0 12 12' fill='none' xmlns='http://www.w3.org/2000/svg' aria-hidden='true' focusable='false'><path d='M6 10L2 4H10L6 10Z' fill='currentColor'/></svg>");
+            }
+        }
+        return Html.Raw(string.Empty);
+
+    }
 }
 
 @section BeforeMain {
@@ -21,46 +67,138 @@
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-full">
+
         <span class="govuk-caption-l">@ViewBag.OrganisationName</span>
         <h1 class="govuk-heading-l" id="network-leads-list-heading">Heat network managers</h1>
-        
-        @if (Model.NetworkLeads.Count == 0)
-        {
-            <p class="govuk-body">You do not have anyone currently added to your organisation.</p>
-        }
-        
-        <a href="@Url.Action("Start", "NetworkLeads")" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
-            Invite a heat network manager
-        </a>
 
-        @if(Model.NetworkLeads.Count != 0)
+        <div class="govuk-!-margin-bottom-6">
+            <a href="@Url.Action("Start", "NetworkLeads")" role="button" draggable="false" class="govuk-button" data-module="govuk-button">
+                Invite a heat network manager
+            </a>
+        </div>
+
+        <h2 class="govuk-heading-m">Current heat network managers</h2>
+
+        @if (Model.Contributors != null && Model.Contributors.Any())
         {
-            <h2 class="govuk-heading-m">Current heat network managers</h2>
-            <div class="govuk-overflow-container">
-                <table class="govuk-table moj-sortable-table" data-module="moj-sortable-table">
+            <div class="govuk-table-container">
+                <table class="govuk-table">
                     <thead class="govuk-table__head">
                         <tr class="govuk-table__row">
-                            <th scope="col" class="govuk-table__header" aria-sort="none">Name</th>
-                            <th scope="col" class="govuk-table__header" aria-sort="none">Email</th>
-                            <th scope="col" class="govuk-table__header" aria-sort="none">Organisation name</th>
-                            <th scope="col" class="govuk-table__header" aria-sort="none">Status</th>                            
+                            <th scope="col" class="govuk-table__header" aria-sort="@GetAriaSort("Name")">
+                                <a class="govuk-link govuk-link--no-visited-state" href="@GetSortUrl("Name")">
+                                    Name @GetSortIcon("Name")
+                                </a>
+                            </th>
+                            <th scope="col" class="govuk-table__header" aria-sort="@GetAriaSort("Email")">
+                                <a class="govuk-link govuk-link--no-visited-state" href="@GetSortUrl("Email")">
+                                    Email @GetSortIcon("Email")
+                                </a>
+                            </th>
+                            <th scope="col" class="govuk-table__header" aria-sort="@GetAriaSort("OrganisationName")">
+                                <a class="govuk-link govuk-link--no-visited-state" href="@GetSortUrl("OrganisationName")">
+                                    Organisation name @GetSortIcon("OrganisationName")
+                                </a>
+                            </th>
                         </tr>
                     </thead>
                     <tbody class="govuk-table__body">
-                    @foreach (var networkLead in Model.NetworkLeads)
-                    {
-                        <tr class="govuk-table__row">
-                            <td class="govuk-table__cell">@networkLead.Name</td>
-                            <td class="govuk-table__cell">@networkLead.EmailAddress</td>
-                            <td class="govuk-table__cell">@networkLead.OrganisationName</td>
-                            <td class="govuk-table__cell">
-                                <strong class="govuk-tag @GovUkTagHelper.GetTagClass(networkLead.Status)">@networkLead.Status</strong>
-                            </td>
-                        </tr>
-                    }
+                        @foreach (var contributor in Model.Contributors)
+                        {
+                            <tr class="govuk-table__row">
+                                <td class="govuk-table__cell">
+                                    <a class="govuk-link" asp-action="ViewLead" asp-route-id="@contributor.Id">
+                                        @contributor.Name
+                                    </a>
+                                </td>
+                                <td class="govuk-table__cell">@contributor.Email</td>
+                                <td class="govuk-table__cell">@contributor.OrganisationName</td>
+                            </tr>
+                        }
                     </tbody>
                 </table>
             </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="govuk-pagination" role="navigation" aria-label="Pagination">
+                    @if (Model.PageNumber > 1)
+                    {
+                        <div class="govuk-pagination__prev">
+                            <a class="govuk-link govuk-pagination__link" href="@Url.Action("ManageLeads", new { pageNumber = Model.PageNumber - 1, pageSize = Model.PageSize, sortBy = Model.SortBy, sortDirection = Model.SortDirection })" rel="prev">
+                                <svg class="govuk-pagination__icon govuk-pagination__icon--prev" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+                                    <path d="m6.5938-0.0078125-6.7266 6.7266 6.7441 6.4062 1.377-1.449-4.1856-3.9768h12.896v-2h-12.984l4.2931-4.293-1.414-1.414z"></path>
+                                </svg>
+                                <span class="govuk-pagination__link-title">Previous</span>
+                            </a>
+                        </div>
+                    }
+
+                    <ul class="govuk-pagination__list">
+                        @{
+                            var pagesToShow = new List<int>();
+
+                            void AddPage(int page)
+                            {
+                                if (page >= 1 && page <= Model.TotalPages && !pagesToShow.Contains(page))
+                                {
+                                    pagesToShow.Add(page);
+                                }
+                            }
+
+                            AddPage(1);
+                            AddPage(Model.PageNumber - 1);
+                            AddPage(Model.PageNumber);
+                            AddPage(Model.PageNumber + 1);
+                            AddPage(Model.TotalPages);
+
+                            pagesToShow.Sort();
+
+                            int? previousPage = null;
+
+                            foreach (var i in pagesToShow)
+                            {
+                                if (previousPage.HasValue && i - previousPage.Value > 1)
+                                {
+                                    <li class="govuk-pagination__item govuk-pagination__item--ellipses" aria-hidden="true">...</li>
+                                }
+                                if (i == Model.PageNumber)
+                                {
+                                    <li class="govuk-pagination__item govuk-pagination__item--current">
+                                        <a class="govuk-link govuk-pagination__link" href="#" aria-label="Page @i" aria-current="page">@i</a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li class="govuk-pagination__item">
+                                        <a class="govuk-link govuk-pagination__link" href="@Url.Action("ManageLeads", new { pageNumber = i, pageSize = Model.PageSize, sortBy = Model.SortBy, sortDirection = Model.SortDirection })" aria-label="Page @i">
+                                            @i
+                                        </a>
+                                    </li>
+                                }
+                                previousPage = i;
+                            }
+                        }
+                    </ul>
+
+                    @if (Model.PageNumber < Model.TotalPages)
+                    {
+                        <div class="govuk-pagination__next">
+                            <a class="govuk-link govuk-pagination__link" href="@Url.Action("ManageLeads", new { pageNumber = Model.PageNumber + 1, pageSize = Model.PageSize, sortBy = Model.SortBy, sortDirection = Model.SortDirection })" rel="next">
+                                <span class="govuk-pagination__link-title">Next</span>
+                                <svg class="govuk-pagination__icon govuk-pagination__icon--next" xmlns="http://www.w3.org/2000/svg" height="13" width="15" aria-hidden="true" focusable="false" viewBox="0 0 15 13">
+                                    <path d="m8.107-0.0078125-1.4136 1.414 4.2926 4.293h-12.986v2h12.896l-4.1855 3.9766 1.377 1.4492 6.7441-6.4062-6.7246-6.7266z"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    }
+                </nav>
+            }
         }
+        else
+        {
+            <p class="govuk-body">No current heat network managers found.</p>
+        }
+
     </div>
 </div>
