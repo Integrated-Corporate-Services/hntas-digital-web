@@ -40,58 +40,7 @@ namespace HNTAS.Web.UI.Controllers
             _organisationService = organisationService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> ManageUsers()
-        {
-            try
-            {
-                var userId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.UserModel_Id_SessionKey);
-
-                var users = await _userService.GetManagedUsers(userId);
-                var contributorRoles = await _userService.GetContributorRolesAsync();
-                var userRoles = await _userService.GetUserRolesAsync();
-                var organisationName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
-                var allRoles = contributorRoles.Concat(userRoles).ToList();
-                var currentUserEmailId = "";
-
-                var displayUsers = new List<UserDisplayModel>();
-
-                foreach (var user in users)
-                {
-                    if (user.Id == userId)
-                    {
-                        currentUserEmailId = user.EmailId;
-                    }
-                    displayUsers.Add(new UserDisplayModel
-                    {
-                        Id = user.Id,
-                        EmailAddress = user.EmailId,
-                        Name = user.Name,
-                        Roles = user.Roles.Select(r => allRoles.FirstOrDefault(cr => cr.Name == r.ToString()).Description).ToList(),
-                        Status = user.Status.ToString(),
-                        IsCurrentUser = user.Id == userId,
-                        HeatNetworks = user.HeatNetworks?.Select(hn => hn.Name).ToList()
-                    });
-                }
-
-                var viewModel = new ManageUsersModel
-                {
-                    OrganisationName = organisationName,
-                    Users = displayUsers
-                };
-
-                ViewBag.ShowBackButton = true;
-                ViewBag.BackLinkUrl = Url.Action("UserAccount", "Dashboard");
-
-                return View("ManageUsers", viewModel);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An error occurred while trying to manage users.");
-                TempData["ErrorMessage"] = "An unexpected error occurred. Please try again later";
-                return View("ManageUsers", new ManageUsersModel());
-            }
-        }
+        
 
         [Authorize(Policy = SecurityConstants.Policies.CanAddDDHAndContributor)]
         [HttpGet]

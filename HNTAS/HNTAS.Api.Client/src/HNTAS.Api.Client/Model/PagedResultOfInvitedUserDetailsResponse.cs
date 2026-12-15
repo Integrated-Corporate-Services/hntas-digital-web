@@ -26,12 +26,12 @@ using HNTAS.Api.Client.Client;
 namespace HNTAS.Api.Client.Model
 {
     /// <summary>
-    /// PagedResultOfManagedUserResponse
+    /// PagedResultOfInvitedUserDetailsResponse
     /// </summary>
-    public partial class PagedResultOfManagedUserResponse : IValidatableObject
+    public partial class PagedResultOfInvitedUserDetailsResponse : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="PagedResultOfManagedUserResponse" /> class.
+        /// Initializes a new instance of the <see cref="PagedResultOfInvitedUserDetailsResponse" /> class.
         /// </summary>
         /// <param name="items">items</param>
         /// <param name="pageNumber">pageNumber</param>
@@ -41,7 +41,7 @@ namespace HNTAS.Api.Client.Model
         /// <param name="hasPreviousPage">hasPreviousPage</param>
         /// <param name="hasNextPage">hasNextPage</param>
         [JsonConstructor]
-        public PagedResultOfManagedUserResponse(Option<List<ManagedUserResponse>?> items = default, Option<int?> pageNumber = default, Option<int?> pageSize = default, Option<int?> totalCount = default, Option<int?> totalPages = default, Option<bool?> hasPreviousPage = default, Option<bool?> hasNextPage = default)
+        public PagedResultOfInvitedUserDetailsResponse(Option<List<InvitedUserDetailsResponse>?> items = default, Option<int?> pageNumber = default, Option<int?> pageSize = default, Option<int?> totalCount = default, Option<int?> totalPages = default, Option<bool?> hasPreviousPage = default, Option<bool?> hasNextPage = default)
         {
             ItemsOption = items;
             PageNumberOption = pageNumber;
@@ -60,13 +60,13 @@ namespace HNTAS.Api.Client.Model
         /// </summary>
         [JsonIgnore]
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        public Option<List<ManagedUserResponse>?> ItemsOption { get; private set; }
+        public Option<List<InvitedUserDetailsResponse>?> ItemsOption { get; private set; }
 
         /// <summary>
         /// Gets or Sets Items
         /// </summary>
         [JsonPropertyName("items")]
-        public List<ManagedUserResponse>? Items { get { return this.ItemsOption; } set { this.ItemsOption = new(value); } }
+        public List<InvitedUserDetailsResponse>? Items { get { return this.ItemsOption; } set { this.ItemsOption = new(value); } }
 
         /// <summary>
         /// Used to track the state of PageNumber
@@ -153,7 +153,7 @@ namespace HNTAS.Api.Client.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class PagedResultOfManagedUserResponse {\n");
+            sb.Append("class PagedResultOfInvitedUserDetailsResponse {\n");
             sb.Append("  Items: ").Append(Items).Append("\n");
             sb.Append("  PageNumber: ").Append(PageNumber).Append("\n");
             sb.Append("  PageSize: ").Append(PageSize).Append("\n");
@@ -177,19 +177,19 @@ namespace HNTAS.Api.Client.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="PagedResultOfManagedUserResponse" />
+    /// A Json converter for type <see cref="PagedResultOfInvitedUserDetailsResponse" />
     /// </summary>
-    public class PagedResultOfManagedUserResponseJsonConverter : JsonConverter<PagedResultOfManagedUserResponse>
+    public class PagedResultOfInvitedUserDetailsResponseJsonConverter : JsonConverter<PagedResultOfInvitedUserDetailsResponse>
     {
         /// <summary>
-        /// Deserializes json to <see cref="PagedResultOfManagedUserResponse" />
+        /// Deserializes json to <see cref="PagedResultOfInvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override PagedResultOfManagedUserResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override PagedResultOfInvitedUserDetailsResponse Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -198,7 +198,7 @@ namespace HNTAS.Api.Client.Model
 
             JsonTokenType startingTokenType = utf8JsonReader.TokenType;
 
-            Option<List<ManagedUserResponse>?> items = default;
+            Option<List<InvitedUserDetailsResponse>?> items = default;
             Option<int?> pageNumber = default;
             Option<int?> pageSize = default;
             Option<int?> totalCount = default;
@@ -222,7 +222,7 @@ namespace HNTAS.Api.Client.Model
                     switch (localVarJsonPropertyName)
                     {
                         case "items":
-                            items = new Option<List<ManagedUserResponse>?>(JsonSerializer.Deserialize<List<ManagedUserResponse>>(ref utf8JsonReader, jsonSerializerOptions)!);
+                            items = new Option<List<InvitedUserDetailsResponse>?>(JsonSerializer.Deserialize<List<InvitedUserDetailsResponse>>(ref utf8JsonReader, jsonSerializerOptions)!);
                             break;
                         case "pageNumber":
                             pageNumber = new Option<int?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (int?)null : utf8JsonReader.GetInt32());
@@ -249,78 +249,78 @@ namespace HNTAS.Api.Client.Model
             }
 
             if (items.IsSet && items.Value == null)
-                throw new ArgumentNullException(nameof(items), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(items), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (pageNumber.IsSet && pageNumber.Value == null)
-                throw new ArgumentNullException(nameof(pageNumber), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(pageNumber), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (pageSize.IsSet && pageSize.Value == null)
-                throw new ArgumentNullException(nameof(pageSize), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(pageSize), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (totalCount.IsSet && totalCount.Value == null)
-                throw new ArgumentNullException(nameof(totalCount), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(totalCount), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (totalPages.IsSet && totalPages.Value == null)
-                throw new ArgumentNullException(nameof(totalPages), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(totalPages), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (hasPreviousPage.IsSet && hasPreviousPage.Value == null)
-                throw new ArgumentNullException(nameof(hasPreviousPage), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(hasPreviousPage), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
             if (hasNextPage.IsSet && hasNextPage.Value == null)
-                throw new ArgumentNullException(nameof(hasNextPage), "Property is not nullable for class PagedResultOfManagedUserResponse.");
+                throw new ArgumentNullException(nameof(hasNextPage), "Property is not nullable for class PagedResultOfInvitedUserDetailsResponse.");
 
-            return new PagedResultOfManagedUserResponse(items, pageNumber, pageSize, totalCount, totalPages, hasPreviousPage, hasNextPage);
+            return new PagedResultOfInvitedUserDetailsResponse(items, pageNumber, pageSize, totalCount, totalPages, hasPreviousPage, hasNextPage);
         }
 
         /// <summary>
-        /// Serializes a <see cref="PagedResultOfManagedUserResponse" />
+        /// Serializes a <see cref="PagedResultOfInvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="pagedResultOfManagedUserResponse"></param>
+        /// <param name="pagedResultOfInvitedUserDetailsResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, PagedResultOfManagedUserResponse pagedResultOfManagedUserResponse, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, PagedResultOfInvitedUserDetailsResponse pagedResultOfInvitedUserDetailsResponse, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, pagedResultOfManagedUserResponse, jsonSerializerOptions);
+            WriteProperties(writer, pagedResultOfInvitedUserDetailsResponse, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="PagedResultOfManagedUserResponse" />
+        /// Serializes the properties of <see cref="PagedResultOfInvitedUserDetailsResponse" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="pagedResultOfManagedUserResponse"></param>
+        /// <param name="pagedResultOfInvitedUserDetailsResponse"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, PagedResultOfManagedUserResponse pagedResultOfManagedUserResponse, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, PagedResultOfInvitedUserDetailsResponse pagedResultOfInvitedUserDetailsResponse, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (pagedResultOfManagedUserResponse.ItemsOption.IsSet && pagedResultOfManagedUserResponse.Items == null)
-                throw new ArgumentNullException(nameof(pagedResultOfManagedUserResponse.Items), "Property is required for class PagedResultOfManagedUserResponse.");
+            if (pagedResultOfInvitedUserDetailsResponse.ItemsOption.IsSet && pagedResultOfInvitedUserDetailsResponse.Items == null)
+                throw new ArgumentNullException(nameof(pagedResultOfInvitedUserDetailsResponse.Items), "Property is required for class PagedResultOfInvitedUserDetailsResponse.");
 
-            if (pagedResultOfManagedUserResponse.ItemsOption.IsSet)
+            if (pagedResultOfInvitedUserDetailsResponse.ItemsOption.IsSet)
             {
                 writer.WritePropertyName("items");
-                JsonSerializer.Serialize(writer, pagedResultOfManagedUserResponse.Items, jsonSerializerOptions);
+                JsonSerializer.Serialize(writer, pagedResultOfInvitedUserDetailsResponse.Items, jsonSerializerOptions);
             }
-            if (pagedResultOfManagedUserResponse.PageNumberOption.IsSet)
-                writer.WriteNumber("pageNumber", pagedResultOfManagedUserResponse.PageNumberOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.PageNumberOption.IsSet)
+                writer.WriteNumber("pageNumber", pagedResultOfInvitedUserDetailsResponse.PageNumberOption.Value!.Value);
 
-            if (pagedResultOfManagedUserResponse.PageSizeOption.IsSet)
-                writer.WriteNumber("pageSize", pagedResultOfManagedUserResponse.PageSizeOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.PageSizeOption.IsSet)
+                writer.WriteNumber("pageSize", pagedResultOfInvitedUserDetailsResponse.PageSizeOption.Value!.Value);
 
-            if (pagedResultOfManagedUserResponse.TotalCountOption.IsSet)
-                writer.WriteNumber("totalCount", pagedResultOfManagedUserResponse.TotalCountOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.TotalCountOption.IsSet)
+                writer.WriteNumber("totalCount", pagedResultOfInvitedUserDetailsResponse.TotalCountOption.Value!.Value);
 
-            if (pagedResultOfManagedUserResponse.TotalPagesOption.IsSet)
-                writer.WriteNumber("totalPages", pagedResultOfManagedUserResponse.TotalPagesOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.TotalPagesOption.IsSet)
+                writer.WriteNumber("totalPages", pagedResultOfInvitedUserDetailsResponse.TotalPagesOption.Value!.Value);
 
-            if (pagedResultOfManagedUserResponse.HasPreviousPageOption.IsSet)
-                writer.WriteBoolean("hasPreviousPage", pagedResultOfManagedUserResponse.HasPreviousPageOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.HasPreviousPageOption.IsSet)
+                writer.WriteBoolean("hasPreviousPage", pagedResultOfInvitedUserDetailsResponse.HasPreviousPageOption.Value!.Value);
 
-            if (pagedResultOfManagedUserResponse.HasNextPageOption.IsSet)
-                writer.WriteBoolean("hasNextPage", pagedResultOfManagedUserResponse.HasNextPageOption.Value!.Value);
+            if (pagedResultOfInvitedUserDetailsResponse.HasNextPageOption.IsSet)
+                writer.WriteBoolean("hasNextPage", pagedResultOfInvitedUserDetailsResponse.HasNextPageOption.Value!.Value);
         }
     }
 }
