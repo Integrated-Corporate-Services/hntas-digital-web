@@ -60,7 +60,8 @@ namespace HNTAS.Web.UI.Models
 
     public class CheckYourAnswersHeatNetworkModel
     {
-        public string DoesHnHaveMoreThan6Dwellings { get; set; }
+        public string? HeatNetworkChange { get; set; }
+        public string? DoesHnHaveMoreThan6Dwellings { get; set; }
         public string? OrgId { get; set; }
         public string? HeatNetworkType { get; set; }
         public string? HasOwnEnergyCenter { get; set; }

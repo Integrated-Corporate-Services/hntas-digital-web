@@ -5677,6 +5677,7 @@ components:
             updatedAt: 2000-01-23T04:56:07.000+00:00
           orgId: orgId
           mainEnergyCentreName: mainEnergyCentreName
+          isNetworkChangedSinceAuthenticated: true
           createdAt: 2000-01-23T04:56:07.000+00:00
           ofgemUserEmailId: ofgemUserEmailId
           additionalDescription: additionalDescription
@@ -6128,6 +6129,7 @@ components:
             updatedAt: 2000-01-23T04:56:07.000+00:00
           orgId: orgId
           mainEnergyCentreName: mainEnergyCentreName
+          isNetworkChangedSinceAuthenticated: true
           createdAt: 2000-01-23T04:56:07.000+00:00
           ofgemUserEmailId: ofgemUserEmailId
           additionalDescription: additionalDescription
@@ -6588,6 +6590,7 @@ components:
           updatedAt: 2000-01-23T04:56:07.000+00:00
         orgId: orgId
         mainEnergyCentreName: mainEnergyCentreName
+        isNetworkChangedSinceAuthenticated: true
         createdAt: 2000-01-23T04:56:07.000+00:00
         ofgemUserEmailId: ofgemUserEmailId
         energyCentreType: SuppliesMultipleBuildings
@@ -6669,6 +6672,7 @@ components:
           nullable: true
           type: string
         suppliesSixOrMoreUnits:
+          nullable: true
           type: boolean
         networkBuildStatus:
           $ref: "#/components/schemas/NullableOfNetworkBuildStatus"
@@ -6729,6 +6733,9 @@ components:
           format: date-time
           nullable: true
           type: string
+        isNetworkChangedSinceAuthenticated:
+          nullable: true
+          type: boolean
         createdBy:
           type: string
         createdAt:
@@ -7512,6 +7519,7 @@ components:
           updatedAt: 2000-01-23T04:56:07.000+00:00
         orgId: orgId
         mainEnergyCentreName: mainEnergyCentreName
+        isNetworkChangedSinceAuthenticated: true
         createdAt: 2000-01-23T04:56:07.000+00:00
         ofgemUserEmailId: ofgemUserEmailId
         additionalDescription: additionalDescription
@@ -7654,6 +7662,9 @@ components:
         ofgemUserEmailId:
           nullable: true
           type: string
+        isNetworkChangedSinceAuthenticated:
+          nullable: true
+          type: boolean
       type: object
     HeatNetworkType:
       enum:
