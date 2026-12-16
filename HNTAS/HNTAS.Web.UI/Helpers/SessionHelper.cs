@@ -75,6 +75,7 @@ namespace HNTAS.Web.UI.Helpers
             ClearFromSession(context, SessionKeys.PathwayModelKey);
             ClearFromSession(context, SessionKeys.CheckYourAnswersHeatNetworkModelKey);
             ClearFromSession(context, SessionKeys.MainEnergyCentreStatusModelKey);
+            ClearFromSession(context, SessionKeys.HeatNetworkChangeViewModelSessionKey);
         }
 
         public void ClearAllContributoFlowRelatedSessionData(HttpContext context) 

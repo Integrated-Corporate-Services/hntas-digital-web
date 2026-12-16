@@ -30,8 +30,7 @@ namespace HNTAS.Web.UI.Controllers
             _addressLookUpService = addressLookUpService;
             _userService = userService;
             _logger = logger;
-        }
-                
+        }                
 
         [HttpGet]
         public async Task<IActionResult> HeatNetworkChangeCheck([FromQuery] string hnid)
@@ -40,15 +39,6 @@ namespace HNTAS.Web.UI.Controllers
             _sessionHelper.SaveToSession(HttpContext, SessionKeys.HnId, hnid?.ToUpper());
             _sessionHelper.SaveToSession(HttpContext, SessionKeys.HnName, hn?.Name);
             _sessionHelper.SaveToSession(HttpContext, SessionKeys.HeatNetworkNameModelKey, new HeatNetworkNameModel { HeatNetworkName = hn?.Name! });
-            //_sessionHelper.SaveToSession(HttpContext,SessionKeys.DoesHNHaveAPostcodeViewModelKey, new DoesHNHaveAPostcodeViewModel { HasPostcode = hn.Address!=null ? true : false });
-            //_sessionHelper.SaveToSession(HttpContext, SessionKeys.HeatNetworkLocationModelKey, new HeatNetworkLocationModel { HNAddressByStreet = (AddressByStreetOrTownModel)hn.Address });
-            //_sessionHelper.SaveToSession(HttpContext, SessionKeys.HeatNetworkPhaseModelKey, new HeatNetworkPhaseModel { HeatNetworkPhase = "Operation" });
-            ////_sessionHelper.SaveToSession(HttpContext, SessionKeys.HeatNetworkOrganisationModelKey, new HeatNetworkOrganisationModel { SelectedOrganisation = hn?.OrgId! });
-            //_sessionHelper.SaveToSession(HttpContext, SessionKeys.ECDetailsModelSessionKey, new ECDetailsModel
-            //{
-            //    LatitudeLongitude = $"{(decimal)hn.EcDetails.Latitude},{(decimal)hn.EcDetails.Longitude}",
-            //    ECAddressByLatLong = new AddressByLatLongModel { Latitude = (decimal)hn.EcDetails.Latitude, Longitude = (decimal)hn.EcDetails.Longitude }
-            //});
 
             // set name of the controller in the view bag
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
@@ -82,59 +72,6 @@ namespace HNTAS.Web.UI.Controllers
                     return RedirectToAction("HeatNetworkEcExistingNetwork");
             }
         }
-
-        //[HttpGet]
-        //public IActionResult SixOrMoreDwellingsAnswerNo()
-        //{
-        //    var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-        //    ViewBag.HnId = hnId;
-        //    this.ShowBackButton("HeatNetworkDwellingsCheck", "ExistingHeatNetworkRegistration", new { hnid = hnId });
-        //    ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-        //    return View("HeatNetworkRegistration/SixOrMoreDwellingsAnswerNo");
-        //}
-
-        //[HttpGet]
-        //public IActionResult HeatNetworkStatus()
-        //{
-        //    var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-        //    ViewBag.HnId = hnId;
-        //    this.ShowBackButton("HeatNetworkDwellingsCheck", "ExistingHeatNetworkRegistration", new { hnid = hnId });
-        //    var sessionModel = _sessionHelper.GetFromSession<NetworkStatusModel>(HttpContext, SessionKeys.NetworkStatusModelKey);
-        //    var model = sessionModel ?? new NetworkStatusModel();
-        //    ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-
-        //    return View("HeatNetworkRegistration/HeatNetworkStatus", model);
-        //}
-
-        //[HttpPost]
-        //[ValidateAntiForgeryToken]
-        //public IActionResult SaveHeatNetworkStatus(NetworkStatusModel model)
-        //{
-        //    var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-        //    ViewBag.HnId = hnId;
-        //    ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-
-        //    if (!ModelState.IsValid)
-        //    {
-        //        this.ShowBackButton("HeatNetworkDwellingsCheck", "ExistingHeatNetworkRegistration", new { hnid = hnId });
-        //        return View("HeatNetworkRegistration/HeatNetworkStatus", model);
-        //    }
-
-        //    _sessionHelper.SaveToSession<NetworkStatusModel>(HttpContext, SessionKeys.NetworkStatusModelKey, model);
-
-        //    if (string.Equals(model.BuildStatus, NullableOfNetworkBuildStatus.New.ToString(), StringComparison.OrdinalIgnoreCase))
-        //    {
-        //        return RedirectToAction("HeatNetworkEcNewNetwork", "ExistingHeatNetworkRegistration");
-        //    }
-
-        //    if (string.Equals(model.BuildStatus, NullableOfNetworkBuildStatus.Existing.ToString(), StringComparison.OrdinalIgnoreCase))
-        //    {
-        //        return RedirectToAction("ExistingHeatNetworkOfgemSummary", "ExistingHeatNetworkRegistration");
-        //    }
-
-        //    // Handles "BOTH" or any unhandled value
-        //    return RedirectToAction("HeatNetworkEcNewAndExistingNetwork", "ExistingHeatNetworkRegistration");
-        //}
 
         [HttpGet]
         public IActionResult ExistingHeatNetworkOfgemSummary()
@@ -229,14 +166,12 @@ namespace HNTAS.Web.UI.Controllers
 
             if (isSingleCommunalOnly || isSingleCommunalWithSeparateDistrict)
             {
-
-
                 var buildStatus = buildStatusModel?.BuildStatus;
 
                 var connection = new NetworkConnectionsViewModel
                 {
-                    NewCommunalBuildings = 1,
-                    NewOtherDistrictNetworks = isSingleCommunalWithSeparateDistrict ? 1 : (int?)null,
+                    ExistingCommunalBuildings = 1,
+                    ExistingOtherDistrictNetworks = isSingleCommunalWithSeparateDistrict ? 1 : (int?)null,
                     ShowExistingColumn = buildStatus == NullableOfNetworkBuildStatus.Existing.ToString() ||
                                          buildStatus == NullableOfNetworkBuildStatus.NewAndExisting.ToString(),
                     ShowNewColumn = buildStatus == NullableOfNetworkBuildStatus.New.ToString() ||
@@ -383,6 +318,7 @@ namespace HNTAS.Web.UI.Controllers
                     HttpContext,
                     SessionKeys.NetworkStatusModelKey
                 );
+            var heatNetworkChangeModel = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey);
             // 1. Clear validation errors for inactive columns based on context flags
             if (!model.ShowExistingColumn)
             {
@@ -445,14 +381,16 @@ namespace HNTAS.Web.UI.Controllers
                 // Rule 2.b: Exactly 1 communal building and all other connections are 0 (which also results in sum = 1 < 2)
                 if (sumOfConnections < 2)
                 {
-                    ModelState.AddModelError(nameof(model.NewCommunalBuildings), "You indicated multiple buildings. Enter a minimum of 2 connections.");
+                    ModelState.AddModelError(nameof(model.ExistingCommunalBuildings), "You indicated multiple buildings. Enter a minimum of 2 connections.");
                 }
             }
 
             if (supplyTypeModel?.EnergyCentreOption == NullableOfEnergyCentreType.SeparateDistrictNetworkMultipleBuildings.ToString())
             {
-                //default to NewOtherDistrictNetworks to 1
-                model.NewOtherDistrictNetworks = 1;
+                if (heatNetworkChangeModel?.HeatNetworkChange == "yes")
+                {
+                    model.NewOtherDistrictNetworks = 1;
+                }                
 
                 if (statusModel?.BuildStatus == NullableOfNetworkBuildStatus.NewAndExisting.ToString())
                 {
@@ -477,7 +415,7 @@ namespace HNTAS.Web.UI.Controllers
 
             // 4. Save connections data to session
             _sessionHelper.SaveToSession(HttpContext, SessionKeys.NetworkConnectionsModelKey, model);
-
+                        
             // 5. Check new communal buildings count for conditional routing
             int newCommunalBuildings = model.NewCommunalBuildings ?? 0;
             int newOtherDistricBuildings = model.NewOtherDistrictNetworks ?? 0;
@@ -489,7 +427,7 @@ namespace HNTAS.Web.UI.Controllers
             else if (newOtherDistricBuildings > 0)
             {
                 return RedirectToAction("DistrictNetworksResponsibility", "ExistingHeatNetworkRegistration");
-            }
+            }                    
 
             return RedirectToAction("HeatNetworkConnectionSummary", "ExistingHeatNetworkRegistration");
         }
@@ -768,7 +706,6 @@ namespace HNTAS.Web.UI.Controllers
             _sessionHelper.SaveToSession<HeatNetworkNameModel>(HttpContext, SessionKeys.HeatNetworkNameModelKey, model);
 
             return RedirectToAction("DoesHNHaveAPostcode", "ExistingHeatNetworkRegistration");
-            //return RedirectToAction("CheckYourAnswers", "ExistingHeatNetworkRegistration");
         }
 
         #region address input
@@ -1084,7 +1021,7 @@ namespace HNTAS.Web.UI.Controllers
             
 
             HeatNetworkChangeModel heatNetworkChangeModel = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey);
-            ViewBag.DisplayPhaseChangeLink = heatNetworkChangeModel?.HeatNetworkChange == "yes" ? true : false;
+            ViewBag.IsNetworkChangedSinceAuthenticated = heatNetworkChangeModel?.HeatNetworkChange == "yes" ? true : false;
             NetworkStatusModel networkStatusModel = _sessionHelper.GetFromSession<NetworkStatusModel>(HttpContext, SessionKeys.NetworkStatusModelKey);
             NetworkSupplyTypeModel networkSupplyTypeModel = _sessionHelper.GetFromSession<NetworkSupplyTypeModel>(HttpContext, SessionKeys.NetworkSupplyTypeModelKey);
             NetworkConnectionsViewModel networkConnectionsViewModel = _sessionHelper.GetFromSession<NetworkConnectionsViewModel>(HttpContext, SessionKeys.NetworkConnectionsModelKey);
@@ -1219,15 +1156,14 @@ namespace HNTAS.Web.UI.Controllers
                 heatNetworkConnections.NoOfNewOtherDistrictNetworks = networkConnectionsViewModel.NewOtherDistrictNetworks;
             }
 
-            if (networkConnectionsViewModel != null && networkStatusModel?.BuildStatus == NullableOfNetworkBuildStatus.New.ToString())
+            if (networkConnectionsViewModel != null && networkStatusModel?.BuildStatus == NullableOfNetworkBuildStatus.Existing.ToString())
             {
-                heatNetworkConnections.NoOfNewCommunalBuilding = networkConnectionsViewModel.NewCommunalBuildings;
-                heatNetworkConnections.NoOfNewHousesOrMaisonettes = networkConnectionsViewModel.NewHousesOrMaisonettes;
-                heatNetworkConnections.NoOfNewMultiTenantedNonDomestic = networkConnectionsViewModel.NewMultiTenantedNonDomestic;
-                heatNetworkConnections.NoOfNewNonDomesticBuildings = networkConnectionsViewModel.NewNonDomesticBuildings;
-                heatNetworkConnections.NoOfNewOtherDistrictNetworks = networkConnectionsViewModel.NewOtherDistrictNetworks;
-            }
-            ;
+                heatNetworkConnections.NoOfExistingCommunalBuilding = networkConnectionsViewModel.ExistingCommunalBuildings;
+                heatNetworkConnections.NoOfExistingHousesOrMaisonettes = networkConnectionsViewModel.ExistingHousesOrMaisonettes;
+                heatNetworkConnections.NoOfExistingMultiTenantedNonDomestic = networkConnectionsViewModel.ExistingMultiTenantedNonDomestic;
+                heatNetworkConnections.NoOfExistingNonDomesticBuildings = networkConnectionsViewModel.ExistingNonDomesticBuildings;
+                heatNetworkConnections.NoOfExistingOtherDistrictNetworks = networkConnectionsViewModel.ExistingOtherDistrictNetworks;
+            };
 
             var hnAddress = viewModel?.HeatNetworkAddressModel;
 

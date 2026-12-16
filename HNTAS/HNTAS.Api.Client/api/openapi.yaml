@@ -7597,6 +7597,7 @@ components:
           nullable: true
           type: string
         suppliesSixOrMoreUnits:
+          nullable: true
           type: boolean
         networkBuildStatus:
           $ref: "#/components/schemas/NullableOfNetworkBuildStatus"

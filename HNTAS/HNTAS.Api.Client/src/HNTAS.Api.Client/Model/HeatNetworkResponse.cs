@@ -777,9 +777,6 @@ namespace HNTAS.Api.Client.Model
             if (hnId.IsSet && hnId.Value == null)
                 throw new ArgumentNullException(nameof(hnId), "Property is not nullable for class HeatNetworkResponse.");
 
-            if (suppliesSixOrMoreUnits.IsSet && suppliesSixOrMoreUnits.Value == null)
-                throw new ArgumentNullException(nameof(suppliesSixOrMoreUnits), "Property is not nullable for class HeatNetworkResponse.");
-
             if (hasAddressAndPostcode.IsSet && hasAddressAndPostcode.Value == null)
                 throw new ArgumentNullException(nameof(hasAddressAndPostcode), "Property is not nullable for class HeatNetworkResponse.");
 
@@ -856,7 +853,10 @@ namespace HNTAS.Api.Client.Model
                     writer.WriteNull("orgId");
 
             if (heatNetworkResponse.SuppliesSixOrMoreUnitsOption.IsSet)
-                writer.WriteBoolean("suppliesSixOrMoreUnits", heatNetworkResponse.SuppliesSixOrMoreUnitsOption.Value!.Value);
+                if (heatNetworkResponse.SuppliesSixOrMoreUnitsOption.Value != null)
+                    writer.WriteBoolean("suppliesSixOrMoreUnits", heatNetworkResponse.SuppliesSixOrMoreUnitsOption.Value!.Value);
+                else
+                    writer.WriteNull("suppliesSixOrMoreUnits");
 
             if (heatNetworkResponse.NetworkBuildStatusOption.IsSet)
                 if (heatNetworkResponse.NetworkBuildStatusOption!.Value != null)
