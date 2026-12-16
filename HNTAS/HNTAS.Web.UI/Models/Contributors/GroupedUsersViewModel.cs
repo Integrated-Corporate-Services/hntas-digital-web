@@ -1,8 +1,8 @@
-﻿namespace HNTAS.Web.UI.Models.Contributors
+﻿namespace HNTAS.Web.UI.Models.Users
 {
-    public class ManageContributorsViewModel
+    public class GroupedUsersViewModel
     {
-        public List<ContributorItemDto> Contributors { get; set; } = new();
+        public List<UserItemDto> Contributors { get; set; } = new();
         public int PageNumber { get; set; } = 1;
         public int PageSize { get; set; } = 20;
         public int TotalCount { get; set; }
@@ -13,7 +13,7 @@
         public string SortDirection { get; set; } = "asc";
     }
 
-    public class ContributorItemDto
+    public class UserItemDto
     {
         public string Id { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;

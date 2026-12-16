@@ -26,12 +26,12 @@ using HNTAS.Api.Client.Client;
 namespace HNTAS.Api.Client.Model
 {
     /// <summary>
-    /// ContributorResult
+    /// GroupedUserResult
     /// </summary>
-    public partial class ContributorResult : IValidatableObject
+    public partial class GroupedUserResult : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="ContributorResult" /> class.
+        /// Initializes a new instance of the <see cref="GroupedUserResult" /> class.
         /// </summary>
         /// <param name="userId">userId</param>
         /// <param name="name">name</param>
@@ -39,7 +39,7 @@ namespace HNTAS.Api.Client.Model
         /// <param name="organisationId">organisationId</param>
         /// <param name="workingOrgName">workingOrgName</param>
         [JsonConstructor]
-        public ContributorResult(Option<string?> userId = default, Option<string?> name = default, Option<string?> email = default, Option<string?> organisationId = default, Option<string?> workingOrgName = default)
+        public GroupedUserResult(Option<string?> userId = default, Option<string?> name = default, Option<string?> email = default, Option<string?> organisationId = default, Option<string?> workingOrgName = default)
         {
             UserIdOption = userId;
             NameOption = name;
@@ -123,7 +123,7 @@ namespace HNTAS.Api.Client.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class ContributorResult {\n");
+            sb.Append("class GroupedUserResult {\n");
             sb.Append("  UserId: ").Append(UserId).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Email: ").Append(Email).Append("\n");
@@ -145,19 +145,19 @@ namespace HNTAS.Api.Client.Model
     }
 
     /// <summary>
-    /// A Json converter for type <see cref="ContributorResult" />
+    /// A Json converter for type <see cref="GroupedUserResult" />
     /// </summary>
-    public class ContributorResultJsonConverter : JsonConverter<ContributorResult>
+    public class GroupedUserResultJsonConverter : JsonConverter<GroupedUserResult>
     {
         /// <summary>
-        /// Deserializes json to <see cref="ContributorResult" />
+        /// Deserializes json to <see cref="GroupedUserResult" />
         /// </summary>
         /// <param name="utf8JsonReader"></param>
         /// <param name="typeToConvert"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <returns></returns>
         /// <exception cref="JsonException"></exception>
-        public override ContributorResult Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
+        public override GroupedUserResult Read(ref Utf8JsonReader utf8JsonReader, Type typeToConvert, JsonSerializerOptions jsonSerializerOptions)
         {
             int currentDepth = utf8JsonReader.CurrentDepth;
 
@@ -209,71 +209,71 @@ namespace HNTAS.Api.Client.Model
             }
 
             if (userId.IsSet && userId.Value == null)
-                throw new ArgumentNullException(nameof(userId), "Property is not nullable for class ContributorResult.");
+                throw new ArgumentNullException(nameof(userId), "Property is not nullable for class GroupedUserResult.");
 
             if (name.IsSet && name.Value == null)
-                throw new ArgumentNullException(nameof(name), "Property is not nullable for class ContributorResult.");
+                throw new ArgumentNullException(nameof(name), "Property is not nullable for class GroupedUserResult.");
 
             if (email.IsSet && email.Value == null)
-                throw new ArgumentNullException(nameof(email), "Property is not nullable for class ContributorResult.");
+                throw new ArgumentNullException(nameof(email), "Property is not nullable for class GroupedUserResult.");
 
             if (organisationId.IsSet && organisationId.Value == null)
-                throw new ArgumentNullException(nameof(organisationId), "Property is not nullable for class ContributorResult.");
+                throw new ArgumentNullException(nameof(organisationId), "Property is not nullable for class GroupedUserResult.");
 
-            return new ContributorResult(userId, name, email, organisationId, workingOrgName);
+            return new GroupedUserResult(userId, name, email, organisationId, workingOrgName);
         }
 
         /// <summary>
-        /// Serializes a <see cref="ContributorResult" />
+        /// Serializes a <see cref="GroupedUserResult" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="contributorResult"></param>
+        /// <param name="groupedUserResult"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public override void Write(Utf8JsonWriter writer, ContributorResult contributorResult, JsonSerializerOptions jsonSerializerOptions)
+        public override void Write(Utf8JsonWriter writer, GroupedUserResult groupedUserResult, JsonSerializerOptions jsonSerializerOptions)
         {
             writer.WriteStartObject();
 
-            WriteProperties(writer, contributorResult, jsonSerializerOptions);
+            WriteProperties(writer, groupedUserResult, jsonSerializerOptions);
             writer.WriteEndObject();
         }
 
         /// <summary>
-        /// Serializes the properties of <see cref="ContributorResult" />
+        /// Serializes the properties of <see cref="GroupedUserResult" />
         /// </summary>
         /// <param name="writer"></param>
-        /// <param name="contributorResult"></param>
+        /// <param name="groupedUserResult"></param>
         /// <param name="jsonSerializerOptions"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void WriteProperties(Utf8JsonWriter writer, ContributorResult contributorResult, JsonSerializerOptions jsonSerializerOptions)
+        public void WriteProperties(Utf8JsonWriter writer, GroupedUserResult groupedUserResult, JsonSerializerOptions jsonSerializerOptions)
         {
-            if (contributorResult.UserIdOption.IsSet && contributorResult.UserId == null)
-                throw new ArgumentNullException(nameof(contributorResult.UserId), "Property is required for class ContributorResult.");
+            if (groupedUserResult.UserIdOption.IsSet && groupedUserResult.UserId == null)
+                throw new ArgumentNullException(nameof(groupedUserResult.UserId), "Property is required for class GroupedUserResult.");
 
-            if (contributorResult.NameOption.IsSet && contributorResult.Name == null)
-                throw new ArgumentNullException(nameof(contributorResult.Name), "Property is required for class ContributorResult.");
+            if (groupedUserResult.NameOption.IsSet && groupedUserResult.Name == null)
+                throw new ArgumentNullException(nameof(groupedUserResult.Name), "Property is required for class GroupedUserResult.");
 
-            if (contributorResult.EmailOption.IsSet && contributorResult.Email == null)
-                throw new ArgumentNullException(nameof(contributorResult.Email), "Property is required for class ContributorResult.");
+            if (groupedUserResult.EmailOption.IsSet && groupedUserResult.Email == null)
+                throw new ArgumentNullException(nameof(groupedUserResult.Email), "Property is required for class GroupedUserResult.");
 
-            if (contributorResult.OrganisationIdOption.IsSet && contributorResult.OrganisationId == null)
-                throw new ArgumentNullException(nameof(contributorResult.OrganisationId), "Property is required for class ContributorResult.");
+            if (groupedUserResult.OrganisationIdOption.IsSet && groupedUserResult.OrganisationId == null)
+                throw new ArgumentNullException(nameof(groupedUserResult.OrganisationId), "Property is required for class GroupedUserResult.");
 
-            if (contributorResult.UserIdOption.IsSet)
-                writer.WriteString("userId", contributorResult.UserId);
+            if (groupedUserResult.UserIdOption.IsSet)
+                writer.WriteString("userId", groupedUserResult.UserId);
 
-            if (contributorResult.NameOption.IsSet)
-                writer.WriteString("name", contributorResult.Name);
+            if (groupedUserResult.NameOption.IsSet)
+                writer.WriteString("name", groupedUserResult.Name);
 
-            if (contributorResult.EmailOption.IsSet)
-                writer.WriteString("email", contributorResult.Email);
+            if (groupedUserResult.EmailOption.IsSet)
+                writer.WriteString("email", groupedUserResult.Email);
 
-            if (contributorResult.OrganisationIdOption.IsSet)
-                writer.WriteString("organisationId", contributorResult.OrganisationId);
+            if (groupedUserResult.OrganisationIdOption.IsSet)
+                writer.WriteString("organisationId", groupedUserResult.OrganisationId);
 
-            if (contributorResult.WorkingOrgNameOption.IsSet)
-                if (contributorResult.WorkingOrgNameOption.Value != null)
-                    writer.WriteString("workingOrgName", contributorResult.WorkingOrgName);
+            if (groupedUserResult.WorkingOrgNameOption.IsSet)
+                if (groupedUserResult.WorkingOrgNameOption.Value != null)
+                    writer.WriteString("workingOrgName", groupedUserResult.WorkingOrgName);
                 else
                     writer.WriteNull("workingOrgName");
         }

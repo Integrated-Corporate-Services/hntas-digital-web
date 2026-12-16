@@ -1726,7 +1726,7 @@ paths:
           description: Not Found
       tags:
       - Invitations
-  /api/Invitations/organisations/{organisationId}/contributors:
+  /api/Invitations/organisations/{organisationId}/users:
     get:
       parameters:
       - explode: false
@@ -1736,6 +1736,15 @@ paths:
         schema:
           type: string
         style: simple
+      - explode: true
+        in: query
+        name: roles
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
       - explode: true
         in: query
         name: pageNumber
@@ -1775,13 +1784,13 @@ paths:
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
             application/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
             text/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
           description: OK
       security:
       - Bearer: []
@@ -3062,7 +3071,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: "#/components/schemas/ManagedUserResponse"
+                  $ref: "#/components/schemas/InvitedUserDetailsResponse"
                 type: array
           description: OK
         "404":
@@ -3075,7 +3084,7 @@ paths:
       - Bearer: []
       tags:
       - Users
-  /api/Users/ddh-and-contributors-paginated:
+  /api/Users/invited-users-paginated:
     get:
       parameters:
       - explode: true
@@ -3091,6 +3100,15 @@ paths:
         required: false
         schema:
           type: string
+        style: form
+      - explode: true
+        in: query
+        name: roles
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
         style: form
       - explode: true
         in: query
@@ -3131,7 +3149,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfManagedUserResponse"
+                $ref: "#/components/schemas/PagedResultOfInvitedUserDetailsResponse"
           description: OK
         "404":
           content:
@@ -4373,26 +4391,6 @@ components:
       - CommercialConnection
       - OtherDistrictNetwork
       type: string
-    ContributorResult:
-      example:
-        organisationId: organisationId
-        name: name
-        userId: userId
-        email: email
-        workingOrgName: workingOrgName
-      properties:
-        userId:
-          type: string
-        name:
-          type: string
-        email:
-          type: string
-        organisationId:
-          type: string
-        workingOrgName:
-          nullable: true
-          type: string
-      type: object
     ContributorRole:
       enum:
       - ResponsibleParty
@@ -6231,6 +6229,26 @@ components:
         type:
           type: string
       type: object
+    GroupedUserResult:
+      example:
+        organisationId: organisationId
+        name: name
+        userId: userId
+        email: email
+        workingOrgName: workingOrgName
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        organisationId:
+          type: string
+        workingOrgName:
+          nullable: true
+          type: string
+      type: object
     HeatNetwork:
       example:
         soa:
@@ -8034,6 +8052,45 @@ components:
       - Accepted
       - Rejected
       type: string
+    InvitedUserDetailsResponse:
+      example:
+        heatNetworks:
+        - hnId: hnId
+          name: name
+        - hnId: hnId
+          name: name
+        roles:
+        - roles
+        - roles
+        name: name
+        emailId: emailId
+        id: id
+        status: status
+        invitedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        emailId:
+          type: string
+        status:
+          type: string
+        heatNetworks:
+          items:
+            $ref: "#/components/schemas/HeatNetworkInfo"
+          nullable: true
+          type: array
+        roles:
+          items:
+            type: string
+          nullable: true
+          type: array
+        invitedAt:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
     InvitedUserRequest:
       example:
         oneLoginId: oneLoginId
@@ -8644,45 +8701,6 @@ components:
           type: string
       required:
       - value
-      type: object
-    ManagedUserResponse:
-      example:
-        heatNetworks:
-        - hnId: hnId
-          name: name
-        - hnId: hnId
-          name: name
-        roles:
-        - roles
-        - roles
-        name: name
-        emailId: emailId
-        id: id
-        status: status
-        invitedAt: 2000-01-23T04:56:07.000+00:00
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        emailId:
-          type: string
-        status:
-          type: string
-        heatNetworks:
-          items:
-            $ref: "#/components/schemas/HeatNetworkInfo"
-          nullable: true
-          type: array
-        roles:
-          items:
-            type: string
-          nullable: true
-          type: array
-        invitedAt:
-          format: date-time
-          nullable: true
-          type: string
       type: object
     MeteringAndMonitoringStrategy:
       example:
@@ -10269,7 +10287,7 @@ components:
         orgAddress:
           $ref: "#/components/schemas/Address"
       type: object
-    PagedResultOfContributorResult:
+    PagedResultOfGroupedUserResult:
       example:
         pageNumber: 0
         hasNextPage: true
@@ -10291,7 +10309,7 @@ components:
       properties:
         items:
           items:
-            $ref: "#/components/schemas/ContributorResult"
+            $ref: "#/components/schemas/GroupedUserResult"
           type: array
         pageNumber:
           format: int32
@@ -10310,7 +10328,7 @@ components:
         hasNextPage:
           type: boolean
       type: object
-    PagedResultOfManagedUserResponse:
+    PagedResultOfInvitedUserDetailsResponse:
       example:
         pageNumber: 0
         hasNextPage: true
@@ -10348,7 +10366,7 @@ components:
       properties:
         items:
           items:
-            $ref: "#/components/schemas/ManagedUserResponse"
+            $ref: "#/components/schemas/InvitedUserDetailsResponse"
           type: array
         pageNumber:
           format: int32

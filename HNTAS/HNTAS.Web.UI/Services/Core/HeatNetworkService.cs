@@ -109,7 +109,7 @@ namespace HNTAS.Web.UI.Services.Core
             try
             {
                 _logger.LogInformation(
-                    "Creating heat network. Name={Name}, OrgId={OrgId}, UserId={UserId}",
+                    "Creating heat network. Name: {Name}, OrgId: {OrgId}, UserId: {UserId}",
                     heatNetwork.Name,
                     heatNetwork.OrgId,
                     heatNetwork.CreatedBy);
@@ -122,15 +122,16 @@ namespace HNTAS.Web.UI.Services.Core
                     var createdHeatNetwork = response.Created();
 
                     _logger.LogInformation(
-                        "Heat network created successfully. HnId={HnId}, Name={Name}",
+                        "Heat network created successfully. HnId: {HnId}, Name: {Name}, UserId: {UserId}",
                         createdHeatNetwork.HnId,
-                        createdHeatNetwork.Name);
+                        createdHeatNetwork.Name,
+                        createdHeatNetwork.CreatedBy);
 
                     return createdHeatNetwork;
                 }
 
                 _logger.LogError(
-                    "Failed to create heat network. StatusCode={StatusCode}, Name={Name}, OrgId={OrgId}",
+                    "Failed to create heat network. StatusCode: {StatusCode}, Name: {Name}, OrgId: {OrgId}",
                     response.StatusCode,
                     heatNetwork.Name,
                     heatNetwork.OrgId);
@@ -142,7 +143,7 @@ namespace HNTAS.Web.UI.Services.Core
             {
                 _logger.LogError(
                     ex,
-                    "Error creating heat network. Name={Name}, OrgId={OrgId}, UserId={UserId}",
+                    "Error creating heat network. Name: {Name}, OrgId: {OrgId}, UserId: {UserId}",
                     heatNetwork.Name,
                     heatNetwork.OrgId,
                     heatNetwork.CreatedBy);

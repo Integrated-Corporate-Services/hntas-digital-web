@@ -7,7 +7,8 @@ namespace HNTAS.Web.UI.Models.EcPlantData
         public List<HeatPumpInformation> HeatPumpInformationList { get; set; } = new List<HeatPumpInformation>();        
     }
 
-    public class HeatPumpInformation : HeatAndFuelBaseViewModel
-    {        
+    public class HeatPumpInformation
+    {
+        public int? MaximumHeatOutput { get; set; }
     }
 }

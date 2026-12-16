@@ -121,6 +121,13 @@ namespace HNTAS.Web.UI.Controllers
             switch (model.AcceptInvitation?.ToLowerInvariant())
             {
                 case "accept":
+                    // If the user is already authenticated, bypass the Start Page
+                    // and continue through the normal application flow.
+                    if (User.Identity?.IsAuthenticated == true)
+                    {
+                        return RedirectToAction("Index", "Home");
+                    }
+
                     return RedirectToAction("StartPage", "Home");
                 case "decline":
                     try

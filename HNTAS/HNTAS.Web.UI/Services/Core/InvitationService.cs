@@ -168,8 +168,9 @@ namespace HNTAS.Web.UI.Services.Core
             }
         }
 
-        public async Task<PagedResultOfContributorResult> GetOrganisationGroupedDdhAndContributor(
+        public async Task<PagedResultOfGroupedUserResult> GetOrganisationGroupedUsersAsync(
          string organisationId,
+         List<string> userRoles,
          int pageNumber = 1,
          int pageSize = 20,
          string sortBy = "name",
@@ -178,8 +179,9 @@ namespace HNTAS.Web.UI.Services.Core
         {
             // Pass pagination and sorting parameters down to the generated API client call if supported,
             // or pass them via query parameters depending on how your auto-generated client is configured.
-            var response = await _invitationsApi.ApiInvitationsOrganisationsOrganisationIdContributorsGetAsync(
+            var response = await _invitationsApi.ApiInvitationsOrganisationsOrganisationIdUsersGetAsync(
                 organisationId,
+                roles: userRoles,
                 pageNumber: pageNumber,
                 pageSize: pageSize,
                 sortBy: sortBy,
@@ -189,17 +191,20 @@ namespace HNTAS.Web.UI.Services.Core
             if (response.IsOk)
             {
                 var pagedResult = response.Ok();
-                return pagedResult ?? new PagedResultOfContributorResult
+                return pagedResult ?? new PagedResultOfGroupedUserResult
                 {
-                    Items = new List<ContributorResult>(),
+                    Items = new List<GroupedUserResult>(),
                     TotalCount = 0,
                     PageNumber = pageNumber,
                     PageSize = pageSize
                 };
             }
 
-            _logger.LogError("An unexpected error occurred while fetching contributors for organisation ID: {OrganisationId}", organisationId);
-            throw new Exception($"Failed to retrieve contributors with status code: {response.StatusCode}");
+            _logger.LogError("Failed to retrieve grouped users for organisation {OrganisationId}. StatusCode: {StatusCode}", organisationId, response.StatusCode);
+
+            throw new HttpRequestException(
+                $"Failed to retrieve grouped users for organisation {organisationId}. " +
+                $"HTTP StatusCode: {response.StatusCode}");
         }
     }
 }

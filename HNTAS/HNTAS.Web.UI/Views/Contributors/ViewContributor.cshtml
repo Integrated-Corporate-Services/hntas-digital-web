@@ -1,5 +1,5 @@
-﻿@using HNTAS.Web.UI.Models.Contributors
-@model List<DDHAndContributorsListModel>
+﻿@using HNTAS.Web.UI.Models.Users
+@model List<InvitedUserListModel>
 
 @{
     ViewData["Title"] = "DDH and contributors List View";
@@ -101,51 +101,51 @@
         else
         {
             <h2 class="govuk-heading-m">Current @ViewBag.WhoDoYouWantToAdd.ToLower()</h2>
-<div class="govuk-table-container">
-    <table class="govuk-table">
-                <thead class="govuk-table__head">
-                    <tr class="govuk-table__row">                        
+        <div class="govuk-table-container">
+            <table class="govuk-table">
+                        <thead class="govuk-table__head">
+                            <tr class="govuk-table__row">                        
 
-                        <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
-                            <button data-index="0" onclick="window.location.href='@GetSortUrl("firstName")'" type="button" class="" data-module="govuk-button">
-                                Name @Html.Raw(GetSortIcon())
-                            </button>
-                        </th>
-                        <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
-                            <button data-index="0" onclick="window.location.href='@GetSortUrl("invitedHnId")'" type="button" class="" data-module="govuk-button">
-                                Heat Network @Html.Raw(GetSortIcon())
-                            </button>
-                        </th>
-                        <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
-                            <button data-index="0" onclick="window.location.href='@GetSortUrl("invitedRoles")'" type="button" class="" data-module="govuk-button">
-                                Role @Html.Raw(GetSortIcon())
-                            </button>
-                        </th>
-                        <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
-                            <button data-index="0" onclick="window.location.href='@GetSortUrl("status")'" type="button" class="" data-module="govuk-button">
-                                Status @Html.Raw(GetSortIcon())
-                            </button>
-                        </th>
+                                <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
+                                    <button data-index="0" onclick="window.location.href='@GetSortUrl("firstName")'" type="button" class="" data-module="govuk-button">
+                                        Name @Html.Raw(GetSortIcon())
+                                    </button>
+                                </th>
+                                <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
+                                    <button data-index="0" onclick="window.location.href='@GetSortUrl("invitedHnId")'" type="button" class="" data-module="govuk-button">
+                                        Heat network @Html.Raw(GetSortIcon())
+                                    </button>
+                                </th>
+                                <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
+                                    <button data-index="0" onclick="window.location.href='@GetSortUrl("invitedRoles")'" type="button" class="" data-module="govuk-button">
+                                        Role @Html.Raw(GetSortIcon())
+                                    </button>
+                                </th>
+                                <th scope="col" class="govuk-table__header" aria-sort="@GetSortDirection()">
+                                    <button data-index="0" onclick="window.location.href='@GetSortUrl("status")'" type="button" class="" data-module="govuk-button">
+                                        Status @Html.Raw(GetSortIcon())
+                                    </button>
+                                </th>
 
 
-                    </tr>
-                </thead>
-                <tbody class="govuk-table__body">                    
-                    @foreach (var user in Model)
-                    {
-                        <tr class="govuk-table__row">
-                            <td class="govuk-table__cell">@user.Name</td>
-                            <td class="govuk-table__cell">@user.HeatNetworkId @user.HeatNetworkName</td>
-                            <td class="govuk-table__cell">@user.Role</td>
-                            <td class="govuk-table__cell">
-                                <span class="govuk-tag @user.Status.CssClass">@user.Status.Text</span>
-                            </td>
-                        </tr>
-                    }                   
+                            </tr>
+                        </thead>
+                        <tbody class="govuk-table__body">                    
+                            @foreach (var user in Model)
+                            {
+                                <tr class="govuk-table__row">
+                                    <td class="govuk-table__cell">@user.Name</td>
+                                    <td class="govuk-table__cell">@user.HeatNetworkId @user.HeatNetworkName</td>
+                                    <td class="govuk-table__cell">@user.Role</td>
+                                    <td class="govuk-table__cell">
+                                        <span class="govuk-tag @user.Status.CssClass">@user.Status.Text</span>
+                                    </td>
+                                </tr>
+                            }                   
                     
-                </tbody>
-            </table> 
-</div>
+                        </tbody>
+                    </table> 
+                </div>
      
             
             @if (totalPages > 1)

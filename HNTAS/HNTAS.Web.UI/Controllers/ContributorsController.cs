@@ -5,6 +5,7 @@ using HNTAS.Web.UI.Models.Common;
 using HNTAS.Web.UI.Models.Components;
 using HNTAS.Web.UI.Models.Contributors;
 using HNTAS.Web.UI.Models.NetworkLeads;
+using HNTAS.Web.UI.Models.Users;
 using HNTAS.Web.UI.Services;
 using HNTAS.Web.UI.Services.Core;
 using Microsoft.AspNetCore.Mvc;
@@ -38,7 +39,7 @@ namespace HNTAS.Web.UI.Controllers
             var orgId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationId);
             var orgName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
 
-            var contributorsList = new List<ContributorItemDto>();
+            var usersList = new List<UserItemDto>();
             int totalCount = 0;
 
             ViewBag.WhoDoYouWantToAdd = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.WhoDoYouWantToAddSessionKey) ?? "Duty holders and contributors";
@@ -46,8 +47,9 @@ namespace HNTAS.Web.UI.Controllers
             if (!string.IsNullOrEmpty(orgId))
             {
                 // Call your service method to retrieve paginated contributors
-                var pagedResult = await _invitationService.GetOrganisationGroupedDdhAndContributor(
+                var pagedResult = await _invitationService.GetOrganisationGroupedUsersAsync(
                     orgId,
+                    [UserRole.DesignatedDutyHolder.ToString(), UserRole.Contributor.ToString()],
                     pageNumber,
                     pageSize,
                     sortBy,
@@ -60,20 +62,20 @@ namespace HNTAS.Web.UI.Controllers
                     if (pagedResult.Items != null && pagedResult.Items.Any())
                     {
                         // Map ContributorResult domain/API items to ContributorItemDto for the view
-                        contributorsList = pagedResult.Items.Select(c => new ContributorItemDto
+                        usersList = pagedResult.Items.Select(c => new UserItemDto
                         {
                             Id = c.UserId,
                             Name = c.Name,
                             Email = c.Email,
-                            OrganisationName = c.WorkingOrgName ?? orgName
+                            OrganisationName = c.WorkingOrgName
                         }).ToList();
                     }
                 }
             }
 
-            var viewModel = new ManageContributorsViewModel
+            var viewModel = new GroupedUsersViewModel
             {
-                Contributors = contributorsList,
+                Contributors = usersList,
                 PageNumber = pageNumber,
                 PageSize = pageSize,
                 TotalCount = totalCount,
@@ -102,24 +104,31 @@ namespace HNTAS.Web.UI.Controllers
                 sortDirection = sortDirection?.ToLower() == "desc" ? "desc" : "asc";
 
                 var orgId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationId);
+
                 ViewBag.OrganisationName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
 
-                var managedUsers = await _userService.GetDdhAndContributorsPaginated(id, orgId, pageNumber: pageNumber, pageSize: pageSize, sortBy: sortBy, sortDirection: sortDirection);
-                List<DDHAndContributorsListModel> listOfContributors = new List<DDHAndContributorsListModel>();
+                var roles = new List<string> { UserRole.DesignatedDutyHolder.ToString(), UserRole.Contributor.ToString() }; 
+
+                var managedUsers = await _userService.GetInvitedUsersPaginated(id, orgId, roles, pageNumber: pageNumber, pageSize: pageSize, sortBy: sortBy, sortDirection: sortDirection);
+
+                List<InvitedUserListModel> listOfContributors = new List<InvitedUserListModel>();
+
                 var userRoles = await _userService.GetUserRolesAsync();
 
                 foreach (var user in managedUsers.Items!)
                 {
                     var primaryRoleName = user.Roles?.FirstOrDefault();
 
+                    var roleDescription = userRoles.FirstOrDefault(ur => ur.Name == primaryRoleName)?.Description;
+
                     foreach (var heatNetwork in user.HeatNetworks)
                     {
-                        listOfContributors.Add(new DDHAndContributorsListModel
+                        listOfContributors.Add(new InvitedUserListModel
                         {
                             Name = user.Name,
                             HeatNetworkId = heatNetwork.HnId,
                             HeatNetworkName = heatNetwork.Name,
-                            Role = userRoles.FirstOrDefault(ur => ur.Name == primaryRoleName)?.Description,
+                            Role = roleDescription,
                             Status = new InvitationStatusTag(user.Status)
                         });
                     }
@@ -143,7 +152,7 @@ namespace HNTAS.Web.UI.Controllers
                 TempData["ErrorMessage"] = "An error occurred while retrieving the DDH and contributors";
 
                 // Return empty result
-                var emptyResult = new List<DDHAndContributorsListModel>();
+                var emptyResult = new List<InvitedUserListModel>();
 
                 ViewBag.CurrentSort = sortBy;
                 ViewBag.CurrentOrder = sortDirection ?? "asc";
@@ -155,7 +164,6 @@ namespace HNTAS.Web.UI.Controllers
 
                 return View(emptyResult);
             }
-            
         }
 
         public ActionResult Start()
@@ -770,6 +778,7 @@ namespace HNTAS.Web.UI.Controllers
 
             var addContributorModel = _sessionHelper.GetFromSession<AddContributorViewModel>(HttpContext, SessionKeys.AddContributorViewModelSessionKey);
             ViewBag.ChangeEmailAction = addContributorModel!.InviteNewContributor == true ? nameof(NewContributorEmail) : "ExistingContributorsList";
+            ViewBag.InvitedRole = GetRole().ToLowerInvariant();
             var model = _sessionHelper.GetFromSession<CheckYourAnswersViewModel>(HttpContext, SessionKeys.CheckYourAnswersContributorsModelSessionKey) ?? CreateCYAModel();            
             return View(model);
         }
@@ -781,6 +790,7 @@ namespace HNTAS.Web.UI.Controllers
             var backAction = _sessionHelper.GetFromSession<string>(HttpContext, "backAction");
             this.ShowBackButton(backAction);
             ViewBag.RegistrationSource = _sessionHelper.GetFromSession<RegistrationSource>(HttpContext, SessionKeys.RegistrationSourceKey);
+            ViewBag.InvitedRole = GetRole().ToLowerInvariant();
             model = CreateCYAModel();
             if (!ModelState.IsValid)
             {

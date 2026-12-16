@@ -3,7 +3,7 @@
 @model NewLeadDetailsViewModel
 
 @{
-    ViewData["Title"] = "Invite a network manager";
+    ViewData["Title"] = "Invite a heat network manager";
 
     bool hasFirstNameErrors = ViewData.ModelState.ContainsKey(nameof(Model.FirstName)) && ViewData.ModelState[nameof(Model.FirstName)].Errors.Any();
     bool hasLastNameErrors = ViewData.ModelState.ContainsKey(nameof(Model.LastName)) && ViewData.ModelState[nameof(Model.LastName)].Errors.Any();
@@ -58,11 +58,11 @@
             <div class="govuk-grid-column-two-thirds">
 
                 <span class="govuk-caption-l">@ViewBag.OrganisationName</span>
-                <h1 class="govuk-heading-l">Invite a network manager</h1>
+                <h1 class="govuk-heading-l">Invite a heat network manager</h1>
 
-                <p class="govuk-body">This network manager will be able to add networks to this organisation. They can add and update network information, assign assessors and manage the network team.</p>
+                <p class="govuk-body">This heat network manager will be able to add networks to this organisation. They can add and update network information, assign assessors and manage the network team.</p>
                 
-                <p class="govuk-body">You are adding a network manager for @ViewBag.InvitedEmail. Enter their contact details.</p>
+                <p class="govuk-body">You are adding a heat network manager for @ViewBag.InvitedEmail. Enter their contact details.</p>
 
                 <h2 class="govuk-heading-m">Their contact details</h2>
 

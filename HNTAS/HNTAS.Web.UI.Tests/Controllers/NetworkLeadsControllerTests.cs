@@ -3,6 +3,7 @@ using HNTAS.Web.UI.Controllers;
 using HNTAS.Web.UI.Helpers;
 using HNTAS.Web.UI.Models.NetworkLeads;
 using HNTAS.Web.UI.Models.User;
+using HNTAS.Web.UI.Models.Users;
 using HNTAS.Web.UI.Services;
 using HNTAS.Web.UI.Services.Core;
 using Microsoft.AspNetCore.Http;
@@ -51,24 +52,74 @@ namespace HNTAS.Web.UI.Tests.Controllers
         [Fact]
         public async Task ManageLeads_ReturnsMappedNetworkLeads()
         {
+            // Arrange
             var controller = CreateController();
-            _sessionHelper.Setup(x => x.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.OrganisationName))
+
+            _sessionHelper
+                .Setup(x => x.GetFromSession<string>(
+                    It.IsAny<HttpContext>(),
+                    SessionKeys.OrganisationName))
                 .Returns("Test Organisation");
-            _sessionHelper.Setup(x => x.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.UserModel_Id_SessionKey))
-                .Returns("user-id");
-            _userService.Setup(x => x.GetNetworkLeads("user-id")).ReturnsAsync(new List<InvitedUserResponse>
+
+            _sessionHelper
+                .Setup(x => x.GetFromSession<string>(
+                    It.IsAny<HttpContext>(),
+                    SessionKeys.OrganisationId))
+                .Returns("org-id");
+
+            var pagedResult = new PagedResultOfGroupedUserResult
             {
-                new() { FullName = "Jane Doe", Email = "jane@example.com", Status = InvitationStatus.Invited }
-            });
+                Items = new List<GroupedUserResult>
+                {
+                    new()
+                    {
+                        UserId = "user-id",
+                        Name = "Jane Doe",
+                        Email = "jane@example.com",
+                        WorkingOrgName = "Test Organisation"
+                    }
+                },
+                TotalCount = 1,
+                PageNumber = 1,
+                PageSize = 20
+            };
 
-            var result = Assert.IsType<ViewResult>(await controller.ManageLeads());
+            _invitationService
+                .Setup(x => x.GetOrganisationGroupedUsersAsync(
+                    "org-id",
+                    It.Is<List<string>>(roles =>
+                        roles.Count == 1 &&
+                        roles.Contains(UserRole.NetworkManager.ToString())),
+                    1,
+                    20,
+                    "name",
+                    "asc",
+                    It.IsAny<CancellationToken>()))
+                .ReturnsAsync(pagedResult);
 
-            var model = Assert.IsType<ManageLeadsModel>(result.Model);
-            var lead = Assert.Single(model.NetworkLeads);
+            // Act
+            var result = Assert.IsType<ViewResult>(
+                await controller.ManageLeads());
+
+            // Assert
+            var model = Assert.IsType<GroupedUsersViewModel>(result.Model);
+
+            var lead = Assert.Single(model.Contributors);
+
+            Assert.Equal("user-id", lead.Id);
             Assert.Equal("Jane Doe", lead.Name);
-            Assert.Equal("jane@example.com", lead.EmailAddress);
-            Assert.Equal(InvitationStatus.Invited.ToString(), lead.Status);
-            Assert.Equal("Test Organisation", controller.ViewBag.OrganisationName);
+            Assert.Equal("jane@example.com", lead.Email);
+            Assert.Equal("Test Organisation", lead.OrganisationName);
+
+            Assert.Equal(1, model.TotalCount);
+            Assert.Equal(1, model.PageNumber);
+            Assert.Equal(20, model.PageSize);
+            Assert.Equal("name", model.SortBy);
+            Assert.Equal("asc", model.SortDirection);
+
+            Assert.Equal(
+                "Test Organisation",
+                controller.ViewBag.OrganisationName);
         }
 
         [Fact]
@@ -139,7 +190,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             var result = Assert.IsType<ViewResult>(await controller.SaveLeadEmail(model));
 
             Assert.Equal(nameof(NetworkLeadsController.InviteLeadByEmail), result.ViewName);
-            Assert.Equal("This user cannot be added as a Network Manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
+            Assert.Equal("This user cannot be added as a Heat network manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
         }
 
         [Fact]
@@ -156,7 +207,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             var result = Assert.IsType<ViewResult>(await controller.SaveLeadEmail(model));
 
-            Assert.Equal("This user cannot be added as a Network Manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
+            Assert.Equal("This user cannot be added as a Heat network manager", controller.ModelState["EmailAddress"]!.Errors[0].ErrorMessage);
             Assert.Same(model, result.Model);
         }
 
@@ -244,7 +295,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
             Assert.Equal("Jane", model.FirstName);
             Assert.Equal("jane@example.com", model.EmailAddress);
             Assert.Equal("Another Organisation", model.WorkingOrganisationName);
-            Assert.Equal("Network Manager", model.InvitedRole);
+            Assert.Equal("Heat network manager", model.InvitedRole);
         }
 
         [Fact]

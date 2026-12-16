@@ -2,7 +2,7 @@
 @model HntasElementDocumentsLinksViewModel
 
 @{
-    ViewData["Title"] = "District Distribution Network (DD)";
+    ViewData["Title"] = "District distribution network (DD)";
     var overviewPdfs = new List<PdfRow>
     {        
         new PdfRow
@@ -101,7 +101,7 @@
 
     var pageData = new HntasElementDocumentsLinksViewModel
     {
-        ElementName = "District Distribution Network (DD)",
+        ElementName = "District distribution network (DD)",
         Description = "The District Distribution Network includes the distribution elements that transfer heat between buildings. This covers external pipework, valves, insulation, joints and associated control or monitoring elements ",
         DocumentListSections = new List<DocumentListSection>
         {
@@ -137,6 +137,23 @@
             }
         }
     };
+}
+
+@section BeforeMain {
+
+    <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+        <ol class="govuk-breadcrumbs__list">
+            <li class="govuk-breadcrumbs__list-item">
+                <a class="govuk-breadcrumbs__link" href="@Url.Action("DocumentLibrary", "Home")">Document library</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item">
+                <a class="govuk-breadcrumbs__link" href="@Url.Action("Index", "NewBuild")">New build</a>
+            </li>
+            <li class="govuk-breadcrumbs__list-item">
+                District distribution network
+            </li>
+        </ol>
+    </nav>
 }
 
 @await Html.PartialAsync("_DocumentLibraryDocLinks", pageData)

@@ -2,7 +2,7 @@
 @model SameOrganisationViewModel
 
 @{
-    ViewData["Title"] = "Do you and the network manager work for the same organisation? – Certify your heat networks";
+    ViewData["Title"] = $"Do you and the {ViewBag.Role} work for the same organisation? – Certify your heat networks";
     var hasRadioError = ViewData.ModelState[nameof(Model.WorksForSameOrganisation)]?.Errors.Count > 0;
     var hasOrgError = ViewData.ModelState[nameof(Model.OrganisationName)]?.Errors.Count > 0;
 }

@@ -73,7 +73,6 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new ConfigDefaultJsonConverter());
             _jsonOptions.Converters.Add(new ConnectionTypeJsonConverter());
             _jsonOptions.Converters.Add(new ConnectionTypeNullableJsonConverter());
-            _jsonOptions.Converters.Add(new ContributorResultJsonConverter());
             _jsonOptions.Converters.Add(new ContributorRoleJsonConverter());
             _jsonOptions.Converters.Add(new ContributorRoleNullableJsonConverter());
             _jsonOptions.Converters.Add(new CountryAndTerritoryJsonConverter());
@@ -98,6 +97,7 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new ExistingNetworkRequestJsonConverter());
             _jsonOptions.Converters.Add(new ExistingNetworkResponseJsonConverter());
             _jsonOptions.Converters.Add(new FuelTypeJsonConverter());
+            _jsonOptions.Converters.Add(new GroupedUserResultJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkConnectionsJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkDashboardResponseJsonConverter());
@@ -125,6 +125,7 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new InvitationJsonConverter());
             _jsonOptions.Converters.Add(new InvitationStatusJsonConverter());
             _jsonOptions.Converters.Add(new InvitationStatusNullableJsonConverter());
+            _jsonOptions.Converters.Add(new InvitedUserDetailsResponseJsonConverter());
             _jsonOptions.Converters.Add(new InvitedUserRequestJsonConverter());
             _jsonOptions.Converters.Add(new InvitedUserResponseJsonConverter());
             _jsonOptions.Converters.Add(new JourneyDataResponseJsonConverter());
@@ -143,7 +144,6 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new KpiThresholdRuleJsonConverter());
             _jsonOptions.Converters.Add(new KpiValueAggregatedRequestJsonConverter());
             _jsonOptions.Converters.Add(new KpiValueRequestJsonConverter());
-            _jsonOptions.Converters.Add(new ManagedUserResponseJsonConverter());
             _jsonOptions.Converters.Add(new MeteringAndMonitoringStrategyJsonConverter());
             _jsonOptions.Converters.Add(new MeteringAndMonitoringStrategyResponseJsonConverter());
             _jsonOptions.Converters.Add(new MilestoneJsonConverter());
@@ -191,8 +191,8 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new OrganisationResponseJsonConverter());
             _jsonOptions.Converters.Add(new OrganisationTypeJsonConverter());
             _jsonOptions.Converters.Add(new OrganisationTypeNullableJsonConverter());
-            _jsonOptions.Converters.Add(new PagedResultOfContributorResultJsonConverter());
-            _jsonOptions.Converters.Add(new PagedResultOfManagedUserResponseJsonConverter());
+            _jsonOptions.Converters.Add(new PagedResultOfGroupedUserResultJsonConverter());
+            _jsonOptions.Converters.Add(new PagedResultOfInvitedUserDetailsResponseJsonConverter());
             _jsonOptions.Converters.Add(new PagedResultOfUserNetworkDetailsResponseJsonConverter());
             _jsonOptions.Converters.Add(new ProblemDetailsJsonConverter());
             _jsonOptions.Converters.Add(new RecoveredInputJsonConverter());

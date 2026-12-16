@@ -1,7 +1,8 @@
 ﻿using HNTAS.Api.Client.Model;
 using HNTAS.Web.UI.Helpers;
+using HNTAS.Web.UI.Models.Components;
 using HNTAS.Web.UI.Models.NetworkLeads;
-using HNTAS.Web.UI.Models.User;
+using HNTAS.Web.UI.Models.Users;
 using HNTAS.Web.UI.Services;
 using HNTAS.Web.UI.Services.Core;
 using Microsoft.AspNetCore.Mvc;
@@ -26,21 +27,145 @@ namespace HNTAS.Web.UI.Controllers
         }
 
         [HttpGet]
-        public async Task<IActionResult> ManageLeads()
+        public async Task<IActionResult> ManageLeads([FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 20, [FromQuery] string sortBy = "name", [FromQuery] string sortDirection = "asc")
         {
             ViewBag.OrganisationName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
-            var userId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.UserModel_Id_SessionKey);
-            var networkLeads = await _userService.GetNetworkLeads(userId);
-            var networkLeadsToDisplay = networkLeads.Select(networkLead => new UserDisplayModel
+            var orgId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationId);
+
+            var usersList = new List<UserItemDto>();
+            int totalCount = 0;
+
+            if (!string.IsNullOrEmpty(orgId))
             {
-                Name = networkLead.FullName,
-                EmailAddress = networkLead.Email,
-                Status = networkLead.Status.ToString(),
-                OrganisationName = networkLead.InvitedOrgName ?? ViewBag.OrganisationName,
-                IsCurrentUser = false
-            }).ToList();
-            var model = new ManageLeadsModel { NetworkLeads = networkLeadsToDisplay };
-            return View(model);
+                // Call your service method to retrieve paginated contributors
+                var pagedResult = await _invitationService.GetOrganisationGroupedUsersAsync(
+                    orgId,
+                    [UserRole.NetworkManager.ToString()],
+                    pageNumber,
+                    pageSize,
+                    sortBy,
+                    sortDirection);
+
+                if (pagedResult != null)
+                {
+                    totalCount = pagedResult.TotalCount ?? 0;
+
+                    if (pagedResult.Items != null && pagedResult.Items.Any())
+                    {
+                        // Map ContributorResult domain/API items to ContributorItemDto for the view
+                        usersList = pagedResult.Items.Select(c => new UserItemDto
+                        {
+                            Id = c.UserId,
+                            Name = c.Name,
+                            Email = c.Email,
+                            OrganisationName = c.WorkingOrgName
+                        }).ToList();
+                    }
+                }
+            }
+
+            var viewModel = new GroupedUsersViewModel
+            {
+                Contributors = usersList,
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                TotalCount = totalCount,
+                SortBy = sortBy,
+                SortDirection = sortDirection
+            };
+
+            return View(viewModel);
+        }
+
+
+        [HttpGet]
+        public async Task<IActionResult> ViewLead([FromQuery] string id, [FromQuery] int pageNumber = 1,
+            [FromQuery] int pageSize = 10,
+            [FromQuery] string sortBy = "firstName",
+            [FromQuery] string sortDirection = "asc")
+        {
+            try
+            {
+                // Validate and sanitize inputs
+                if (pageNumber < 1) pageNumber = 1;
+
+                // Validate sort order
+                sortDirection = sortDirection?.ToLower() == "desc" ? "desc" : "asc";
+
+                var orgId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationId);
+
+                ViewBag.OrganisationName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
+
+                var roles = new List<string> { UserRole.NetworkManager.ToString() };
+
+                var managedUsers = await _userService.GetInvitedUsersPaginated(id, orgId, roles, pageNumber: pageNumber, pageSize: pageSize, sortBy: sortBy, sortDirection: sortDirection);
+
+                List<InvitedUserListModel> listOfUsers = new List<InvitedUserListModel>();
+
+                var userRoles = await _userService.GetUserRolesAsync();
+
+                foreach (var user in managedUsers.Items!)
+                {
+                    var primaryRoleName = user.Roles?.FirstOrDefault();
+
+                    var roleDescription = userRoles
+                        .FirstOrDefault(ur => ur.Name == primaryRoleName)?.Description;
+
+                    if (user.HeatNetworks?.Any() == true)
+                    {
+                        foreach (var heatNetwork in user.HeatNetworks)
+                        {
+                            listOfUsers.Add(new InvitedUserListModel
+                            {
+                                Name = user.Name,
+                                HeatNetworkId = heatNetwork.HnId,
+                                HeatNetworkName = heatNetwork.Name,
+                                Role = roleDescription,
+                                Status = new InvitationStatusTag(user.Status)
+                            });
+                        }
+                    }
+                    else
+                    {
+                        listOfUsers.Add(new InvitedUserListModel
+                        {
+                            Name = user.Name,
+                            HeatNetworkId = null,
+                            HeatNetworkName = null,
+                            Role = roleDescription,
+                            Status = new InvitationStatusTag(user.Status)
+                        });
+                    }
+                }
+
+                // Pass sorting and pagination info to view
+                ViewBag.CurrentSort = sortBy;
+                ViewBag.CurrentOrder = sortDirection;
+                ViewBag.CurrentPage = pageNumber;
+                ViewBag.PageSize = pageSize;
+                ViewBag.TotalPages = managedUsers.TotalPages ?? 1;
+                ViewBag.TotalItems = managedUsers.TotalCount ?? 0;
+                ViewBag.UserId = id;
+                return View(listOfUsers);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error retrieving heat network managers");
+                TempData["ErrorMessage"] = "An error occurred while retrieving the heat network managers";
+
+                // Return empty result
+                var emptyResult = new List<InvitedUserListModel>();
+
+                ViewBag.CurrentSort = sortBy;
+                ViewBag.CurrentOrder = sortDirection ?? "asc";
+                ViewBag.CurrentPage = pageNumber;
+                ViewBag.PageSize = pageSize;
+                ViewBag.TotalPages = 0;
+                ViewBag.TotalItems = 0;
+                ViewBag.NextOrder = "desc";
+
+                return View(emptyResult);
+            }
         }
 
         public ActionResult Start()
@@ -52,6 +177,7 @@ namespace HNTAS.Web.UI.Controllers
 
             return RedirectToAction(nameof(InviteLeadByEmail));
         }
+
 
         [HttpGet]
         public IActionResult InviteLeadByEmail()
@@ -85,13 +211,13 @@ namespace HNTAS.Web.UI.Controllers
             //check if the user is rp
             if (existingUser != null && existingUser.Roles.Contains(UserRole.ResponsibleParty))
             {
-                ModelState.AddModelError("EmailAddress", "This user cannot be added as a Network Manager");
+                ModelState.AddModelError("EmailAddress", "This user cannot be added as a Heat network manager");
                 return View(nameof(InviteLeadByEmail), model);
             }
             else if (existingUser != null && existingUser.ContributingOrganisations?.Contains(orgId!) == true)
             {
                 ModelState.AddModelError(
-                    "EmailAddress","This user cannot be added as a Network Manager");
+                    "EmailAddress","This user cannot be added as a Heat network manager");
 
                 return View(nameof(InviteLeadByEmail), model);
             }
@@ -253,7 +379,7 @@ namespace HNTAS.Web.UI.Controllers
             {
                 ModelState.AddModelError(
                    nameof(model.WorksForSameOrganisation),
-                   $"Select whether you and the network manager work for the same organisation");
+                   $"Select whether you and the heat network manager work for the same organisation");
             }
 
             if (model.WorksForSameOrganisation == false && string.IsNullOrWhiteSpace(model.OrganisationName))
@@ -373,7 +499,7 @@ namespace HNTAS.Web.UI.Controllers
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "An error occurred while processing the network manager invitation.");
+                _logger.LogError(ex, "An error occurred while processing the heat network manager invitation.");
 
                 return View(nameof(CheckYourAnswers), model);
             }
@@ -412,7 +538,7 @@ namespace HNTAS.Web.UI.Controllers
                 WorkForSameOrganisation = sameOrgDetails?.WorksForSameOrganisation,
                 WorkingOrganisationName = sameOrgDetails?.OrganisationName,
                 InviteForFirstTime = leadDetails?.InviteForFirstTime ?? false,
-                InvitedRole = "Network Manager"
+                InvitedRole = "Heat network manager"
             };
         }
     }

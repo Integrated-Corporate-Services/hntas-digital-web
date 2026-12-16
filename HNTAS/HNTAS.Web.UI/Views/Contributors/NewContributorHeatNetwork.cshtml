@@ -23,7 +23,9 @@
                         <h1 class="govuk-heading-l">Which heat network is this person being added to?</h1>
                     </legend>
                     <span id="SelectedHeatNetwork-error" tabindex="-1" class="govuk-error-message" asp-validation-for="SelectedHeatNetwork"></span>
-                    <label class="govuk-visually-hidden" asp-for="SelectedHeatNetwork">Select a heat network</label>
+                    <label class="govuk-label" asp-for="SelectedHeatNetwork">
+                        Select a heat network
+                    </label>
                     <select class="govuk-select" asp-for="SelectedHeatNetwork" asp-items="Model.HeatNetworks.Select(x => new SelectListItem { Value = x.Value, Text = x.Text })">
                         <option value="">-- Select --</option>
                     </select>

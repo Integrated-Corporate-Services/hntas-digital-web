@@ -126,7 +126,7 @@
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            <h1 class="govuk-heading-l">Check your answers</h1>
+        <h1 class="govuk-heading-l">Check your answers for @ViewBag.InvitedRole</h1>
             <form asp-controller="Contributors" asp-action="CheckYourAnswers" method="post" novalidate>
                 @Html.AntiForgeryToken()
                 @await Html.PartialAsync("Components/_CheckYourAnswersPartial", viewModel)

@@ -534,7 +534,7 @@ namespace HNTAS.Web.UI.Controllers
             var preferredContactType = userModel?.ContactDetails?.PreferredContactType.ToApiModelType();
             var orgType = (OrganisationType)Enum.Parse(typeof(Models.Enums.OrganisationType), organisationModel.SelectedOrganisationType);
 
-            var OrgId = string.Empty;
+            var orgId = string.Empty;
 
             try
             {
@@ -564,14 +564,17 @@ namespace HNTAS.Web.UI.Controllers
                     mobileNumber: userModel.ContactDetails.MobileNumber);
 
 
-                OrgId = await _userService.UpdateUserOrganisation(userId, updateModel);
+                orgId = await _userService.UpdateUserOrganisation(userId, updateModel);
 
-                TempData["Confirmation_Organisation_Id"] = OrgId;
-                _logger.LogInformation("Successfully updated OrgDetails for user {UserId}. Retrieved OrgId: {OrgId}", userId, OrgId);
+                TempData["Confirmation_Organisation_Id"] = orgId;
+                _logger.LogInformation(
+                    "User created organisation successfully. UserId: {UserId}, OrgId: {OrgId}",
+                    userId,
+                    orgId);
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "SubmitAnswers: An unexpected error occurred during API call for user {UserId}.", userId);
+                _logger.LogError(ex, "SubmitAnswers: An unexpected error occurred while creating organisation for user {UserId}.", userId);
                 ModelState.AddModelError(string.Empty, "An unexpected error occurred. Please try again or contact support");
                 ViewBag.ShowBackButton = false;
                 return View("CheckYourAnswers", viewModel);
