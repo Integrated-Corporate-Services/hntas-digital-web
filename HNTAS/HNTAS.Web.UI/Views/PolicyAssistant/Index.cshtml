@@ -33,45 +33,25 @@
                 <p class="govuk-body">Try again later or use the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
             </div>
         }
-        else if (Model.Reply is { } reply)
+        else if (Model.Reply is { Status: "answered" } reply)
         {
             <section aria-labelledby="answer-heading">
-                <h2 class="govuk-heading-m" id="answer-heading">@(reply.Status switch
+                <h2 class="govuk-heading-m" id="answer-heading">AI-generated answer</h2>
+                <p class="govuk-body">@reply.Answer</p>
+                <h3 class="govuk-heading-s">References</h3>
+                <ul class="govuk-list govuk-list--bullet">
+                    @foreach (var source in reply.Sources)
                     {
-                        "answered" => "AI-generated answer",
-                        "needs_clarification" => "More information needed",
-                        "outside_capability" => "How I can help",
-                        "blocked" => "Unable to help with this request",
-                        "greeting" => "Hello",
-                        _ => "No answer found"
-                    })</h2>
-                @if (reply.Status == "not_found" && reply.Answer is null)
-                {
-                    <p class="govuk-body">The assistant could not find enough information to answer your question. Try rephrasing it or use the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
-                }
-                else
-                {
-                    <p class="govuk-body">@reply.Answer</p>
-                }
-                @if (reply.Status == "answered")
-                {
-                    <h3 class="govuk-heading-s">References</h3>
-                    <ul class="govuk-list govuk-list--bullet">
-                        @foreach (var source in reply.Sources)
-                        {
-                            <li><a class="govuk-link" href="@source.Url">@source.Title: @source.Section</a> (version @source.Version)</li>
-                        }
-                    </ul>
-                }
-                @if (reply.Status == "not_found")
-                {
-                    @if (reply.Answer is not null)
-                    {
-                        <p class="govuk-body">See the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
+                        <li><a class="govuk-link" href="@source.Url">@source.Title: @source.Section</a> (version @source.Version)</li>
                     }
-                    <p class="govuk-body">If you still need help understanding a requirement, email <a class="govuk-link" href="mailto:cyhn.support@energysecurity.gov.uk">cyhn.support@energysecurity.gov.uk</a>.</p>
-                }
+                </ul>
             </section>
+        }
+        else if (Model.Reply is not null)
+        {
+            <h2 class="govuk-heading-m">No answer found</h2>
+            <p class="govuk-body">The assistant could not find enough information to answer your question. Try rephrasing it or use the <a class="govuk-link" asp-controller="Home" asp-action="DocumentLibrary">published guidance</a>.</p>
+            <p class="govuk-body">If you still need help understanding a requirement, email <a class="govuk-link" href="mailto:cyhn.support@energysecurity.gov.uk">cyhn.support@energysecurity.gov.uk</a>.</p>
         }
     </div>
 </div>

@@ -20,10 +20,9 @@ public sealed class PolicyAssistantService(HttpClient httpClient, string? baseUr
 
         var reply = await response.Content.ReadFromJsonAsync<PolicyAssistantReply>(cancellationToken);
         if (reply is null || reply.Sources is null ||
-            (reply.Status is not ("answered" or "not_found" or "needs_clarification" or "outside_capability" or "blocked" or "greeting")) ||
+            (reply.Status != "answered" && reply.Status != "not_found") ||
             (reply.Status == "answered" && (string.IsNullOrWhiteSpace(reply.Answer) || reply.Sources.Length == 0)) ||
-            (reply.Status != "answered" && (reply.Sources.Length != 0 ||
-                (string.IsNullOrWhiteSpace(reply.Answer) && !(reply.Status == "not_found" && reply.Answer is null)))) ||
+            (reply.Status == "not_found" && (reply.Answer is not null || reply.Sources.Length != 0)) ||
             reply.Sources.Any(source => source is null ||
                 string.IsNullOrWhiteSpace(source.Title) || string.IsNullOrWhiteSpace(source.Section) ||
                 string.IsNullOrWhiteSpace(source.Version) ||

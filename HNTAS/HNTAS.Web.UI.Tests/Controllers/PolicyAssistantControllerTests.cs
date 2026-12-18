@@ -56,13 +56,9 @@ public class PolicyAssistantControllerTests
     [Theory]
     [InlineData("answered")]
     [InlineData("not_found")]
-    [InlineData("needs_clarification")]
-    [InlineData("outside_capability")]
-    [InlineData("blocked")]
-    [InlineData("greeting")]
     public async Task Index_ReturnsServiceReplyAndTrimsQuestion(string status)
     {
-        var reply = new PolicyAssistantReply(status, "Service message", []);
+        var reply = new PolicyAssistantReply(status, status == "answered" ? "Policy answer" : null, []);
         _service.Setup(s => s.AskAsync("What is HNTAS?", It.IsAny<CancellationToken>())).ReturnsAsync(reply);
 
         var view = Assert.IsType<ViewResult>(await _controller.Index(

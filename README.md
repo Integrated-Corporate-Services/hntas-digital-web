@@ -68,9 +68,6 @@ requests to the assistant return 404 without calling the AI service.
 When enabled, the **Policy assistant** link beside **Document library** opens `/policy-assistant/index`.
 The page and question submissions are available without signing in. The GOV.UK-style
 form accepts up to 600 characters and displays AI-generated answers and their references.
-It also displays the service's messages for clarification, requests outside its capability,
-blocked requests, greetings and questions without a supported answer. Older service versions
-that return a null `not_found` answer are supported during deployment.
 Questions are independent; no conversation history is sent.
 
 Set the `POLICY_ASSISTANT_BASE_URL` environment variable to the deployed
