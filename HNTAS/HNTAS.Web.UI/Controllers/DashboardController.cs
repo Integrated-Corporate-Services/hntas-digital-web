@@ -47,6 +47,7 @@ namespace HNTAS.Web.UI.Controllers
                 {
                     throw new Exception("Unable to retrieve user information. Please try again later");
                 }
+
                 if (user.Roles != null && user.Roles.Contains(UserRole.ResponsibleParty) && user.Organisation == null)
                 {
                     throw new Exception("Your account is not associated with any organisation. Please contact support.");
@@ -84,7 +85,11 @@ namespace HNTAS.Web.UI.Controllers
 
                 user = await RetrieveUserDetails(userId);
 
-                if (user?.Roles?.Contains(UserRole.ResponsibleParty) == true)
+                var isResponsibleParty =
+                        user?.Roles?.Contains(UserRole.ResponsibleParty) == true ||
+                        user?.RoleMappings?.Any(r => r.Role == UserRole.ResponsibleParty.ToString()) == true;
+
+                if (isResponsibleParty)
                 {
                     try
                     {
@@ -93,7 +98,8 @@ namespace HNTAS.Web.UI.Controllers
                     }
                     catch (Exception ex)
                     {
-                        _logger.LogWarning(ex,
+                        _logger.LogWarning(
+                            ex,
                             "Unable to retrieve network leads for the dashboard.");
                     }
                 }
@@ -125,23 +131,21 @@ namespace HNTAS.Web.UI.Controllers
                     user.Organisation.OrgId);
             }
 
-            var ofgemNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
-                user.Id!,
-                RegistrationSource2.OFGEM, 1, 1);
+            //var ofgemNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
+            //    user.Id!,
+            //    RegistrationSource2.OFGEM, 1, 1);
 
-            var hntasNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
-                user.Id!,
-                RegistrationSource2.HNTAS, 1, 1);
-
-           
+            //var hntasNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
+            //    user.Id!,
+            //    RegistrationSource2.HNTAS, 1, 1);
 
             var dashboardModel = new DashboardModel
             {
                 OrganisationName = user.Organisation?.Name,
                 UserRoles = user.Roles,
-                IsResponsiblePerson = user.Roles.Contains(UserRole.ResponsibleParty),
-                HasHntasNetworks = hntasNetworks.TotalCount > 0,
-                HasOfgemNetworks = ofgemNetworks.TotalCount > 0,
+                RoleMappings = user.RoleMappings ?? new List<RoleMappingsUserResult>(),
+                HasHntasNetworks = user.HeatNetworks.Any(x => x.HnId.StartsWith("HN2")),
+                HasOfgemNetworks = user.HeatNetworks.Any(x => !x.HnId.StartsWith("HN2")),
                 HasMultipleContributingOrganisations = user.ContributingOrganisations?.Count > 1,
                 InvitedRoles = user.InvitedRoles,
                 NetworkLeadsCount = networkLeadsCount

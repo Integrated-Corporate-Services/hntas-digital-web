@@ -134,6 +134,8 @@ public class HomeController : Controller
 
                     // Clear the invitation ID from session after successful acceptance.
                     _sessionHelper.ClearFromSession(HttpContext, SessionKeys.InvitationId);
+                    // Clear cache for user roles to ensure we get the latest roles from the DB
+                    _roleService.ClearRoleCache(oneLoginId);
 
                     _logger.LogInformation("Invitation updated successfully for the invitationId: {InvitationId}", invitationId);
 
@@ -174,14 +176,19 @@ public class HomeController : Controller
                     _logger.LogInformation("User successfully logged in. UserId: {UserId}", existingUser.Id);
                 }
 
-                if (existingUser.OrgId == null && existingUser.Roles.Count() == 0)
+                bool hasRoleMappings = existingUser.RoleMappings?.Any() == true;
+
+                bool hasRoles = hasRoleMappings
+                    || existingUser.Roles?.Any() == true;
+
+                if (existingUser.OrgId == null && !hasRoles)
                 {
                     return RedirectToAction("StartRegistration", "Organisation");
                 }
-                else if (existingUser.Roles?.FirstOrDefault() == UserRole.ResponsibleParty && existingUser.OrgId == null && existingUser.Roles.Count() != 0)
-                {
-                    return RedirectToAction("AddOrRegister", "ExistingOrganisation");
-                }
+                //else if (existingUser.Roles?.FirstOrDefault() == UserRole.ResponsibleParty && existingUser.OrgId == null && existingUser.Roles.Count() != 0)
+                //{
+                //    return RedirectToAction("AddOrRegister", "ExistingOrganisation");
+                //}
                 else
                 {
                     return RedirectToAction("UserAccount", "Dashboard");

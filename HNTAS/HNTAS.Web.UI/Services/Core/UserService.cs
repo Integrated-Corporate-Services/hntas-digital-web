@@ -285,31 +285,11 @@ namespace HNTAS.Web.UI.Services.Core
             }
         }
 
-        public async Task<List<ManagedUserResponse>> GetManagedUsers(string userId, bool networkManagersOnly = false)
-        {
-            _logger.LogInformation("Getting managed users for user ID: {UserId}", userId);
-            if (string.IsNullOrWhiteSpace(userId))
-            {
-                _logger.LogError("User ID is null or empty");
-                throw new ArgumentNullException(nameof(userId), "User ID cannot be null or empty");
-            }
-            try
-            {
-                var users = await _usersApi.ApiUsersManagedUsersGetAsync(userId, networkManagersOnly);
-                if (users.IsOk)
-                {
-                    return users.Ok();
-                }
-                throw new Exception($"Failed to get managed users with status code: {users.StatusCode}");
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "Error getting managed users for user ID: {UserId}", userId);
-                throw;
-            }
-        }
 
-        public async Task<PagedResultOfManagedUserResponse> GetDdhAndContributorsPaginated(string invitaionId, string orgId, int pageNumber = 1,
+        public async Task<PagedResultOfInvitedUserDetailsResponse> GetInvitedUsersPaginated(string invitaionId, 
+            string orgId, 
+            List<string> roles,
+            int pageNumber = 1,
             int pageSize = 1,
             string sortBy = "firstName",
             string sortDirection = "asc",
@@ -323,7 +303,7 @@ namespace HNTAS.Web.UI.Services.Core
             }
             try
             {
-                var response = await _usersApi.ApiUsersDdhAndContributorsPaginatedGetAsync(invitaionId, orgId, pageNumber, pageSize, sortBy, sortDirection, cancellationToken);
+                var response = await _usersApi.ApiUsersInvitedUsersPaginatedGetAsync(invitaionId, orgId, roles, pageNumber, pageSize, sortBy, sortDirection, cancellationToken);
                 if (response.IsOk)
                 {
                     var pagedResult = response.Ok();

@@ -63,39 +63,6 @@ namespace HNTAS.Api.Client.Api
         /// 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invitationId"> (optional)</param>
-        /// <param name="organisationId"> (optional)</param>
-        /// <param name="pageNumber"> (optional, default to 1)</param>
-        /// <param name="pageSize"> (optional, default to 10)</param>
-        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
-        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersDdhAndContributorsPaginatedGetApiResponse"/>&gt;</returns>
-        Task<IApiUsersDdhAndContributorsPaginatedGetApiResponse> ApiUsersDdhAndContributorsPaginatedGetAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <param name="invitationId"> (optional)</param>
-        /// <param name="organisationId"> (optional)</param>
-        /// <param name="pageNumber"> (optional, default to 1)</param>
-        /// <param name="pageSize"> (optional, default to 10)</param>
-        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
-        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersDdhAndContributorsPaginatedGetApiResponse"/>?&gt;</returns>
-        Task<IApiUsersDdhAndContributorsPaginatedGetApiResponse?> ApiUsersDdhAndContributorsPaginatedGetOrDefaultAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// 
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="emailId"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersEmailEmailIdGetApiResponse"/>&gt;</returns>
@@ -251,6 +218,41 @@ namespace HNTAS.Api.Client.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersInitialEntryPostApiResponse"/>?&gt;</returns>
         Task<IApiUsersInitialEntryPostApiResponse?> ApiUsersInitialEntryPostOrDefaultAsync(InitialUserRegistrationRequest initialUserRegistrationRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="invitationId"> (optional)</param>
+        /// <param name="organisationId"> (optional)</param>
+        /// <param name="roles"> (optional)</param>
+        /// <param name="pageNumber"> (optional, default to 1)</param>
+        /// <param name="pageSize"> (optional, default to 10)</param>
+        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
+        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersInvitedUsersPaginatedGetApiResponse"/>&gt;</returns>
+        Task<IApiUsersInvitedUsersPaginatedGetApiResponse> ApiUsersInvitedUsersPaginatedGetAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <param name="invitationId"> (optional)</param>
+        /// <param name="organisationId"> (optional)</param>
+        /// <param name="roles"> (optional)</param>
+        /// <param name="pageNumber"> (optional, default to 1)</param>
+        /// <param name="pageSize"> (optional, default to 10)</param>
+        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
+        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersInvitedUsersPaginatedGetApiResponse"/>?&gt;</returns>
+        Task<IApiUsersInvitedUsersPaginatedGetApiResponse?> ApiUsersInvitedUsersPaginatedGetOrDefaultAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -567,24 +569,6 @@ namespace HNTAS.Api.Client.Api
     }
 
     /// <summary>
-    /// The <see cref="IApiUsersDdhAndContributorsPaginatedGetApiResponse"/>
-    /// </summary>
-    public interface IApiUsersDdhAndContributorsPaginatedGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<HNTAS.Api.Client.Model.PagedResultOfManagedUserResponse?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>
-    {
-        /// <summary>
-        /// Returns true if the response is 200 Ok
-        /// </summary>
-        /// <returns></returns>
-        bool IsOk { get; }
-
-        /// <summary>
-        /// Returns true if the response is 404 NotFound
-        /// </summary>
-        /// <returns></returns>
-        bool IsNotFound { get; }
-    }
-
-    /// <summary>
     /// The <see cref="IApiUsersEmailEmailIdGetApiResponse"/>
     /// </summary>
     public interface IApiUsersEmailEmailIdGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<HNTAS.Api.Client.Model.UserResponse?>, IBadRequest<HNTAS.Api.Client.Model.ProblemDetails?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>
@@ -771,6 +755,24 @@ namespace HNTAS.Api.Client.Api
     }
 
     /// <summary>
+    /// The <see cref="IApiUsersInvitedUsersPaginatedGetApiResponse"/>
+    /// </summary>
+    public interface IApiUsersInvitedUsersPaginatedGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<HNTAS.Api.Client.Model.PagedResultOfInvitedUserDetailsResponse?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>
+    {
+        /// <summary>
+        /// Returns true if the response is 200 Ok
+        /// </summary>
+        /// <returns></returns>
+        bool IsOk { get; }
+
+        /// <summary>
+        /// Returns true if the response is 404 NotFound
+        /// </summary>
+        /// <returns></returns>
+        bool IsNotFound { get; }
+    }
+
+    /// <summary>
     /// The <see cref="IApiUsersIsActiveUserEmailIdGetApiResponse"/>
     /// </summary>
     public interface IApiUsersIsActiveUserEmailIdGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<bool?>, INotFound<bool?>
@@ -815,7 +817,7 @@ namespace HNTAS.Api.Client.Api
     /// <summary>
     /// The <see cref="IApiUsersManagedUsersGetApiResponse"/>
     /// </summary>
-    public interface IApiUsersManagedUsersGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<List<ManagedUserResponse>?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>
+    public interface IApiUsersManagedUsersGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<List<InvitedUserDetailsResponse>?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -1074,26 +1076,6 @@ namespace HNTAS.Api.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnApiUsersDdhAndContributorsPaginatedGet;
-
-        /// <summary>
-        /// The event raised after an error querying the server
-        /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorApiUsersDdhAndContributorsPaginatedGet;
-
-        internal void ExecuteOnApiUsersDdhAndContributorsPaginatedGet(UsersApi.ApiUsersDdhAndContributorsPaginatedGetApiResponse apiResponse)
-        {
-            OnApiUsersDdhAndContributorsPaginatedGet?.Invoke(this, new ApiResponseEventArgs(apiResponse));
-        }
-
-        internal void ExecuteOnErrorApiUsersDdhAndContributorsPaginatedGet(Exception exception)
-        {
-            OnErrorApiUsersDdhAndContributorsPaginatedGet?.Invoke(this, new ExceptionEventArgs(exception));
-        }
-
-        /// <summary>
-        /// The event raised after the server response
-        /// </summary>
         public event EventHandler<ApiResponseEventArgs>? OnApiUsersEmailEmailIdGet;
 
         /// <summary>
@@ -1229,6 +1211,26 @@ namespace HNTAS.Api.Client.Api
         internal void ExecuteOnErrorApiUsersInitialEntryPost(Exception exception)
         {
             OnErrorApiUsersInitialEntryPost?.Invoke(this, new ExceptionEventArgs(exception));
+        }
+
+        /// <summary>
+        /// The event raised after the server response
+        /// </summary>
+        public event EventHandler<ApiResponseEventArgs>? OnApiUsersInvitedUsersPaginatedGet;
+
+        /// <summary>
+        /// The event raised after an error querying the server
+        /// </summary>
+        public event EventHandler<ExceptionEventArgs>? OnErrorApiUsersInvitedUsersPaginatedGet;
+
+        internal void ExecuteOnApiUsersInvitedUsersPaginatedGet(UsersApi.ApiUsersInvitedUsersPaginatedGetApiResponse apiResponse)
+        {
+            OnApiUsersInvitedUsersPaginatedGet?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+        }
+
+        internal void ExecuteOnErrorApiUsersInvitedUsersPaginatedGet(Exception exception)
+        {
+            OnErrorApiUsersInvitedUsersPaginatedGet?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -1754,360 +1756,6 @@ namespace HNTAS.Api.Client.Api
                 } catch (Exception e)
                 {
                     OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
-            {
-                bool suppressDefaultLog = false;
-                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
-                if (!suppressDefaultLog)
-                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
-            }
-
-            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
-        }
-
-        partial void FormatApiUsersDdhAndContributorsPaginatedGet(ref Option<string> invitationId, ref Option<string> organisationId, ref Option<int> pageNumber, ref Option<int> pageSize, ref Option<string> sortBy, ref Option<string> sortDirection);
-
-        /// <summary>
-        /// Validates the request parameters
-        /// </summary>
-        /// <param name="invitationId"></param>
-        /// <param name="organisationId"></param>
-        /// <param name="sortBy"></param>
-        /// <param name="sortDirection"></param>
-        /// <returns></returns>
-        private void ValidateApiUsersDdhAndContributorsPaginatedGet(Option<string> invitationId, Option<string> organisationId, Option<string> sortBy, Option<string> sortDirection)
-        {
-            if (invitationId.IsSet && invitationId.Value == null)
-                throw new ArgumentNullException(nameof(invitationId));
-
-            if (organisationId.IsSet && organisationId.Value == null)
-                throw new ArgumentNullException(nameof(organisationId));
-
-            if (sortBy.IsSet && sortBy.Value == null)
-                throw new ArgumentNullException(nameof(sortBy));
-
-            if (sortDirection.IsSet && sortDirection.Value == null)
-                throw new ArgumentNullException(nameof(sortDirection));
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="invitationId"></param>
-        /// <param name="organisationId"></param>
-        /// <param name="pageNumber"></param>
-        /// <param name="pageSize"></param>
-        /// <param name="sortBy"></param>
-        /// <param name="sortDirection"></param>
-        private void AfterApiUsersDdhAndContributorsPaginatedGetDefaultImplementation(IApiUsersDdhAndContributorsPaginatedGetApiResponse apiResponseLocalVar, Option<string> invitationId, Option<string> organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
-        {
-            bool suppressDefaultLog = false;
-            AfterApiUsersDdhAndContributorsPaginatedGet(ref suppressDefaultLog, apiResponseLocalVar, invitationId, organisationId, pageNumber, pageSize, sortBy, sortDirection);
-            if (!suppressDefaultLog)
-                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
-        }
-
-        /// <summary>
-        /// Processes the server response
-        /// </summary>
-        /// <param name="suppressDefaultLog"></param>
-        /// <param name="apiResponseLocalVar"></param>
-        /// <param name="invitationId"></param>
-        /// <param name="organisationId"></param>
-        /// <param name="pageNumber"></param>
-        /// <param name="pageSize"></param>
-        /// <param name="sortBy"></param>
-        /// <param name="sortDirection"></param>
-        partial void AfterApiUsersDdhAndContributorsPaginatedGet(ref bool suppressDefaultLog, IApiUsersDdhAndContributorsPaginatedGetApiResponse apiResponseLocalVar, Option<string> invitationId, Option<string> organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
-
-        /// <summary>
-        /// Logs exceptions that occur while retrieving the server response
-        /// </summary>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="invitationId"></param>
-        /// <param name="organisationId"></param>
-        /// <param name="pageNumber"></param>
-        /// <param name="pageSize"></param>
-        /// <param name="sortBy"></param>
-        /// <param name="sortDirection"></param>
-        private void OnErrorApiUsersDdhAndContributorsPaginatedGetDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> invitationId, Option<string> organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
-        {
-            bool suppressDefaultLogLocalVar = false;
-            OnErrorApiUsersDdhAndContributorsPaginatedGet(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, invitationId, organisationId, pageNumber, pageSize, sortBy, sortDirection);
-            if (!suppressDefaultLogLocalVar)
-                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
-        }
-
-        /// <summary>
-        /// A partial method that gives developers a way to provide customized exception handling
-        /// </summary>
-        /// <param name="suppressDefaultLogLocalVar"></param>
-        /// <param name="exceptionLocalVar"></param>
-        /// <param name="pathFormatLocalVar"></param>
-        /// <param name="pathLocalVar"></param>
-        /// <param name="invitationId"></param>
-        /// <param name="organisationId"></param>
-        /// <param name="pageNumber"></param>
-        /// <param name="pageSize"></param>
-        /// <param name="sortBy"></param>
-        /// <param name="sortDirection"></param>
-        partial void OnErrorApiUsersDdhAndContributorsPaginatedGet(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> invitationId, Option<string> organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <param name="invitationId"> (optional)</param>
-        /// <param name="organisationId"> (optional)</param>
-        /// <param name="pageNumber"> (optional, default to 1)</param>
-        /// <param name="pageSize"> (optional, default to 10)</param>
-        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
-        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersDdhAndContributorsPaginatedGetApiResponse"/>&gt;</returns>
-        public async Task<IApiUsersDdhAndContributorsPaginatedGetApiResponse?> ApiUsersDdhAndContributorsPaginatedGetOrDefaultAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            try
-            {
-                return await ApiUsersDdhAndContributorsPaginatedGetAsync(invitationId, organisationId, pageNumber, pageSize, sortBy, sortDirection, cancellationToken).ConfigureAwait(false);
-            }
-            catch (Exception)
-            {
-                return null;
-            }
-        }
-
-        /// <summary>
-        ///  
-        /// </summary>
-        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="invitationId"> (optional)</param>
-        /// <param name="organisationId"> (optional)</param>
-        /// <param name="pageNumber"> (optional, default to 1)</param>
-        /// <param name="pageSize"> (optional, default to 10)</param>
-        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
-        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersDdhAndContributorsPaginatedGetApiResponse"/>&gt;</returns>
-        public async Task<IApiUsersDdhAndContributorsPaginatedGetApiResponse> ApiUsersDdhAndContributorsPaginatedGetAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
-        {
-            UriBuilder uriBuilderLocalVar = new UriBuilder();
-
-            try
-            {
-                ValidateApiUsersDdhAndContributorsPaginatedGet(invitationId, organisationId, sortBy, sortDirection);
-
-                FormatApiUsersDdhAndContributorsPaginatedGet(ref invitationId, ref organisationId, ref pageNumber, ref pageSize, ref sortBy, ref sortDirection);
-
-                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
-                {
-                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
-                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
-                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
-                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/Users/ddh-and-contributors-paginated"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Users/ddh-and-contributors-paginated");
-
-                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
-
-                    if (invitationId.IsSet)
-                        parseQueryStringLocalVar["invitationId"] = ClientUtils.ParameterToString(invitationId.Value);
-
-                    if (organisationId.IsSet)
-                        parseQueryStringLocalVar["OrganisationId"] = ClientUtils.ParameterToString(organisationId.Value);
-
-                    if (pageNumber.IsSet)
-                        parseQueryStringLocalVar["pageNumber"] = ClientUtils.ParameterToString(pageNumber.Value);
-
-                    if (pageSize.IsSet)
-                        parseQueryStringLocalVar["pageSize"] = ClientUtils.ParameterToString(pageSize.Value);
-
-                    if (sortBy.IsSet)
-                        parseQueryStringLocalVar["sortBy"] = ClientUtils.ParameterToString(sortBy.Value);
-
-                    if (sortDirection.IsSet)
-                        parseQueryStringLocalVar["sortDirection"] = ClientUtils.ParameterToString(sortDirection.Value);
-
-                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
-
-                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
-                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
-
-                    BearerToken bearerTokenLocalVar1 = (BearerToken) await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
-
-                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
-
-                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
-
-                    string[] acceptLocalVars = new string[] {
-                        "application/json"
-                    };
-
-                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
-
-                    if (acceptLocalVar != null)
-                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
-
-                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
-
-                    DateTime requestedAtLocalVar = DateTime.UtcNow;
-
-                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
-                    {
-                        ILogger<ApiUsersDdhAndContributorsPaginatedGetApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiUsersDdhAndContributorsPaginatedGetApiResponse>();
-                        ApiUsersDdhAndContributorsPaginatedGetApiResponse apiResponseLocalVar;
-
-                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
-                            default: {
-                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Users/ddh-and-contributors-paginated", requestedAtLocalVar, _jsonSerializerOptions);
-
-                                break;
-                            }
-                        }
-
-                        AfterApiUsersDdhAndContributorsPaginatedGetDefaultImplementation(apiResponseLocalVar, invitationId, organisationId, pageNumber, pageSize, sortBy, sortDirection);
-
-                        Events.ExecuteOnApiUsersDdhAndContributorsPaginatedGet(apiResponseLocalVar);
-
-                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
-                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
-                                tokenBaseLocalVar.BeginRateLimit();
-
-                        return apiResponseLocalVar;
-                    }
-                }
-            }
-            catch(Exception e)
-            {
-                OnErrorApiUsersDdhAndContributorsPaginatedGetDefaultImplementation(e, "/api/Users/ddh-and-contributors-paginated", uriBuilderLocalVar.Path, invitationId, organisationId, pageNumber, pageSize, sortBy, sortDirection);
-                Events.ExecuteOnErrorApiUsersDdhAndContributorsPaginatedGet(e);
-                throw;
-            }
-        }
-
-        /// <summary>
-        /// The <see cref="ApiUsersDdhAndContributorsPaginatedGetApiResponse"/>
-        /// </summary>
-        public partial class ApiUsersDdhAndContributorsPaginatedGetApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiUsersDdhAndContributorsPaginatedGetApiResponse
-        {
-            /// <summary>
-            /// The logger
-            /// </summary>
-            public ILogger<ApiUsersDdhAndContributorsPaginatedGetApiResponse> Logger { get; }
-
-            /// <summary>
-            /// The <see cref="ApiUsersDdhAndContributorsPaginatedGetApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="rawContent"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public ApiUsersDdhAndContributorsPaginatedGetApiResponse(ILogger<ApiUsersDdhAndContributorsPaginatedGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            /// <summary>
-            /// The <see cref="ApiUsersDdhAndContributorsPaginatedGetApiResponse"/>
-            /// </summary>
-            /// <param name="logger"></param>
-            /// <param name="httpRequestMessage"></param>
-            /// <param name="httpResponseMessage"></param>
-            /// <param name="contentStream"></param>
-            /// <param name="path"></param>
-            /// <param name="requestedAt"></param>
-            /// <param name="jsonSerializerOptions"></param>
-            public ApiUsersDdhAndContributorsPaginatedGetApiResponse(ILogger<ApiUsersDdhAndContributorsPaginatedGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
-            {
-                Logger = logger;
-                OnCreated(httpRequestMessage, httpResponseMessage);
-            }
-
-            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public bool IsOk => 200 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 200 Ok
-            /// </summary>
-            /// <returns></returns>
-            public HNTAS.Api.Client.Model.PagedResultOfManagedUserResponse? Ok()
-            {
-                // This logic may be modified with the AsModel.mustache template
-                return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.PagedResultOfManagedUserResponse>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            /// <summary>
-            /// Returns true if the response is 200 Ok and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out HNTAS.Api.Client.Model.PagedResultOfManagedUserResponse? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = Ok();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
-                }
-
-                return result != null;
-            }
-
-            /// <summary>
-            /// Returns true if the response is 404 NotFound
-            /// </summary>
-            /// <returns></returns>
-            public bool IsNotFound => 404 == (int)StatusCode;
-
-            /// <summary>
-            /// Deserializes the response if the response is 404 NotFound
-            /// </summary>
-            /// <returns></returns>
-            public HNTAS.Api.Client.Model.ProblemDetails? NotFound()
-            {
-                // This logic may be modified with the AsModel.mustache template
-                return IsNotFound
-                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.ProblemDetails>(RawContent, _jsonSerializerOptions)
-                    : null;
-            }
-
-            /// <summary>
-            /// Returns true if the response is 404 NotFound and the deserialized response is not null
-            /// </summary>
-            /// <param name="result"></param>
-            /// <returns></returns>
-            public bool TryNotFound([NotNullWhen(true)]out HNTAS.Api.Client.Model.ProblemDetails? result)
-            {
-                result = null;
-
-                try
-                {
-                    result = NotFound();
-                } catch (Exception e)
-                {
-                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
                 }
 
                 return result != null;
@@ -4334,6 +3982,373 @@ namespace HNTAS.Api.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
+        partial void FormatApiUsersInvitedUsersPaginatedGet(ref Option<string> invitationId, ref Option<string> organisationId, Option<List<string>> roles, ref Option<int> pageNumber, ref Option<int> pageSize, ref Option<string> sortBy, ref Option<string> sortDirection);
+
+        /// <summary>
+        /// Validates the request parameters
+        /// </summary>
+        /// <param name="invitationId"></param>
+        /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDirection"></param>
+        /// <returns></returns>
+        private void ValidateApiUsersInvitedUsersPaginatedGet(Option<string> invitationId, Option<string> organisationId, Option<List<string>> roles, Option<string> sortBy, Option<string> sortDirection)
+        {
+            if (invitationId.IsSet && invitationId.Value == null)
+                throw new ArgumentNullException(nameof(invitationId));
+
+            if (organisationId.IsSet && organisationId.Value == null)
+                throw new ArgumentNullException(nameof(organisationId));
+
+            if (roles.IsSet && roles.Value == null)
+                throw new ArgumentNullException(nameof(roles));
+
+            if (sortBy.IsSet && sortBy.Value == null)
+                throw new ArgumentNullException(nameof(sortBy));
+
+            if (sortDirection.IsSet && sortDirection.Value == null)
+                throw new ArgumentNullException(nameof(sortDirection));
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="invitationId"></param>
+        /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDirection"></param>
+        private void AfterApiUsersInvitedUsersPaginatedGetDefaultImplementation(IApiUsersInvitedUsersPaginatedGetApiResponse apiResponseLocalVar, Option<string> invitationId, Option<string> organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
+        {
+            bool suppressDefaultLog = false;
+            AfterApiUsersInvitedUsersPaginatedGet(ref suppressDefaultLog, apiResponseLocalVar, invitationId, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
+            if (!suppressDefaultLog)
+                Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
+        }
+
+        /// <summary>
+        /// Processes the server response
+        /// </summary>
+        /// <param name="suppressDefaultLog"></param>
+        /// <param name="apiResponseLocalVar"></param>
+        /// <param name="invitationId"></param>
+        /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDirection"></param>
+        partial void AfterApiUsersInvitedUsersPaginatedGet(ref bool suppressDefaultLog, IApiUsersInvitedUsersPaginatedGetApiResponse apiResponseLocalVar, Option<string> invitationId, Option<string> organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
+
+        /// <summary>
+        /// Logs exceptions that occur while retrieving the server response
+        /// </summary>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="invitationId"></param>
+        /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDirection"></param>
+        private void OnErrorApiUsersInvitedUsersPaginatedGetDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> invitationId, Option<string> organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
+        {
+            bool suppressDefaultLogLocalVar = false;
+            OnErrorApiUsersInvitedUsersPaginatedGet(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, invitationId, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
+            if (!suppressDefaultLogLocalVar)
+                Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
+        }
+
+        /// <summary>
+        /// A partial method that gives developers a way to provide customized exception handling
+        /// </summary>
+        /// <param name="suppressDefaultLogLocalVar"></param>
+        /// <param name="exceptionLocalVar"></param>
+        /// <param name="pathFormatLocalVar"></param>
+        /// <param name="pathLocalVar"></param>
+        /// <param name="invitationId"></param>
+        /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
+        /// <param name="pageNumber"></param>
+        /// <param name="pageSize"></param>
+        /// <param name="sortBy"></param>
+        /// <param name="sortDirection"></param>
+        partial void OnErrorApiUsersInvitedUsersPaginatedGet(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, Option<string> invitationId, Option<string> organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <param name="invitationId"> (optional)</param>
+        /// <param name="organisationId"> (optional)</param>
+        /// <param name="roles"> (optional)</param>
+        /// <param name="pageNumber"> (optional, default to 1)</param>
+        /// <param name="pageSize"> (optional, default to 10)</param>
+        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
+        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersInvitedUsersPaginatedGetApiResponse"/>&gt;</returns>
+        public async Task<IApiUsersInvitedUsersPaginatedGetApiResponse?> ApiUsersInvitedUsersPaginatedGetOrDefaultAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            try
+            {
+                return await ApiUsersInvitedUsersPaginatedGetAsync(invitationId, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection, cancellationToken).ConfigureAwait(false);
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="ApiException">Thrown when fails to make API call</exception>
+        /// <param name="invitationId"> (optional)</param>
+        /// <param name="organisationId"> (optional)</param>
+        /// <param name="roles"> (optional)</param>
+        /// <param name="pageNumber"> (optional, default to 1)</param>
+        /// <param name="pageSize"> (optional, default to 10)</param>
+        /// <param name="sortBy"> (optional, default to &quot;firstName&quot;)</param>
+        /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiUsersInvitedUsersPaginatedGetApiResponse"/>&gt;</returns>
+        public async Task<IApiUsersInvitedUsersPaginatedGetApiResponse> ApiUsersInvitedUsersPaginatedGetAsync(Option<string> invitationId = default, Option<string> organisationId = default, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
+        {
+            UriBuilder uriBuilderLocalVar = new UriBuilder();
+
+            try
+            {
+                ValidateApiUsersInvitedUsersPaginatedGet(invitationId, organisationId, roles, sortBy, sortDirection);
+
+                FormatApiUsersInvitedUsersPaginatedGet(ref invitationId, ref organisationId, roles, ref pageNumber, ref pageSize, ref sortBy, ref sortDirection);
+
+                using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
+                {
+                    uriBuilderLocalVar.Host = HttpClient.BaseAddress!.Host;
+                    uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
+                    uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
+                    uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
+                        ? "/api/Users/invited-users-paginated"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Users/invited-users-paginated");
+
+                    System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (invitationId.IsSet)
+                        parseQueryStringLocalVar["invitationId"] = ClientUtils.ParameterToString(invitationId.Value);
+
+                    if (organisationId.IsSet)
+                        parseQueryStringLocalVar["OrganisationId"] = ClientUtils.ParameterToString(organisationId.Value);
+
+                    if (roles.IsSet)
+                        parseQueryStringLocalVar["roles"] = ClientUtils.ParameterToString(roles.Value);
+
+                    if (pageNumber.IsSet)
+                        parseQueryStringLocalVar["pageNumber"] = ClientUtils.ParameterToString(pageNumber.Value);
+
+                    if (pageSize.IsSet)
+                        parseQueryStringLocalVar["pageSize"] = ClientUtils.ParameterToString(pageSize.Value);
+
+                    if (sortBy.IsSet)
+                        parseQueryStringLocalVar["sortBy"] = ClientUtils.ParameterToString(sortBy.Value);
+
+                    if (sortDirection.IsSet)
+                        parseQueryStringLocalVar["sortDirection"] = ClientUtils.ParameterToString(sortDirection.Value);
+
+                    uriBuilderLocalVar.Query = parseQueryStringLocalVar.ToString();
+
+                    List<TokenBase> tokenBaseLocalVars = new List<TokenBase>();
+                    httpRequestMessageLocalVar.RequestUri = uriBuilderLocalVar.Uri;
+
+                    BearerToken bearerTokenLocalVar1 = (BearerToken) await BearerTokenProvider.GetAsync(cancellation: cancellationToken).ConfigureAwait(false);
+
+                    tokenBaseLocalVars.Add(bearerTokenLocalVar1);
+
+                    bearerTokenLocalVar1.UseInHeader(httpRequestMessageLocalVar, "");
+
+                    string[] acceptLocalVars = new string[] {
+                        "application/json"
+                    };
+
+                    string? acceptLocalVar = ClientUtils.SelectHeaderAccept(acceptLocalVars);
+
+                    if (acceptLocalVar != null)
+                        httpRequestMessageLocalVar.Headers.Accept.Add(new MediaTypeWithQualityHeaderValue(acceptLocalVar));
+
+                    httpRequestMessageLocalVar.Method = HttpMethod.Get;
+
+                    DateTime requestedAtLocalVar = DateTime.UtcNow;
+
+                    using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
+                    {
+                        ILogger<ApiUsersInvitedUsersPaginatedGetApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiUsersInvitedUsersPaginatedGetApiResponse>();
+                        ApiUsersInvitedUsersPaginatedGetApiResponse apiResponseLocalVar;
+
+                        switch ((int)httpResponseMessageLocalVar.StatusCode) {
+                            default: {
+                                string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Users/invited-users-paginated", requestedAtLocalVar, _jsonSerializerOptions);
+
+                                break;
+                            }
+                        }
+
+                        AfterApiUsersInvitedUsersPaginatedGetDefaultImplementation(apiResponseLocalVar, invitationId, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
+
+                        Events.ExecuteOnApiUsersInvitedUsersPaginatedGet(apiResponseLocalVar);
+
+                        if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
+                            foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
+                                tokenBaseLocalVar.BeginRateLimit();
+
+                        return apiResponseLocalVar;
+                    }
+                }
+            }
+            catch(Exception e)
+            {
+                OnErrorApiUsersInvitedUsersPaginatedGetDefaultImplementation(e, "/api/Users/invited-users-paginated", uriBuilderLocalVar.Path, invitationId, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
+                Events.ExecuteOnErrorApiUsersInvitedUsersPaginatedGet(e);
+                throw;
+            }
+        }
+
+        /// <summary>
+        /// The <see cref="ApiUsersInvitedUsersPaginatedGetApiResponse"/>
+        /// </summary>
+        public partial class ApiUsersInvitedUsersPaginatedGetApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiUsersInvitedUsersPaginatedGetApiResponse
+        {
+            /// <summary>
+            /// The logger
+            /// </summary>
+            public ILogger<ApiUsersInvitedUsersPaginatedGetApiResponse> Logger { get; }
+
+            /// <summary>
+            /// The <see cref="ApiUsersInvitedUsersPaginatedGetApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="rawContent"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ApiUsersInvitedUsersPaginatedGetApiResponse(ILogger<ApiUsersInvitedUsersPaginatedGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            /// <summary>
+            /// The <see cref="ApiUsersInvitedUsersPaginatedGetApiResponse"/>
+            /// </summary>
+            /// <param name="logger"></param>
+            /// <param name="httpRequestMessage"></param>
+            /// <param name="httpResponseMessage"></param>
+            /// <param name="contentStream"></param>
+            /// <param name="path"></param>
+            /// <param name="requestedAt"></param>
+            /// <param name="jsonSerializerOptions"></param>
+            public ApiUsersInvitedUsersPaginatedGetApiResponse(ILogger<ApiUsersInvitedUsersPaginatedGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            {
+                Logger = logger;
+                OnCreated(httpRequestMessage, httpResponseMessage);
+            }
+
+            partial void OnCreated(global::System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage);
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public bool IsOk => 200 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 200 Ok
+            /// </summary>
+            /// <returns></returns>
+            public HNTAS.Api.Client.Model.PagedResultOfInvitedUserDetailsResponse? Ok()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsOk
+                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.PagedResultOfInvitedUserDetailsResponse>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 200 Ok and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryOk([NotNullWhen(true)]out HNTAS.Api.Client.Model.PagedResultOfInvitedUserDetailsResponse? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = Ok();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)200);
+                }
+
+                return result != null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public bool IsNotFound => 404 == (int)StatusCode;
+
+            /// <summary>
+            /// Deserializes the response if the response is 404 NotFound
+            /// </summary>
+            /// <returns></returns>
+            public HNTAS.Api.Client.Model.ProblemDetails? NotFound()
+            {
+                // This logic may be modified with the AsModel.mustache template
+                return IsNotFound
+                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.ProblemDetails>(RawContent, _jsonSerializerOptions)
+                    : null;
+            }
+
+            /// <summary>
+            /// Returns true if the response is 404 NotFound and the deserialized response is not null
+            /// </summary>
+            /// <param name="result"></param>
+            /// <returns></returns>
+            public bool TryNotFound([NotNullWhen(true)]out HNTAS.Api.Client.Model.ProblemDetails? result)
+            {
+                result = null;
+
+                try
+                {
+                    result = NotFound();
+                } catch (Exception e)
+                {
+                    OnDeserializationErrorDefaultImplementation(e, (HttpStatusCode)404);
+                }
+
+                return result != null;
+            }
+
+            private void OnDeserializationErrorDefaultImplementation(Exception exception, HttpStatusCode httpStatusCode)
+            {
+                bool suppressDefaultLog = false;
+                OnDeserializationError(ref suppressDefaultLog, exception, httpStatusCode);
+                if (!suppressDefaultLog)
+                    Logger.LogError(exception, "An error occurred while deserializing the {code} response.", httpStatusCode);
+            }
+
+            partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
+        }
+
         partial void FormatApiUsersIsActiveUserEmailIdGet(ref string emailId);
 
         /// <summary>
@@ -5153,11 +5168,11 @@ namespace HNTAS.Api.Client.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public List<ManagedUserResponse>? Ok()
+            public List<InvitedUserDetailsResponse>? Ok()
             {
                 // This logic may be modified with the AsModel.mustache template
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<List<ManagedUserResponse>>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<List<InvitedUserDetailsResponse>>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
@@ -5166,7 +5181,7 @@ namespace HNTAS.Api.Client.Api
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out List<ManagedUserResponse>? result)
+            public bool TryOk([NotNullWhen(true)]out List<InvitedUserDetailsResponse>? result)
             {
                 result = null;
 

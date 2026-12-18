@@ -6,12 +6,12 @@ Create a config.yaml file similar to what is below, then run the following power
 
 ```yaml
 generatorName: csharp
-inputSpec: C:\Users\SainiKuldeep(EnergyS\source\repos\hntas-digital-web\HNTAS\HNTAS.Core.Api.json
+inputSpec: C:\Users\ManokaranSivasankar(\source\repos\hntas-digital-web\HNTAS\HNTAS.Core.Api.json
 outputDir: out
 
 # https://openapi-generator.tech/docs/generators/csharp
 additionalProperties:
-  packageGuid: '{9F812CE5-9180-4BD7-B9C2-6F0C9EF0FDB9}'
+  packageGuid: '{E654E4EB-FE94-4B3B-BB97-C280BA553687}'
 
 # https://openapi-generator.tech/docs/integrations/#github-integration
 # gitHost:

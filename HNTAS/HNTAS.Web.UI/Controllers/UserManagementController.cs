@@ -40,58 +40,7 @@ namespace HNTAS.Web.UI.Controllers
             _organisationService = organisationService;
         }
 
-        [HttpGet]
-        public async Task<IActionResult> ManageUsers()
-        {
-            try
-            {
-                var userId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.UserModel_Id_SessionKey);
-
-                var users = await _userService.GetManagedUsers(userId);
-                var contributorRoles = await _userService.GetContributorRolesAsync();
-                var userRoles = await _userService.GetUserRolesAsync();
-                var organisationName = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.OrganisationName);
-                var allRoles = contributorRoles.Concat(userRoles).ToList();
-                var currentUserEmailId = "";
-
-                var displayUsers = new List<UserDisplayModel>();
-
-                foreach (var user in users)
-                {
-                    if (user.Id == userId)
-                    {
-                        currentUserEmailId = user.EmailId;
-                    }
-                    displayUsers.Add(new UserDisplayModel
-                    {
-                        Id = user.Id,
-                        EmailAddress = user.EmailId,
-                        Name = user.Name,
-                        Roles = user.Roles.Select(r => allRoles.FirstOrDefault(cr => cr.Name == r.ToString()).Description).ToList(),
-                        Status = user.Status.ToString(),
-                        IsCurrentUser = user.Id == userId,
-                        HeatNetworks = user.HeatNetworks?.Select(hn => hn.Name).ToList()
-                    });
-                }
-
-                var viewModel = new ManageUsersModel
-                {
-                    OrganisationName = organisationName,
-                    Users = displayUsers
-                };
-
-                ViewBag.ShowBackButton = true;
-                ViewBag.BackLinkUrl = Url.Action("UserAccount", "Dashboard");
-
-                return View("ManageUsers", viewModel);
-            }
-            catch (Exception ex)
-            {
-                _logger.LogError(ex, "An error occurred while trying to manage users.");
-                TempData["ErrorMessage"] = "An unexpected error occurred. Please try again later";
-                return View("ManageUsers", new ManageUsersModel());
-            }
-        }
+        
 
         [Authorize(Policy = SecurityConstants.Policies.CanAddDDHAndContributor)]
         [HttpGet]
@@ -220,27 +169,63 @@ namespace HNTAS.Web.UI.Controllers
                 return View(new HeatNetworksViewModel());
             }
 
+            // 2. Get both role mapping models
+            var roleMappings = user.RoleMappings ?? new List<RoleMappingsUserResult>();
             var hnRoleMappings = user.HnRoleMappings ?? new List<HnRoleMappingsUserResult>();
 
-            ViewBag.UserRole = user.Roles?.FirstOrDefault().ToString();
+            // Identify the selected organisation
+            var rpMapping = roleMappings.FirstOrDefault(r =>
+                r.Role == UserRole.ResponsibleParty.ToString());
+
+            var activeOrgId = rpMapping?.OrgId ?? user.ActiveContributingOrgId;
+
+
+            ViewBag.UserRole = roleMappings.Any()
+                ? roleMappings.FirstOrDefault(r => r.OrgId == activeOrgId)?.Role.ToString()
+                : user.Roles?.FirstOrDefault().ToString();
+
             ViewBag.HasDeclaredImpartiality = _sessionHelper.GetFromSession<DeclationOfImpartialityModel>(
                 HttpContext, SessionKeys.DeclarationOfImpartialityModelKey)?.HasDeclaredImpartiality;
 
-            // 2. Pre-index contributor roles into a Dictionary for O(1) lookup
+            // 3. Pre-index contributor roles into a Dictionary for O(1) lookup
             var rolesDictionary = contributorRoles
                 .Where(r => !string.IsNullOrEmpty(r.Name))
                 .ToDictionary(r => r.Name, r => r.Description, StringComparer.OrdinalIgnoreCase);
 
             // 3. Clean synchronous mapping
+            // 4. Map paginated heat networks
             var heatNetworks = paginatedResponse?.Items?.Select(network =>
-            {                              
-                
-                var matchingRoleEnum = hnRoleMappings
-                    .FirstOrDefault(x => x.HeatNetwork.HnId.Equals(network.HnId, StringComparison.OrdinalIgnoreCase))?.Role.ToString();
+            {
+                string? matchingRoleEnum = null;
 
-                var roleDescription = !string.IsNullOrEmpty(matchingRoleEnum) && rolesDictionary.TryGetValue(matchingRoleEnum, out var desc)
-                    ? desc
-                    : "Not specified";
+                if (roleMappings.Any())
+                {
+                    var matchingMapping = roleMappings.FirstOrDefault(r =>
+                        r.OrgId == activeOrgId &&
+                        r.HeatNetworks?.Any(hn =>
+                            string.Equals(
+                                hn.HnId,
+                                network.HnId,
+                                StringComparison.OrdinalIgnoreCase)) == true);
+
+                    matchingRoleEnum = matchingMapping?.Role.ToString();
+                }
+                else
+                {
+                    // Legacy HnRoleMappings model
+                    matchingRoleEnum = hnRoleMappings
+                        .FirstOrDefault(x =>
+                            x.HeatNetwork?.HnId.Equals(
+                                network.HnId,
+                                StringComparison.OrdinalIgnoreCase) == true)
+                        ?.Role.ToString();
+                }
+
+                var roleDescription =
+                    !string.IsNullOrEmpty(matchingRoleEnum) &&
+                    rolesDictionary.TryGetValue(matchingRoleEnum, out var description)
+                        ? description
+                        : "Not specified";
 
                 return new HeatNetworkModel
                 {

@@ -11,32 +11,26 @@ namespace HNTAS.Web.UI.Controllers
         }
         public IActionResult EnergyCentre()
         {
-            this.ShowBackButton("Index");
             return View();
         }
         public IActionResult Substation()
         {
-            this.ShowBackButton("Index");
             return View();
         }
         public IActionResult DistrictDistributionNetwork()
         {
-            this.ShowBackButton("Index");
             return View();
         }
         public IActionResult CommunalDistributionNetwork()
         {
-            this.ShowBackButton("Index");
             return View();
         }
         public IActionResult ConsumerConnection()
         {
-            this.ShowBackButton("Index");
             return View();
         }
         public IActionResult ConsumerHeatSystem()
         {
-            this.ShowBackButton("Index");
             return View();
         }
     }
