@@ -29,15 +29,10 @@ namespace HNTAS.Web.UI.Authorization
             {
                 var cachedUserModel = JsonSerializer.Deserialize<UserCacheModel>(cachedUser);
 
-                if (cachedUserModel?.RoleMappings?.Any() == true)
+                if (cachedUserModel != null)
                 {
-                    return cachedUserModel.RoleMappings
-                      .Select(r => r.Role!.Value)
-                      .Distinct()
-                      .ToList();
+                    return GetRoles(cachedUserModel);
                 }
-
-                return cachedUserModel?.Roles ?? [];
             }
 
             var response = await _userService.GetUserByOneLoginId(oneLoginId);
@@ -47,7 +42,15 @@ namespace HNTAS.Web.UI.Authorization
                 UserId = response.Id,
                 OneLoginId = oneLoginId,
                 Roles = response.Roles ?? [],
-                RoleMappings = response.RoleMappings ?? []
+                RoleMappings = response.RoleMappings?
+                    .Where(r => r.Role.HasValue)
+                    .Select(r => new RoleMappingCacheModel
+                    {
+                        OrgId = r.OrgId,
+                        HnId = r.HnId,
+                        Role = r.Role!.Value
+                    })
+                    .ToList() ?? []
             };
 
             var durationMinutes = _configuration.GetValue<int>(
@@ -65,15 +68,20 @@ namespace HNTAS.Web.UI.Authorization
                 JsonSerializer.Serialize(userCache),
                 options);
 
-            if (userCache.RoleMappings?.Any() == true)
+            return GetRoles(userCache);
+        }
+
+        private static List<UserRole> GetRoles(UserCacheModel user)
+        {
+            if (user.RoleMappings?.Any() == true)
             {
-                return userCache.RoleMappings
-                    .Select(r => r.Role!.Value)
+                return user.RoleMappings
+                    .Select(r => r.Role)
                     .Distinct()
                     .ToList();
             }
 
-            return userCache.Roles;
+            return user.Roles ?? [];
         }
 
         public void ClearRoleCache(string oneLoginId)

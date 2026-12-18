@@ -131,21 +131,21 @@ namespace HNTAS.Web.UI.Controllers
                     user.Organisation.OrgId);
             }
 
-            var ofgemNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
-                user.Id!,
-                RegistrationSource2.OFGEM, 1, 1);
+            //var ofgemNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
+            //    user.Id!,
+            //    RegistrationSource2.OFGEM, 1, 1);
 
-            var hntasNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
-                user.Id!,
-                RegistrationSource2.HNTAS, 1, 1);
+            //var hntasNetworks = await _heatNetworkService.GetHeatNetworkByUserIdPaginatedAsync(
+            //    user.Id!,
+            //    RegistrationSource2.HNTAS, 1, 1);
 
             var dashboardModel = new DashboardModel
             {
                 OrganisationName = user.Organisation?.Name,
                 UserRoles = user.Roles,
                 RoleMappings = user.RoleMappings ?? new List<RoleMappingsUserResult>(),
-                HasHntasNetworks = hntasNetworks.TotalCount > 0,
-                HasOfgemNetworks = ofgemNetworks.TotalCount > 0,
+                HasHntasNetworks = user.HeatNetworks.Any(x => x.HnId.StartsWith("HN2")),
+                HasOfgemNetworks = user.HeatNetworks.Any(x => !x.HnId.StartsWith("HN2")),
                 HasMultipleContributingOrganisations = user.ContributingOrganisations?.Count > 1,
                 InvitedRoles = user.InvitedRoles,
                 NetworkLeadsCount = networkLeadsCount

@@ -158,7 +158,7 @@ public class HomeControllerTests
         var result = await controller.Index();
 
         // Assert
-        var viewResult = Assert.IsType<BadRequestResult>(result);
+        var viewResult = Assert.IsType<RedirectToActionResult>(result);
 
         // Verify the session helper was called with the correct user id
         _sessionHelperMock.Verify(x =>

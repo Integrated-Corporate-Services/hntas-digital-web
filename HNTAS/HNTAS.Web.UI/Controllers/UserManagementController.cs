@@ -169,27 +169,63 @@ namespace HNTAS.Web.UI.Controllers
                 return View(new HeatNetworksViewModel());
             }
 
+            // 2. Get both role mapping models
+            var roleMappings = user.RoleMappings ?? new List<RoleMappingsUserResult>();
             var hnRoleMappings = user.HnRoleMappings ?? new List<HnRoleMappingsUserResult>();
 
-            ViewBag.UserRole = user.Roles?.FirstOrDefault().ToString();
+            // Identify the selected organisation
+            var rpMapping = roleMappings.FirstOrDefault(r =>
+                r.Role == UserRole.ResponsibleParty.ToString());
+
+            var activeOrgId = rpMapping?.OrgId ?? user.ActiveContributingOrgId;
+
+
+            ViewBag.UserRole = roleMappings.Any()
+                ? roleMappings.FirstOrDefault(r => r.OrgId == activeOrgId)?.Role.ToString()
+                : user.Roles?.FirstOrDefault().ToString();
+
             ViewBag.HasDeclaredImpartiality = _sessionHelper.GetFromSession<DeclationOfImpartialityModel>(
                 HttpContext, SessionKeys.DeclarationOfImpartialityModelKey)?.HasDeclaredImpartiality;
 
-            // 2. Pre-index contributor roles into a Dictionary for O(1) lookup
+            // 3. Pre-index contributor roles into a Dictionary for O(1) lookup
             var rolesDictionary = contributorRoles
                 .Where(r => !string.IsNullOrEmpty(r.Name))
                 .ToDictionary(r => r.Name, r => r.Description, StringComparer.OrdinalIgnoreCase);
 
             // 3. Clean synchronous mapping
+            // 4. Map paginated heat networks
             var heatNetworks = paginatedResponse?.Items?.Select(network =>
-            {                              
-                
-                var matchingRoleEnum = hnRoleMappings
-                    .FirstOrDefault(x => x.HeatNetwork.HnId.Equals(network.HnId, StringComparison.OrdinalIgnoreCase))?.Role.ToString();
+            {
+                string? matchingRoleEnum = null;
 
-                var roleDescription = !string.IsNullOrEmpty(matchingRoleEnum) && rolesDictionary.TryGetValue(matchingRoleEnum, out var desc)
-                    ? desc
-                    : "Not specified";
+                if (roleMappings.Any())
+                {
+                    var matchingMapping = roleMappings.FirstOrDefault(r =>
+                        r.OrgId == activeOrgId &&
+                        r.HeatNetworks?.Any(hn =>
+                            string.Equals(
+                                hn.HnId,
+                                network.HnId,
+                                StringComparison.OrdinalIgnoreCase)) == true);
+
+                    matchingRoleEnum = matchingMapping?.Role.ToString();
+                }
+                else
+                {
+                    // Legacy HnRoleMappings model
+                    matchingRoleEnum = hnRoleMappings
+                        .FirstOrDefault(x =>
+                            x.HeatNetwork?.HnId.Equals(
+                                network.HnId,
+                                StringComparison.OrdinalIgnoreCase) == true)
+                        ?.Role.ToString();
+                }
+
+                var roleDescription =
+                    !string.IsNullOrEmpty(matchingRoleEnum) &&
+                    rolesDictionary.TryGetValue(matchingRoleEnum, out var description)
+                        ? description
+                        : "Not specified";
 
                 return new HeatNetworkModel
                 {
