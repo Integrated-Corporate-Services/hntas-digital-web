@@ -30,7 +30,7 @@ using System.Security.Cryptography;
 using System.Text.Json;
 
 var builder = WebApplication.CreateBuilder(args);
-var policyAssistantBaseUrl = Environment.GetEnvironmentVariable("POLICY_ASSISTANT_BASE_URL");
+var policyAssistantBaseUrl = "http://chatbot-app.HNTAS-dev:8080";//Environment.GetEnvironmentVariable("POLICY_ASSISTANT_BASE_URL");
 
 
 if (builder.Environment.EnvironmentName == "Local")

@@ -134,7 +134,7 @@ namespace HNTAS.Web.UI.Controllers
 
             ViewBag.PostMethod = "SaveEcNewNetwork";
 
-            return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+            return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
         }
 
        
@@ -149,13 +149,13 @@ namespace HNTAS.Web.UI.Controllers
             if (!ModelState.IsValid)
             {
                 this.ShowBackButton("HeatNetworkStatus", "HeatNetworkRegistration");
-                return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+                return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
             }
             if (model.EnergyCentreOption == "SuppliesMultipleBuildings" && string.IsNullOrWhiteSpace(model.MainEnergyCentreName))
             {
                 ModelState.AddModelError(nameof(model.MainEnergyCentreName), "Provide the main energy centre name");
                 this.ShowBackButton("HeatNetworkStatus", "HeatNetworkRegistration");
-                return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+                return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
             }
             else if (model.EnergyCentreOption != "SuppliesMultipleBuildings")
             {
@@ -273,7 +273,7 @@ namespace HNTAS.Web.UI.Controllers
 
             ViewBag.PostMethod = "SaveEcNewAndExistingNetwork";
 
-            return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+            return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
         }
 
         [HttpPost]

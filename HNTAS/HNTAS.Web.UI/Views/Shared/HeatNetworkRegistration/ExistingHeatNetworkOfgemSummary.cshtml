@@ -1,11 +1,12 @@
-﻿@{
+﻿@using HNTAS.Api.Client.Model
+@{
     ViewData["Title"] = "Existing heat networks – Certify your heat networks with the Heat Network Technical Assurance Scheme (HNTAS)";
     string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <span class="govuk-caption-l">Add a heat network</span>
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
         <h1 class="govuk-heading-l">Existing heat networks</h1>
 
         <p class="govuk-body">

@@ -1,4 +1,5 @@
-﻿@using HNTAS.Web.UI.Models
+﻿@using HNTAS.Api.Client.Model
+@using HNTAS.Web.UI.Models
 @model DoesHNHaveAPostcodeViewModel
 
 @{
@@ -6,10 +7,10 @@
 }
 <div class="govuk-grid-row">
   <div class="govuk-grid-column-two-thirds">
-        @if (ViewBag.HnId != null)
+        @* @if (ViewBag.HnId != null)
         {
             <span class="govuk-caption-xl">@ViewBag.HnId</span>
-        }
+        } *@
 
     <form method="post" novalidate>
         @Html.AntiForgeryToken()
@@ -17,7 +18,7 @@
             <fieldset class="govuk-fieldset" aria-describedby="has-postcode-hint">
 
                 <legend class="govuk-fieldset__legend govuk-fieldset__legend--l">
-                    <span class="govuk-caption-l">Add a heat network</span>
+                        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
                     <h1 class="govuk-fieldset__heading">
                         Does your @ViewBag.addressFor have an address and postcode?
                     </h1>

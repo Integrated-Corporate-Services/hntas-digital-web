@@ -44,6 +44,8 @@ namespace HNTAS.Web.UI.Controllers
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             this.ShowBackButton("ExistingNetworks", "UserManagement");
             ViewBag.HnId = hnid;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnid!);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var model = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey) ?? new HeatNetworkChangeModel();
             return View("HeatNetworkRegistration/HeatNetworkChangeCheck", model);
         }
@@ -55,7 +57,9 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("ExistingNetworks", "UserManagement");
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (!ModelState.IsValid)
             {
                 return View("HeatNetworkRegistration/HeatNetworkChangeCheck", model);
@@ -78,7 +82,9 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration");
             return View("HeatNetworkRegistration/ExistingHeatNetworkOfgemSummary");
         }
@@ -86,7 +92,9 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult HeatNetworkEcExistingNetwork()
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-            ViewBag.HnId = hnId;            
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration", new { hnid = hnId });
 
             var model = _sessionHelper.GetFromSession<NetworkSupplyTypeModel>(
@@ -97,30 +105,31 @@ namespace HNTAS.Web.UI.Controllers
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
 
-            ViewBag.PostMethod = "SaveEcNewNetwork";
+            ViewBag.PostMethod = "SaveEcExistingNetwork";
 
-            return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+            return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult SaveEcNewNetwork(NetworkSupplyTypeModel model)
+        public IActionResult SaveEcExistingNetwork(NetworkSupplyTypeModel model)
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (!ModelState.IsValid)
             {
                 this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration");
-                return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+                return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
             }
             if (model.EnergyCentreOption == "SuppliesMultipleBuildings" && string.IsNullOrWhiteSpace(model.MainEnergyCentreName))
             {
                 ModelState.AddModelError(nameof(model.MainEnergyCentreName), "Provide the main energy centre name");
                 this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration");
-                return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+                return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
             }
             else if (model.EnergyCentreOption != "SuppliesMultipleBuildings")
             {
@@ -200,6 +209,8 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var heatNetworkChangeModel = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey);
             if (heatNetworkChangeModel?.HeatNetworkChange == "yes")
                 this.ShowBackButton("HeatNetworkEcNewAndExistingNetwork", "ExistingHeatNetworkRegistration");
@@ -218,8 +229,9 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (!ModelState.IsValid)
             {
                 var heatNetworkChangeModel = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey);
@@ -239,6 +251,8 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration", new { hnid = hnId } );
             var model = _sessionHelper.GetFromSession<NetworkSupplyTypeModel>(
                 HttpContext,
@@ -249,14 +263,15 @@ namespace HNTAS.Web.UI.Controllers
 
             ViewBag.PostMethod = "SaveEcNewAndExistingNetwork";
 
-            return View("HeatNetworkRegistration/HeatNetworkEcNewNetwork", model);
+            return View("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", model);
         }
 
         [HttpPost]
         [ValidateAntiForgeryToken]
         public IActionResult SaveEcNewAndExistingNetwork(NetworkSupplyTypeModel model)
         {
-            return SaveEcNewNetwork(model);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            return SaveEcExistingNetwork(model);
         }
 
         [HttpGet]
@@ -264,9 +279,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var statusModel = _sessionHelper.GetFromSession<NetworkStatusModel>(
                 HttpContext,
                 SessionKeys.NetworkStatusModelKey
@@ -311,9 +327,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var buildStatusModel = _sessionHelper.GetFromSession<NetworkStatusModel>(
                     HttpContext,
                     SessionKeys.NetworkStatusModelKey
@@ -387,14 +404,12 @@ namespace HNTAS.Web.UI.Controllers
 
             if (supplyTypeModel?.EnergyCentreOption == NullableOfEnergyCentreType.SeparateDistrictNetworkMultipleBuildings.ToString())
             {
-                if (heatNetworkChangeModel?.HeatNetworkChange == "yes")
-                {
-                    model.NewOtherDistrictNetworks = 1;
-                }                
+
+                model.ExistingOtherDistrictNetworks = 1;
 
                 if (statusModel?.BuildStatus == NullableOfNetworkBuildStatus.NewAndExisting.ToString())
                 {
-                    model.ExistingOtherDistrictNetworks = 1;
+                    model.NewOtherDistrictNetworks = 1;
                 }
             }
 
@@ -437,8 +452,9 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             this.ShowBackButton("HeatNetworkConnections", "ExistingHeatNetworkRegistration");
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
 
@@ -466,9 +482,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var connectionsModel = _sessionHelper.GetFromSession<NetworkConnectionsViewModel>(
                 HttpContext,
                 SessionKeys.NetworkConnectionsModelKey
@@ -516,11 +533,12 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var connectionsModel = _sessionHelper.GetFromSession<NetworkConnectionsViewModel>(
                 HttpContext,
                 SessionKeys.NetworkConnectionsModelKey
             );
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (connectionsModel?.NewCommunalBuildings > 0)
             {
                 this.ShowBackButton("CommunalBuildingResponsibility", "ExistingHeatNetworkRegistration");
@@ -551,12 +569,13 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             var connectionsModel = _sessionHelper.GetFromSession<NetworkConnectionsViewModel>(
                 HttpContext,
                 SessionKeys.NetworkConnectionsModelKey
             );
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             int maxAllowed = connectionsModel?.NewOtherDistrictNetworks ?? 0;
             model.MaxAllowedDistrictNetworks = maxAllowed;
 
@@ -596,6 +615,7 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var connectionsModel = _sessionHelper.GetFromSession<NetworkConnectionsViewModel>(
                 HttpContext,
                 SessionKeys.NetworkConnectionsModelKey
@@ -607,7 +627,7 @@ namespace HNTAS.Web.UI.Controllers
             );
 
             ViewBag.ChangeAction = "HeatNetworkConnections";
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var energyCentreOption = energyCentreModel?.EnergyCentreOption ?? string.Empty;
 
             // Dynamic back button depending on whether communal building responsibility was required
@@ -668,9 +688,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController)
                 .Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             // Save summary confirmation state if required and redirect to next registration step
             _sessionHelper.SaveToSession(HttpContext, "backActionFromHnName", "HeatNetworkConnectionSummary");
             return RedirectToAction("HeatNetworkName", "ExistingHeatNetworkRegistration");
@@ -681,6 +702,7 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var backAction = _sessionHelper.GetFromSession<string>(HttpContext, "backActionFromHnName");
             this.ShowBackButton(backAction);
@@ -696,9 +718,11 @@ namespace HNTAS.Web.UI.Controllers
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
             ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             var backAction = _sessionHelper.GetFromSession<string>(HttpContext, "backActionFromHnName");
             this.ShowBackButton(backAction);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (!ModelState.IsValid)
             {
                 return View("HeatNetworkRegistration/HeatNetworkName", model);
@@ -714,7 +738,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             this.ShowBackButton("HeatNetworkName", "ExistingHeatNetworkRegistration");
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             NetworkSupplyTypeModel networkSupplyTypeModel = _sessionHelper.GetFromSession<NetworkSupplyTypeModel>(HttpContext, SessionKeys.NetworkSupplyTypeModelKey);
 
             var addressFor =
@@ -734,7 +761,10 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("HeatNetworkName", "ExistingHeatNetworkRegistration");
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.addressFor = _sessionHelper.GetFromSession<string>(HttpContext, "addressFor");
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             if (!ModelState.IsValid)
             {
                 return View("HeatNetworkRegistration/DoesHNHaveAPostcode", model);
@@ -774,6 +804,10 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("DoesHNHaveAPostcode", "ExistingHeatNetworkRegistration");
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.addressFor = _sessionHelper.GetFromSession<string>(HttpContext, "addressFor");
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             SearchAddressByPostcodeModel model = _sessionHelper.GetFromSession<SearchAddressByPostcodeModel>(HttpContext, SessionKeys.SearchAddressByPostcodeModelSessionKey);
 
             if (model == null)
@@ -789,7 +823,10 @@ namespace HNTAS.Web.UI.Controllers
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             var addressmodel = _sessionHelper.GetFromSession<SearchAddressByPostcodeModel>(HttpContext, SessionKeys.SearchAddressByPostcodeModelSessionKey);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             if (addressmodel == null)
             {
                 _logger.LogError("SearchAddressByPostcodeModel not found in session.");
@@ -825,6 +862,7 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("DoesHNHaveAPostcode", "ExistingHeatNetworkRegistration");
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.addressFor = _sessionHelper.GetFromSession<string>(HttpContext, "addressFor");
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var model = _sessionHelper.GetFromSession<HeatNetworkLocationModel>(HttpContext, SessionKeys.HeatNetworkLocationModelKey)?.HNAddressByStreet ?? new AddressByStreetOrTownModel { Country = "United Kingdom" };
             return View("HeatNetworkRegistration/AddressManualEntry", model);
         }
@@ -836,7 +874,7 @@ namespace HNTAS.Web.UI.Controllers
             this.ShowBackButton("DoesHNHaveAPostcode", "ExistingHeatNetworkRegistration");
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.addressFor = _sessionHelper.GetFromSession<string>(HttpContext, "addressFor");
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (string.IsNullOrEmpty(model.Postalcode))
             {
                 ModelState.AddModelError(nameof(model.Postalcode), "Enter the postcode");
@@ -860,6 +898,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult ConfirmAddress()
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var model = _sessionHelper.GetFromSession<AddressByStreetOrTownModel>(HttpContext, SessionKeys.AddressByStreetOrTownModelSessionKey);
             return View("HeatNetworkRegistration/ConfirmAddress", model);
         }
@@ -869,6 +911,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult ConfirmAddress(AddressByStreetOrTownModel model)
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             return RedirectToAction("SaveHNAddressByPostcode", "ExistingHeatNetworkRegistration");
         }
         #endregion
@@ -877,6 +923,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult SaveHNAddressByPostcode()
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var model = _sessionHelper.GetFromSession<AddressByStreetOrTownModel>(HttpContext, SessionKeys.AddressByStreetOrTownModelSessionKey) ?? new AddressByStreetOrTownModel();
             var doesHnHaveAPostcodeModel = _sessionHelper.GetFromSession<DoesHNHaveAPostcodeViewModel>(HttpContext, SessionKeys.DoesHNHaveAPostcodeViewModelKey);
             HeatNetworkLocationModel heatNetworkLocationModel;
@@ -898,7 +948,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult ECCoordinates()
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var isCommunalHn = _sessionHelper.GetFromSession<bool>(HttpContext, SessionKeys.IsCommualNetworkKey);
             var hasOwnEc = _sessionHelper.GetFromSession<bool>(HttpContext, SessionKeys.HasOwnEnergyCentreKey);
 
@@ -917,6 +970,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult ECCoordinates(ECDetailsModel model)
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             var isCommunalHn = _sessionHelper.GetFromSession<IsHnTypeCommunalViewModel>(HttpContext, SessionKeys.IsHnTypeCommunalViewModel)?.IsHnTypeCommunal ?? false;
             bool hasOwnEc = isCommunalHn
                 ? (_sessionHelper.GetFromSession<DoesCommunalHnHaveOwnEcViewModel>(HttpContext, SessionKeys.DoesCommunalHnHaveOwnEcViewModel)?.HasOwnEc == true)
@@ -966,6 +1023,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult HeatNetworkPhase()
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             this.ShowBackButton("ECCoordinates", "ExistingHeatNetworkRegistration");
             var heatNetworkPhaseModel = _sessionHelper.GetFromSession<HeatNetworkPhaseModel>(HttpContext, SessionKeys.HeatNetworkPhaseModelKey) ?? new HeatNetworkPhaseModel();
             return View("HeatNetworkRegistration/HeatNetworkPhase", heatNetworkPhaseModel);
@@ -976,6 +1037,10 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult HeatNetworkPhase(HeatNetworkPhaseModel model)
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
+            ViewBag.HnId = hnId;
+            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
             this.ShowBackButton("ECCoordinates", "ExistingHeatNetworkRegistration");
             if (!ModelState.IsValid)
             {
@@ -1014,7 +1079,7 @@ namespace HNTAS.Web.UI.Controllers
         public async Task<IActionResult> CheckYourAnswersAsync()
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-            ViewBag.HnId = hnId;
+            ViewBag.HnId = hnId;            
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
             ViewBag.ShowBackButton = false;
             ViewBag.RegistrationSource = RegistrationSource.OFGEM;
@@ -1063,9 +1128,8 @@ namespace HNTAS.Web.UI.Controllers
                 MainEnergyCentreName = networkSupplyTypeModel.MainEnergyCentreName!,
                 MainEnergyCentreStatusOptionText = mainEnergyCentreStatusModel?.MainEnergyCentreStatus ?? string.Empty,
                 MainEnergyCentreStatusOptionValue = mainEnergyCentreStatusModel?.MainEnergyCentreStatus ?? string.Empty
-            };
+            };           
             
-            ViewBag.HnId = hnId;
 
             _sessionHelper.SaveToSession<CheckYourAnswersHeatNetworkModel>(HttpContext, SessionKeys.CheckYourAnswersHeatNetworkModelKey, model);
 
@@ -1084,8 +1148,9 @@ namespace HNTAS.Web.UI.Controllers
         public async Task<IActionResult> SubmitAnswers(bool ConfirmedDeclaration)
         {
             var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-            ViewBag.HnId = hnId;
+            ViewBag.HnId = hnId;            
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             var viewModel = _sessionHelper.GetFromSession<CheckYourAnswersHeatNetworkModel>(HttpContext, SessionKeys.CheckYourAnswersHeatNetworkModelKey);
 
             HeatNetworkChangeModel heatNetworkChangeModel = _sessionHelper.GetFromSession<HeatNetworkChangeModel>(HttpContext, SessionKeys.HeatNetworkChangeViewModelSessionKey);
@@ -1186,9 +1251,7 @@ namespace HNTAS.Web.UI.Controllers
                     town: hnAddress?.TownOrCity?.Trim(),
                     county: default,
                     country: hnAddress?.Country?.Trim()
-                ) : null;
-
-            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
+                ) : null;            
 
             NullableOfMainEnergyCentreStatus? mainEnergyCentreStatus = null;
             if (!string.IsNullOrEmpty(viewModel?.MainEnergyCentreStatusOptionText))
@@ -1299,6 +1362,7 @@ namespace HNTAS.Web.UI.Controllers
             var hnName = TempData["HNName"] as string;
             var additionalDescription = TempData["AdditionalDescription"] as string;
             ViewBag.HNNameWithDescription = hnName + (!string.IsNullOrEmpty(additionalDescription) ? ", " + additionalDescription : "");
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             return View("HeatNetworkRegistration/HeatNetworkRegistrationComplete");
         }
 
@@ -1348,6 +1412,7 @@ namespace HNTAS.Web.UI.Controllers
         public IActionResult HeatNetworkSuccessRedirection(HeatNetworkSuccessRedirection model)
         {
             ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
+            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
             if (!ModelState.IsValid)
             {
                 return View("HeatNetworkRegistration/HeatNetworkSuccessRedirection", model);
@@ -1364,6 +1429,11 @@ namespace HNTAS.Web.UI.Controllers
                 default:
                     return RedirectToAction("UserAccount", "Dashboard");
             }
+        }
+
+        private static string GetOfgemIdCaption(string ofgemId)
+        {
+            return $", Ofgem {ofgemId}";
         }
     }
 }
