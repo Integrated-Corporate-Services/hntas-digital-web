@@ -29,7 +29,10 @@ namespace HNTAS.Web.UI.Authorization
             {
                 var cachedUserModel = JsonSerializer.Deserialize<UserCacheModel>(cachedUser);
 
-                return cachedUserModel?.Roles ?? [];
+                if (cachedUserModel != null)
+                {
+                    return GetRoles(cachedUserModel);
+                }
             }
 
             var response = await _userService.GetUserByOneLoginId(oneLoginId);
@@ -38,7 +41,16 @@ namespace HNTAS.Web.UI.Authorization
             {
                 UserId = response.Id,
                 OneLoginId = oneLoginId,
-                Roles = response.Roles ?? []
+                Roles = response.Roles ?? [],
+                RoleMappings = response.RoleMappings?
+                    .Where(r => r.Role.HasValue)
+                    .Select(r => new RoleMappingCacheModel
+                    {
+                        OrgId = r.OrgId,
+                        HnId = r.HnId,
+                        Role = r.Role!.Value
+                    })
+                    .ToList() ?? []
             };
 
             var durationMinutes = _configuration.GetValue<int>(
@@ -56,7 +68,20 @@ namespace HNTAS.Web.UI.Authorization
                 JsonSerializer.Serialize(userCache),
                 options);
 
-            return userCache.Roles;
+            return GetRoles(userCache);
+        }
+
+        private static List<UserRole> GetRoles(UserCacheModel user)
+        {
+            if (user.RoleMappings?.Any() == true)
+            {
+                return user.RoleMappings
+                    .Select(r => r.Role)
+                    .Distinct()
+                    .ToList();
+            }
+
+            return user.Roles ?? [];
         }
 
         public void ClearRoleCache(string oneLoginId)

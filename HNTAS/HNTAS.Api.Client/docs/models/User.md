@@ -15,6 +15,7 @@ Name | Type | Description | Notes
 **LandlineNumber** | **string** |  | [optional] 
 **MobileNumber** | **string** |  | [optional] 
 **ContactNumberExtension** | **string** |  | [optional] 
+**RoleMappings** | [**List&lt;RoleMapping&gt;**](RoleMapping.md) |  | [optional] 
 **Roles** | [**List&lt;UserRole&gt;**](UserRole.md) |  | [optional] 
 **HnRoleMappings** | [**List&lt;HnRoleMapping&gt;**](HnRoleMapping.md) |  | [optional] 
 **Status** | **UserStatus** |  | [optional] 

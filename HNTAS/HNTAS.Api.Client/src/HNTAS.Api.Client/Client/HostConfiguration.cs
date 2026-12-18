@@ -110,6 +110,7 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new HeatNetworkExternalResponseJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkInfoJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkResponseJsonConverter());
+            _jsonOptions.Converters.Add(new HeatNetworkSummaryResponseJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkTypeJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkTypeNullableJsonConverter());
             _jsonOptions.Converters.Add(new HeatNetworkUserResponseJsonConverter());
@@ -201,6 +202,8 @@ namespace HNTAS.Api.Client.Client
             _jsonOptions.Converters.Add(new RegistrationSourceNullableJsonConverter());
             _jsonOptions.Converters.Add(new RegistrationSource2JsonConverter());
             _jsonOptions.Converters.Add(new RegistrationSource2NullableJsonConverter());
+            _jsonOptions.Converters.Add(new RoleMappingJsonConverter());
+            _jsonOptions.Converters.Add(new RoleMappingsUserResultJsonConverter());
             _jsonOptions.Converters.Add(new SendInvitationEmailRequestJsonConverter());
             _jsonOptions.Converters.Add(new SoaJsonConverter());
             _jsonOptions.Converters.Add(new SoaAssessorJsonConverter());

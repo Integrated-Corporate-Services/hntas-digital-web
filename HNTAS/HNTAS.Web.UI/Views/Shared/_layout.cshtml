@@ -38,32 +38,56 @@
     }
 
 </environment>
-@{
+    @{
         bool hasOrg = false;
         var userId = string.Empty;
             var unreadNotifications = 0;
         if (User?.Identity?.IsAuthenticated == true)
         {
-                userId = _sessionHelper.GetFromSession<string>(HttpContextAccessor.HttpContext, "UserModelIdDataKey");
-                if (!string.IsNullOrEmpty(userId))
-                {
-                        try
-                        {
-                                var fetched = await _userService.GetUserById(userId);
-                                hasOrg = fetched!.Roles!.Contains(HNTAS.Api.Client.Model.UserRole.ResponsibleParty) ? !string.IsNullOrWhiteSpace(fetched.OrgId) : !string.IsNullOrWhiteSpace(fetched.ActiveContributingOrgId);
+            userId = _sessionHelper.GetFromSession<string>(
+                HttpContextAccessor.HttpContext,
+                "UserModelIdDataKey");
 
-                                var role = fetched.Roles?.FirstOrDefault();
-                                if (role.HasValue)
-                                {
-                                        unreadNotifications = await _notificationHistoryService.GetUnreadNotificationCount(userId, role.Value);
-                                }
-                        }
-                        catch
-                        {
-                                _logger.LogError("An error occurred while trying to check user's organisation details.");
-                        }
+            if (!string.IsNullOrEmpty(userId))
+            {
+                try
+                {
+                    var fetched = await _userService.GetUserById(userId);
+
+                    HNTAS.Api.Client.Model.UserRole? role = null;
+
+                    if (fetched?.RoleMappings?.Any() == true)
+                    {
+                        hasOrg = fetched.RoleMappings.Any(r =>
+                            !string.IsNullOrWhiteSpace(r.OrgId));
+
+                        role = fetched.RoleMappings.FirstOrDefault()?.Role;
+                    }
+                    else if (fetched != null)
+                    {
+                        hasOrg = fetched.Roles?.Contains(
+                            HNTAS.Api.Client.Model.UserRole.ResponsibleParty) == true
+                            ? !string.IsNullOrWhiteSpace(fetched.OrgId)
+                            : !string.IsNullOrWhiteSpace(fetched.ActiveContributingOrgId);
+
+                        role = fetched.Roles?.FirstOrDefault();
+                    }
+
+                    if (role.HasValue)
+                    {
+                        unreadNotifications =
+                            await _notificationHistoryService.GetUnreadNotificationCount(
+                                userId, role.Value);
+                    }
                 }
-        }
+                catch (Exception ex)
+                {
+                    _logger.LogError(
+                        ex,
+                        "An error occurred while trying to check user's organisation details.");
+                }
+            }
+        }   
     }
 
 <body class="govuk-template__body app-body-class">
