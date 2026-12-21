@@ -45,6 +45,7 @@
     <Folder Include="assets\scss\shared\" />
     <Folder Include="assets\scss\views\" />
     <Folder Include="Views\Account\" />
+    <Folder Include="Views\HeatNetworkRegistration\" />
     <Folder Include="wwwroot\" />
   </ItemGroup>
 

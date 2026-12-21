@@ -1,4 +1,5 @@
-﻿@using HNTAS.Web.UI.Models.HeatNetworkRegistration
+﻿@using HNTAS.Api.Client.Model
+@using HNTAS.Web.UI.Models.HeatNetworkRegistration
 @model CommunalBuildingResponsibilityViewModel
 
 @{
@@ -11,14 +12,15 @@
 
     var fieldName = nameof(Model.ResponsibleCommunalNetworks);
     var hasError = ViewData.ModelState.TryGetValue(fieldName, out var state) && state.Errors.Count > 0;
+    string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <span class="govuk-caption-l">Add a heat network</span>
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
 
-        <form asp-action="SaveCommunalBuildingResponsibility" method="post" novalidate>
+        <form asp-controller="@controllerName" asp-action="SaveCommunalBuildingResponsibility" method="post" novalidate>
             @Html.AntiForgeryToken()
 
             <input type="hidden" asp-for="MaxAllowedCommunalBuildings" />
