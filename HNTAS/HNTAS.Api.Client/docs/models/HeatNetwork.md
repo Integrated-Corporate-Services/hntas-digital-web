@@ -33,6 +33,7 @@ Name | Type | Description | Notes
 **DesignConstructionLog** | [**DesignConstructionLog**](DesignConstructionLog.md) |  | [optional] 
 **OfgemUserEmailId** | **string** |  | [optional] 
 **OfgemImportedDate** | **DateTimeOffset** |  | [optional] 
+**IsNetworkChangedSinceAuthenticated** | **bool** |  | [optional] 
 **CreatedBy** | **string** |  | [optional] 
 **CreatedAt** | **DateTimeOffset** |  | [optional] 
 **Phase** | **string** |  | [optional] 

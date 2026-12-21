@@ -17,7 +17,7 @@
                 {
                     <div class="govuk-!-padding-bottom-5">
                         <a class="govuk-link govuk-body"
-                           asp-controller="HeatNetworkRegistration"
+                       asp-controller="@ViewBag.ControllerName"
                            asp-action="SelectAddress"
                            asp-route-selectedAddress="@address">
                             @address

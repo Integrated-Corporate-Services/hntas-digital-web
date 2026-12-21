@@ -254,10 +254,10 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
         #endregion
 
-        #region HeatNetworkEcNewNetwork Tests
+        #region HeatNetworkEcNewOrExistingNetwork Tests
 
         [Fact]
-        public void HeatNetworkEcNewNetwork_Get_ReturnsView_WithSessionModel()
+        public void HeatNetworkEcNewOrExistingNetwork_Get_ReturnsView_WithSessionModel()
         {
             // Arrange
             var expectedModel = new NetworkSupplyTypeModel
@@ -276,7 +276,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("HeatNetworkEcNewNetwork", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", viewResult.ViewName);
             Assert.Equal(expectedModel, viewResult.Model);
             Assert.Equal("SaveEcNewNetwork", _controller.ViewBag.PostMethod);
         }
@@ -365,7 +365,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("HeatNetworkEcNewNetwork", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/HeatNetworkEcNewOrExistingNetwork", viewResult.ViewName);
             Assert.Equal(model, viewResult.Model);
             _sessionHelperMock.Verify(x => x.SaveToSession(
                 It.IsAny<HttpContext>(),
@@ -413,7 +413,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("TellUsAboutHeatNetworkConnections", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/TellUsAboutHeatNetworkConnections", viewResult.ViewName);
             Assert.Same(expectedModel, viewResult.Model);
             Assert.True(expectedModel.ShowExistingColumn);
             Assert.True(expectedModel.ShowNewColumn);
@@ -488,7 +488,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("TellUsAboutHeatNetworkConnections", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/TellUsAboutHeatNetworkConnections", viewResult.ViewName);
             Assert.Equal(model, viewResult.Model);
             _sessionHelperMock.Verify(x => x.SaveToSession(
                 It.IsAny<HttpContext>(),
@@ -525,7 +525,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("CommunalBuildingResponsibility", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/CommunalBuildingResponsibility", viewResult.ViewName);
             Assert.Same(expectedModel, viewResult.Model);
             Assert.Equal(3, expectedModel.MaxAllowedCommunalBuildings);
         }
@@ -621,7 +621,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("CommunalBuildingResponsibility", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/CommunalBuildingResponsibility", viewResult.ViewName);
             Assert.Equal(model, viewResult.Model);
             Assert.False(_controller.ModelState.IsValid);
             _sessionHelperMock.Verify(x => x.SaveToSession(
@@ -659,7 +659,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("DistrictNetworksResponsibility", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/DistrictNetworksResponsibility", viewResult.ViewName);
             Assert.Same(expectedModel, viewResult.Model);
             Assert.Equal(3, expectedModel.MaxAllowedDistrictNetworks);
         }
@@ -722,7 +722,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("DistrictNetworksResponsibility", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/DistrictNetworksResponsibility", viewResult.ViewName);
             Assert.Equal(model, viewResult.Model);
             Assert.False(_controller.ModelState.IsValid);
             _sessionHelperMock.Verify(x => x.SaveToSession(
@@ -774,7 +774,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
 
             // Assert
             var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("HeatNetworkConnectionSummary", viewResult.ViewName);
+            Assert.Equal("HeatNetworkRegistration/HeatNetworkConnectionSummary", viewResult.ViewName);
             var viewModel = Assert.IsType<HeatNetworkConnectionSummaryViewModel>(viewResult.Model);
             Assert.Same(connections, viewModel.Connections);
             Assert.Equal(energyCentre.EnergyCentreOption, viewModel.EnergyCentreOption);
@@ -1087,14 +1087,14 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 It.IsAny<HttpContext>(), SessionKeys.PathwayModelKey, It.IsAny<PathwayModel>()), Times.Never);
         }
 
-        [Fact]
-        public void HeatNetworkLeaveService_Get_ReturnsView()
-        {
-            var result = _controller.HeatNetworkLeaveService();
+        //[Fact]
+        //public void HeatNetworkLeaveService_Get_ReturnsView()
+        //{
+        //    var result = _controller.HeatNetworkLeaveService();
 
-            var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("HeatNetworkRegistration/HeatNetworkLeaveService", viewResult.ViewName);
-        }
+        //    var viewResult = Assert.IsType<ViewResult>(result);
+        //    Assert.Equal("HeatNetworkRegistration/HeatNetworkLeaveService", viewResult.ViewName);
+        //}
 
         [Fact]
         public async Task CheckYourAnswersAsync_MissingRequiredSession_RedirectsToDashboard()

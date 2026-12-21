@@ -1,10 +1,11 @@
-﻿@{
+﻿@using HNTAS.Api.Client.Model
+@{
     ViewData["Title"] = "Heat network summary";
     string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
-        <span class="govuk-caption-l">Add a heat network</span>
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
         <h1 class="govuk-heading-l">
             Heat network summary
         </h1>

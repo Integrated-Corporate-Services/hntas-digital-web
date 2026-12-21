@@ -11,7 +11,7 @@
 <div class="govuk-grid-row">
     <div class="govuk-grid-column-two-thirds">
 
-        <span class="govuk-caption-l">Add a heat network</span>
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
         <form asp-action="HeatNetworkConnections" asp-controller="@controllerName" method="post" aria-describedby="connections-error">
             <div class="govuk-form-group @(hasConnectionsError ? "govuk-form-group--error" : "")">
                 <fieldset class="govuk-fieldset">
