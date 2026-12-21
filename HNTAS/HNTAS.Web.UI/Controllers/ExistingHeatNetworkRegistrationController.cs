@@ -77,17 +77,6 @@ namespace HNTAS.Web.UI.Controllers
             }
         }
 
-        [HttpGet]
-        public IActionResult ExistingHeatNetworkOfgemSummary()
-        {
-            var hnId = _sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.HnId);
-            ViewBag.HnId = hnId;
-            ViewBag.OfgemIdCaption = GetOfgemIdCaption(hnId!);
-            ViewBag.ControllerName = nameof(ExistingHeatNetworkRegistrationController).Replace("Controller", string.Empty);
-            ViewBag.RegistrationSource = RegistrationSource.OFGEM;
-            this.ShowBackButton("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration");
-            return View("HeatNetworkRegistration/ExistingHeatNetworkOfgemSummary");
-        }
 
         public IActionResult HeatNetworkEcExistingNetwork()
         {
@@ -1118,7 +1107,7 @@ namespace HNTAS.Web.UI.Controllers
                 HeatNetworkNameModel = heatNetworkNameModel,
                 HeatNetworkAddressModel = heatNetworkLocationModel?.HNAddressByStreet ?? null,
                 HeatNetworkPhaseModel = heatNetworkPhaseModel,
-                PathwayModel = _sessionHelper.GetFromSession<PathwayModel>(HttpContext, SessionKeys.PathwayModelKey) ?? new PathwayModel() { Pathway = "1" },
+                PathwayModel = _sessionHelper.GetFromSession<PathwayModel>(HttpContext, SessionKeys.PathwayModelKey) ?? new PathwayModel() { Pathway = "4" },
                 ConfirmedDeclaration = false,
                 NewCommunalBuildingResponsibility = communalBuildingResponsibilityViewModel?.ResponsibleCommunalNetworks ?? 0,
                 NewDistrictBuildingResponsibility = districtNetworksResponsibilityViewModel?.ResponsibleDistrictNetworks ?? 0,
@@ -1177,6 +1166,10 @@ namespace HNTAS.Web.UI.Controllers
 
             if (!ModelState.IsValid)
             {
+                ViewBag.IsNetworkChangedSinceAuthenticated = heatNetworkChangeModel?.HeatNetworkChange == "yes" ? true : false;
+                ViewBag.AddressOf =
+                   networkSupplyTypeModel?.EnergyCentreOption == NullableOfEnergyCentreType.SuppliesMultipleBuildings.ToString() ? "Main energy centre" :
+                   networkSupplyTypeModel?.EnergyCentreOption == NullableOfEnergyCentreType.SuppliesOneCommunalBuildingOnly.ToString() ? "Energy centre" : "Heat network";
                 return View("HeatNetworkRegistration/CheckYourAnswers", viewModel);
             }
 
@@ -1260,7 +1253,7 @@ namespace HNTAS.Web.UI.Controllers
             }
             else if (!string.IsNullOrEmpty(viewModel?.MainEnergyCentreName))
             {
-                mainEnergyCentreStatus = NullableOfMainEnergyCentreStatus.New;
+                mainEnergyCentreStatus = NullableOfMainEnergyCentreStatus.Existing;
             }
             var heatNetworkData = await _heatNetworkService.GetAsync(hnId?.ToUpper()!);
             var model = new HeatNetwork

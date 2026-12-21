@@ -143,19 +143,7 @@ namespace HNTAS.Web.UI.Tests.Controllers
                 It.IsAny<HttpContext>(),
                 SessionKeys.NetworkStatusModelKey,
                 It.Is<NetworkStatusModel>(m => m.BuildStatus == "Existing")), Times.Once);
-        }
-
-        [Fact]
-        public void ExistingHeatNetworkOfgemSummary_ReturnsExpectedView()
-        {
-            _controller.Url = TestingUtility.SetUpBackLink("ExistingHeatNetworkRegistration", "HeatNetworkChangeCheck").Object;
-            _sessionHelperMock.Setup(x => x.GetFromSession<string>(It.IsAny<HttpContext>(), SessionKeys.HnId)).Returns("HN-123");
-
-            var result = _controller.ExistingHeatNetworkOfgemSummary();
-
-            var viewResult = Assert.IsType<ViewResult>(result);
-            Assert.Equal("HeatNetworkRegistration/ExistingHeatNetworkOfgemSummary", viewResult.ViewName);
-        }
+        }        
 
         [Fact]
         public void HeatNetworkEcExistingNetwork_Get_ReturnsViewWithSessionModel()

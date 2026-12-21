@@ -49,7 +49,7 @@
                 Heading = "Heat network registration",
                 Items = new List<ReviewItem>
                 {
-                    ViewBag.IsNetworkChangedSinceAuthenticated == false ? null :
+                    ViewBag.RegistrationSource == RegistrationSource.OFGEM ? null :
                     new ReviewItem
                     {
                         Key = "Current state of this network",
