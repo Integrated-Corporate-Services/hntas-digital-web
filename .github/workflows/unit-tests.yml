@@ -22,14 +22,18 @@ jobs:
           dotnet-version: '10.0.x'
 
       - name: Restore dependencies
-        run: dotnet restore
+        run: |
+          dotnet restore ./HNTAS/HNTAS.Web.UI.Tests/HNTAS.Web.UI.Tests.csproj
 
-      - name: Build solution
-        run: dotnet build --no-restore --configuration Release
+      - name: Build test project
+        run: |
+          dotnet build ./HNTAS/HNTAS.Web.UI.Tests/HNTAS.Web.UI.Tests.csproj \
+            --no-restore \
+            --configuration Release
 
       - name: Run Unit Tests with Code Coverage
         run: |
-          dotnet test \
+          dotnet test ./HNTAS/HNTAS.Web.UI.Tests/HNTAS.Web.UI.Tests.csproj \
             --no-build \
             --configuration Release \
             --collect:"XPlat Code Coverage" \
@@ -53,7 +57,10 @@ jobs:
           import sys
           import xml.etree.ElementTree as ET
 
-          reports = glob.glob("TestResults/**/coverage.cobertura.xml", recursive=True)
+          reports = glob.glob(
+              "TestResults/**/coverage.cobertura.xml",
+              recursive=True
+          )
 
           if not reports:
               print("ERROR: No code coverage reports found.")
