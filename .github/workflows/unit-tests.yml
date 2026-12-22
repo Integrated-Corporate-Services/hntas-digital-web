@@ -51,6 +51,7 @@ jobs:
             "-targetdir:CoverageReport" \
             "-reporttypes:Html;TextSummary"
 
+      # Check Line Coverage >= 70% and Branch Coverage >= 50%
       - name: Check Code Coverage Threshold
         shell: bash
         run: |
@@ -68,29 +69,59 @@ jobs:
               print("ERROR: No code coverage reports found.")
               sys.exit(1)
 
-          covered = 0
-          valid = 0
+          line_covered = 0
+          line_valid = 0
+          branch_covered = 0
+          branch_valid = 0
 
           for report in reports:
               root = ET.parse(report).getroot()
-              covered += int(root.attrib["lines-covered"])
-              valid += int(root.attrib["lines-valid"])
 
-          if valid == 0:
+              line_covered += int(root.attrib["lines-covered"])
+              line_valid += int(root.attrib["lines-valid"])
+
+              branch_covered += int(root.attrib["branches-covered"])
+              branch_valid += int(root.attrib["branches-valid"])
+
+          if line_valid == 0:
               print("ERROR: No coverable lines found.")
               sys.exit(1)
 
-          coverage = covered / valid * 100
-          threshold = 70
-
-          print(f"HNTAS.Web.UI Code Coverage: {coverage:.2f}%")
-          print(f"Required Coverage: {threshold}%")
-
-          if coverage < threshold:
-              print("FAILED: Code coverage is below 70%.")
+          if branch_valid == 0:
+              print("ERROR: No coverable branches found.")
               sys.exit(1)
 
-          print("PASSED: Code coverage meets the required threshold.")
+          line_coverage = line_covered / line_valid * 100
+          branch_coverage = branch_covered / branch_valid * 100
+
+          line_threshold = 70
+          branch_threshold = 50
+
+          print("HNTAS.Web.UI Code Coverage Results")
+          print("----------------------------------")
+          print(f"Line Coverage: {line_coverage:.2f}%")
+          print(f"Required Line Coverage: {line_threshold}%")
+          print(f"Branch Coverage: {branch_coverage:.2f}%")
+          print(f"Required Branch Coverage: {branch_threshold}%")
+
+          failed = False
+
+          if line_coverage < line_threshold:
+              print("FAILED: Line coverage is below 70%.")
+              failed = True
+          else:
+              print("PASSED: Line coverage meets the required threshold.")
+
+          if branch_coverage < branch_threshold:
+              print("FAILED: Branch coverage is below 50%.")
+              failed = True
+          else:
+              print("PASSED: Branch coverage meets the required threshold.")
+
+          if failed:
+              sys.exit(1)
+
+          print("PASSED: Both coverage thresholds are met.")
           PY
 
       - name: Upload Coverage Report
