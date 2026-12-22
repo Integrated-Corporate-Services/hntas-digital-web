@@ -32,7 +32,6 @@ jobs:
             --configuration Release
 
       # Run all unit tests but collect coverage only for HNTAS.Web.UI
-      # Exclude classes marked with [ExcludeFromCodeCoverage]
       - name: Run Unit Tests with Code Coverage
         run: |
           dotnet test ./HNTAS/HNTAS.Web.UI.Tests/HNTAS.Web.UI.Tests.csproj \
@@ -40,8 +39,7 @@ jobs:
             --configuration Release \
             --collect:"XPlat Code Coverage" \
             --results-directory ./TestResults \
-            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include="[HNTAS.Web.UI]*" \
-               DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.ExcludeByAttribute="ExcludeFromCodeCoverage"
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include="[HNTAS.Web.UI]*"
 
       - name: Install ReportGenerator
         run: dotnet tool install --global dotnet-reportgenerator-globaltool
