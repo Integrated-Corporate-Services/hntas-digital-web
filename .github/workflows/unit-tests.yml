@@ -51,7 +51,7 @@ jobs:
             "-targetdir:CoverageReport" \
             "-reporttypes:Html;TextSummary"
 
-      # Check Line Coverage >= 70% and Branch Coverage >= 50%
+      # Check Line Coverage >= 80% and Branch Coverage >= 50%
       - name: Check Code Coverage Threshold
         shell: bash
         run: |
@@ -94,7 +94,7 @@ jobs:
           line_coverage = line_covered / line_valid * 100
           branch_coverage = branch_covered / branch_valid * 100
 
-          line_threshold = 70
+          line_threshold = 80
           branch_threshold = 50
 
           print("HNTAS.Web.UI Code Coverage Results")
@@ -107,7 +107,7 @@ jobs:
           failed = False
 
           if line_coverage < line_threshold:
-              print("FAILED: Line coverage is below 70%.")
+              print("FAILED: Line coverage is below 80%.")
               failed = True
           else:
               print("PASSED: Line coverage meets the required threshold.")
