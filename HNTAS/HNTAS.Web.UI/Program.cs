@@ -703,5 +703,5 @@ app.MapControllerRoute(
 
 app.Run();
 
-[ExcludeFromCodeCoverage]
-public partial class Program { }
+//[ExcludeFromCodeCoverage]
+//public partial class Program { }
