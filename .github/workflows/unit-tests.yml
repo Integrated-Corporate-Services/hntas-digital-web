@@ -2,7 +2,7 @@ name: "Unit Tests and Code Coverage"
 
 on:
   pull_request:
-    branches: [ main, test, staging, dev ]
+    branches: [main, test, staging, dev]
 
 permissions:
   contents: read
@@ -31,13 +31,15 @@ jobs:
             --no-restore \
             --configuration Release
 
+      # Run all unit tests but collect coverage only for HNTAS.Web.UI
       - name: Run Unit Tests with Code Coverage
         run: |
           dotnet test ./HNTAS/HNTAS.Web.UI.Tests/HNTAS.Web.UI.Tests.csproj \
             --no-build \
             --configuration Release \
             --collect:"XPlat Code Coverage" \
-            --results-directory ./TestResults
+            --results-directory ./TestResults \
+            -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Include="[HNTAS.Web.UI]*"
 
       - name: Install ReportGenerator
         run: dotnet tool install --global dotnet-reportgenerator-globaltool
@@ -81,7 +83,7 @@ jobs:
           coverage = covered / valid * 100
           threshold = 70
 
-          print(f"Code Coverage: {coverage:.2f}%")
+          print(f"HNTAS.Web.UI Code Coverage: {coverage:.2f}%")
           print(f"Required Coverage: {threshold}%")
 
           if coverage < threshold:
