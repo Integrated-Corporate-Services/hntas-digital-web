@@ -1111,8 +1111,16 @@ paths:
       - Bearer: []
       tags:
       - HeatNetworks
-  /api/HeatNetworks/add-heat-network:
+  /api/HeatNetworks/{orgId}/add-heat-network:
     post:
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:
@@ -1491,18 +1499,8 @@ paths:
           description: Internal Server Error
       tags:
       - Invitations
-  /api/Invitations/{id}/add-user-invitation:
+  /api/Invitations/add-user-invitation:
     post:
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          maxLength: 24
-          minLength: 24
-          type: string
-        style: simple
       requestBody:
         content:
           application/json:
@@ -2773,18 +2771,8 @@ paths:
       - Bearer: []
       tags:
       - Users
-  /api/Users/{id}/org-details:
+  /api/Users/update-user-org-details:
     patch:
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          maxLength: 24
-          minLength: 24
-          type: string
-        style: simple
       requestBody:
         content:
           application/json:
@@ -7688,6 +7676,16 @@ components:
     HeatNetworkSummaryResponse:
       example:
         hnId: hnId
+        ecDetails:
+          latitude: 1.4658129805029452
+          longitude: 5.962133916683182
+        address:
+          country: country
+          town: town
+          county: county
+          postcode: postcode
+          addressLine1: addressLine1
+          addressLine2: addressLine2
         name: name
         orgId: orgId
       properties:
@@ -7698,6 +7696,10 @@ components:
         orgId:
           nullable: true
           type: string
+        ecDetails:
+          $ref: "#/components/schemas/ECDetails"
+        address:
+          $ref: "#/components/schemas/RegisteredAddress"
       type: object
     HeatNetworkType:
       enum:
@@ -10605,9 +10607,29 @@ components:
         role: role
         heatNetworks:
         - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
           name: name
           orgId: orgId
         - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
           name: name
           orgId: orgId
         orgId: orgId
@@ -11472,18 +11494,58 @@ components:
         - role: role
           heatNetworks:
           - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
             name: name
             orgId: orgId
           - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
             name: name
             orgId: orgId
           orgId: orgId
         - role: role
           heatNetworks:
           - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
             name: name
             orgId: orgId
           - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
             name: name
             orgId: orgId
           orgId: orgId

@@ -115,7 +115,7 @@ namespace HNTAS.Web.UI.Services.Core
                     heatNetwork.CreatedBy);
 
                 var response = await _heatNetworksApi
-                    .ApiHeatNetworksAddHeatNetworkPostAsync(heatNetwork);
+                    .ApiHeatNetworksOrgIdAddHeatNetworkPostAsync(heatNetwork.OrgId, heatNetwork);
 
                 if (response.IsCreated)
                 {

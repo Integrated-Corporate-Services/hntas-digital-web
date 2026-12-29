@@ -15,22 +15,22 @@ using System.Security.Claims;
 namespace HNTAS.Web.UI.Tests.Controllers;
 public class HomeControllerTests
 {
-    private readonly Mock<IUserService> _userServiceMock;
+    private readonly Mock<UI.Services.Core.IUserService> _userServiceMock;
     private readonly Mock<ILogger<HomeController>> _loggerMock;
     private readonly Mock<ISessionHelper> _sessionHelperMock;
     private readonly Mock<IInvitationService> _invitationServiceMock;
     private readonly Mock<IConfiguration> _configurationMock;
 
-    private readonly Mock<IRoleService> _roleServiceMock;
+    private readonly Mock<Authorization.IUserCacheService> _roleServiceMock;
 
     public HomeControllerTests()
     {
-        _userServiceMock = new Mock<IUserService>();
+        _userServiceMock = new Mock<UI.Services.Core.IUserService>();
         _loggerMock = new Mock<ILogger<HomeController>>();
         _sessionHelperMock = new Mock<ISessionHelper>();
         _invitationServiceMock = new Mock<IInvitationService>();
         _configurationMock = new Mock<IConfiguration>();
-        _roleServiceMock = new Mock<IRoleService>();
+        _roleServiceMock = new Mock<Authorization.IUserCacheService>();
     }
 
     private HomeController CreateController(ClaimsPrincipal user = null)

@@ -1,15 +1,14 @@
 ﻿using HNTAS.Web.UI.Extensions;
 using Microsoft.AspNetCore.Authorization;
-using System.Security.Claims;
 
 namespace HNTAS.Web.UI.Authorization
 {
     public class RolesHandler : AuthorizationHandler<RolesRequirement>
     {
-        private readonly IRoleService _roleService;
+        private readonly IUserCacheService _roleService;
         private readonly ILogger<RolesHandler> _logger;
 
-        public RolesHandler(IRoleService roleService, ILogger<RolesHandler> logger)
+        public RolesHandler(IUserCacheService roleService, ILogger<RolesHandler> logger)
         {
             _roleService = roleService;
             _logger = logger;
@@ -23,7 +22,6 @@ namespace HNTAS.Web.UI.Authorization
 
             if (oneloginId == null) return;
 
-            //_roleService.ClearRoleCache(oneloginId);
 
             // Get roles from your "Single Source of Truth" (the DB)
             var userRoles = await _roleService.GetRolesAsync(oneloginId);

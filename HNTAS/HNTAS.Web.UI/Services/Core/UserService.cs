@@ -127,7 +127,7 @@ namespace HNTAS.Web.UI.Services.Core
             _logger.LogInformation("Updating user organisation for ID: {UserId}", id);
             try
             {
-                var response = await _usersApi.ApiUsersIdOrgDetailsPatchAsync(id, request);
+                var response = await _usersApi.ApiUsersUpdateUserOrgDetailsPatchAsync(request);
 
                 if (response.IsOk)
                 {

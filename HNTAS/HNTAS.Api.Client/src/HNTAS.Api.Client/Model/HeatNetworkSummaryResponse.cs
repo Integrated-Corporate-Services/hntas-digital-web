@@ -36,12 +36,16 @@ namespace HNTAS.Api.Client.Model
         /// <param name="hnId">hnId</param>
         /// <param name="name">name</param>
         /// <param name="orgId">orgId</param>
+        /// <param name="ecDetails">ecDetails</param>
+        /// <param name="address">address</param>
         [JsonConstructor]
-        public HeatNetworkSummaryResponse(Option<string?> hnId = default, Option<string?> name = default, Option<string?> orgId = default)
+        public HeatNetworkSummaryResponse(Option<string?> hnId = default, Option<string?> name = default, Option<string?> orgId = default, Option<ECDetails?> ecDetails = default, Option<RegisteredAddress?> address = default)
         {
             HnIdOption = hnId;
             NameOption = name;
             OrgIdOption = orgId;
+            EcDetailsOption = ecDetails;
+            AddressOption = address;
             OnCreated();
         }
 
@@ -87,6 +91,32 @@ namespace HNTAS.Api.Client.Model
         public string? OrgId { get { return this.OrgIdOption; } set { this.OrgIdOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of EcDetails
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<ECDetails?> EcDetailsOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets EcDetails
+        /// </summary>
+        [JsonPropertyName("ecDetails")]
+        public ECDetails? EcDetails { get { return this.EcDetailsOption; } set { this.EcDetailsOption = new(value); } }
+
+        /// <summary>
+        /// Used to track the state of Address
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<RegisteredAddress?> AddressOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets Address
+        /// </summary>
+        [JsonPropertyName("address")]
+        public RegisteredAddress? Address { get { return this.AddressOption; } set { this.AddressOption = new(value); } }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -97,6 +127,8 @@ namespace HNTAS.Api.Client.Model
             sb.Append("  HnId: ").Append(HnId).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OrgId: ").Append(OrgId).Append("\n");
+            sb.Append("  EcDetails: ").Append(EcDetails).Append("\n");
+            sb.Append("  Address: ").Append(Address).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -137,6 +169,8 @@ namespace HNTAS.Api.Client.Model
             Option<string?> hnId = default;
             Option<string?> name = default;
             Option<string?> orgId = default;
+            Option<ECDetails?> ecDetails = default;
+            Option<RegisteredAddress?> address = default;
 
             while (utf8JsonReader.Read())
             {
@@ -162,6 +196,12 @@ namespace HNTAS.Api.Client.Model
                         case "orgId":
                             orgId = new Option<string?>(utf8JsonReader.GetString());
                             break;
+                        case "ecDetails":
+                            ecDetails = new Option<ECDetails?>(JsonSerializer.Deserialize<ECDetails>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
+                        case "address":
+                            address = new Option<RegisteredAddress?>(JsonSerializer.Deserialize<RegisteredAddress>(ref utf8JsonReader, jsonSerializerOptions));
+                            break;
                         default:
                             break;
                     }
@@ -174,7 +214,7 @@ namespace HNTAS.Api.Client.Model
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name), "Property is not nullable for class HeatNetworkSummaryResponse.");
 
-            return new HeatNetworkSummaryResponse(hnId, name, orgId);
+            return new HeatNetworkSummaryResponse(hnId, name, orgId, ecDetails, address);
         }
 
         /// <summary>
@@ -218,6 +258,23 @@ namespace HNTAS.Api.Client.Model
                     writer.WriteString("orgId", heatNetworkSummaryResponse.OrgId);
                 else
                     writer.WriteNull("orgId");
+
+            if (heatNetworkSummaryResponse.EcDetailsOption.IsSet)
+                if (heatNetworkSummaryResponse.EcDetailsOption.Value != null)
+                {
+                    writer.WritePropertyName("ecDetails");
+                    JsonSerializer.Serialize(writer, heatNetworkSummaryResponse.EcDetails, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("ecDetails");
+            if (heatNetworkSummaryResponse.AddressOption.IsSet)
+                if (heatNetworkSummaryResponse.AddressOption.Value != null)
+                {
+                    writer.WritePropertyName("address");
+                    JsonSerializer.Serialize(writer, heatNetworkSummaryResponse.Address, jsonSerializerOptions);
+                }
+                else
+                    writer.WriteNull("address");
         }
     }
 }

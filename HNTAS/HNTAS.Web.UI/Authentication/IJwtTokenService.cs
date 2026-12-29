@@ -2,6 +2,6 @@
 {
     public interface IJwtTokenService
     {
-        string GenerateToken(string oneLoginId);
+        string GenerateToken(string oneLoginId, string? userId = null);
     }
 }
