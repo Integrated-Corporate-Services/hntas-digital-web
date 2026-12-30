@@ -5,11 +5,11 @@ All URIs are relative to *https://localhost:7117*
 | Method | HTTP request | Description |
 |--------|--------------|-------------|
 | [**ApiInvitationsAcceptInvitationPatch**](InvitationsApi.md#apiinvitationsacceptinvitationpatch) | **PATCH** /api/Invitations/accept-invitation |  |
-| [**ApiInvitationsIdAddUserInvitationPost**](InvitationsApi.md#apiinvitationsidadduserinvitationpost) | **POST** /api/Invitations/{id}/add-user-invitation |  |
+| [**ApiInvitationsAddUserInvitationPost**](InvitationsApi.md#apiinvitationsadduserinvitationpost) | **POST** /api/Invitations/add-user-invitation |  |
 | [**ApiInvitationsIdGet**](InvitationsApi.md#apiinvitationsidget) | **GET** /api/Invitations/{id} |  |
 | [**ApiInvitationsInvitationIdRejectPost**](InvitationsApi.md#apiinvitationsinvitationidrejectpost) | **POST** /api/Invitations/{invitationId}/Reject |  |
 | [**ApiInvitationsInvitationIdSendEmailPost**](InvitationsApi.md#apiinvitationsinvitationidsendemailpost) | **POST** /api/Invitations/{invitationId}/send-email |  |
-| [**ApiInvitationsOrganisationsOrganisationIdContributorsGet**](InvitationsApi.md#apiinvitationsorganisationsorganisationidcontributorsget) | **GET** /api/Invitations/organisations/{organisationId}/contributors |  |
+| [**ApiInvitationsOrganisationsOrganisationIdUsersGet**](InvitationsApi.md#apiinvitationsorganisationsorganisationidusersget) | **GET** /api/Invitations/organisations/{organisationId}/users |  |
 | [**ApiInvitationsUserInvitationsGet**](InvitationsApi.md#apiinvitationsuserinvitationsget) | **GET** /api/Invitations/user-invitations |  |
 
 <a id="apiinvitationsacceptinvitationpatch"></a>
@@ -50,9 +50,9 @@ No authorization required
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="apiinvitationsidadduserinvitationpost"></a>
-# **ApiInvitationsIdAddUserInvitationPost**
-> string ApiInvitationsIdAddUserInvitationPost (string id, AddInvitationRequest addInvitationRequest)
+<a id="apiinvitationsadduserinvitationpost"></a>
+# **ApiInvitationsAddUserInvitationPost**
+> string ApiInvitationsAddUserInvitationPost (AddInvitationRequest addInvitationRequest)
 
 
 
@@ -61,7 +61,6 @@ No authorization required
 
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
-| **id** | **string** |  |  |
 | **addInvitationRequest** | [**AddInvitationRequest**](AddInvitationRequest.md) |  |  |
 
 ### Return type
@@ -197,9 +196,9 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="apiinvitationsorganisationsorganisationidcontributorsget"></a>
-# **ApiInvitationsOrganisationsOrganisationIdContributorsGet**
-> PagedResultOfContributorResult ApiInvitationsOrganisationsOrganisationIdContributorsGet (string organisationId, int pageNumber = null, int pageSize = null, string sortBy = null, string sortDirection = null)
+<a id="apiinvitationsorganisationsorganisationidusersget"></a>
+# **ApiInvitationsOrganisationsOrganisationIdUsersGet**
+> PagedResultOfGroupedUserResult ApiInvitationsOrganisationsOrganisationIdUsersGet (string organisationId, List<string> roles = null, int pageNumber = null, int pageSize = null, string sortBy = null, string sortDirection = null)
 
 
 
@@ -209,6 +208,7 @@ void (empty response body)
 | Name | Type | Description | Notes |
 |------|------|-------------|-------|
 | **organisationId** | **string** |  |  |
+| **roles** | [**List&lt;string&gt;**](string.md) |  | [optional]  |
 | **pageNumber** | **int** |  | [optional] [default to 1] |
 | **pageSize** | **int** |  | [optional] [default to 20] |
 | **sortBy** | **string** |  | [optional] [default to &quot;name&quot;] |
@@ -216,7 +216,7 @@ void (empty response body)
 
 ### Return type
 
-[**PagedResultOfContributorResult**](PagedResultOfContributorResult.md)
+[**PagedResultOfGroupedUserResult**](PagedResultOfGroupedUserResult.md)
 
 ### Authorization
 

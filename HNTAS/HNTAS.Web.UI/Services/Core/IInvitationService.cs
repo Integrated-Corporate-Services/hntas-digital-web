@@ -11,8 +11,9 @@ namespace HNTAS.Web.UI.Services.Core
         Task RejectInvitationAsync(string invitationId);
         Task<List<Invitation>?> GetInvitationsByEmailAndOrg(string invitedEmail, string invitedOrgId);
 
-        Task<PagedResultOfContributorResult> GetOrganisationGroupedDdhAndContributor(
+        Task<PagedResultOfGroupedUserResult> GetOrganisationGroupedUsersAsync(
          string organisationId,
+         List<string> userRoles,
          int pageNumber = 1,
          int pageSize = 20,
          string sortBy = "name",

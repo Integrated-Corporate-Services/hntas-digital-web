@@ -65,11 +65,10 @@ namespace HNTAS.Api.Client.Api
         /// 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        Task<IApiInvitationsIdAddUserInvitationPostApiResponse> ApiInvitationsIdAddUserInvitationPostAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        Task<IApiInvitationsAddUserInvitationPostApiResponse> ApiInvitationsAddUserInvitationPostAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -77,11 +76,10 @@ namespace HNTAS.Api.Client.Api
         /// <remarks>
         /// 
         /// </remarks>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>?&gt;</returns>
-        Task<IApiInvitationsIdAddUserInvitationPostApiResponse?> ApiInvitationsIdAddUserInvitationPostOrDefaultAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>?&gt;</returns>
+        Task<IApiInvitationsAddUserInvitationPostApiResponse?> ApiInvitationsAddUserInvitationPostOrDefaultAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -162,13 +160,14 @@ namespace HNTAS.Api.Client.Api
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="organisationId"></param>
+        /// <param name="roles"> (optional)</param>
         /// <param name="pageNumber"> (optional, default to 1)</param>
         /// <param name="pageSize"> (optional, default to 20)</param>
         /// <param name="sortBy"> (optional, default to &quot;name&quot;)</param>
         /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>&gt;</returns>
-        Task<IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> ApiInvitationsOrganisationsOrganisationIdContributorsGetAsync(string organisationId, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>&gt;</returns>
+        Task<IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> ApiInvitationsOrganisationsOrganisationIdUsersGetAsync(string organisationId, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -177,13 +176,14 @@ namespace HNTAS.Api.Client.Api
         /// 
         /// </remarks>
         /// <param name="organisationId"></param>
+        /// <param name="roles"> (optional)</param>
         /// <param name="pageNumber"> (optional, default to 1)</param>
         /// <param name="pageSize"> (optional, default to 20)</param>
         /// <param name="sortBy"> (optional, default to &quot;name&quot;)</param>
         /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>?&gt;</returns>
-        Task<IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse?> ApiInvitationsOrganisationsOrganisationIdContributorsGetOrDefaultAsync(string organisationId, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>?&gt;</returns>
+        Task<IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse?> ApiInvitationsOrganisationsOrganisationIdUsersGetOrDefaultAsync(string organisationId, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -248,9 +248,9 @@ namespace HNTAS.Api.Client.Api
     }
 
     /// <summary>
-    /// The <see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>
+    /// The <see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>
     /// </summary>
-    public interface IApiInvitationsIdAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.IApiResponse, ICreated<string?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>, IBadRequest<HNTAS.Api.Client.Model.ProblemDetails?>
+    public interface IApiInvitationsAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.IApiResponse, ICreated<string?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>, IBadRequest<HNTAS.Api.Client.Model.ProblemDetails?>
     {
         /// <summary>
         /// Returns true if the response is 201 Created
@@ -350,9 +350,9 @@ namespace HNTAS.Api.Client.Api
     }
 
     /// <summary>
-    /// The <see cref="IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>
+    /// The <see cref="IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>
     /// </summary>
-    public interface IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<HNTAS.Api.Client.Model.PagedResultOfContributorResult?>
+    public interface IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse : HNTAS.Api.Client.Client.IApiResponse, IOk<HNTAS.Api.Client.Model.PagedResultOfGroupedUserResult?>
     {
         /// <summary>
         /// Returns true if the response is 200 Ok
@@ -407,21 +407,21 @@ namespace HNTAS.Api.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsIdAddUserInvitationPost;
+        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsAddUserInvitationPost;
 
         /// <summary>
         /// The event raised after an error querying the server
         /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsIdAddUserInvitationPost;
+        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsAddUserInvitationPost;
 
-        internal void ExecuteOnApiInvitationsIdAddUserInvitationPost(InvitationsApi.ApiInvitationsIdAddUserInvitationPostApiResponse apiResponse)
+        internal void ExecuteOnApiInvitationsAddUserInvitationPost(InvitationsApi.ApiInvitationsAddUserInvitationPostApiResponse apiResponse)
         {
-            OnApiInvitationsIdAddUserInvitationPost?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+            OnApiInvitationsAddUserInvitationPost?.Invoke(this, new ApiResponseEventArgs(apiResponse));
         }
 
-        internal void ExecuteOnErrorApiInvitationsIdAddUserInvitationPost(Exception exception)
+        internal void ExecuteOnErrorApiInvitationsAddUserInvitationPost(Exception exception)
         {
-            OnErrorApiInvitationsIdAddUserInvitationPost?.Invoke(this, new ExceptionEventArgs(exception));
+            OnErrorApiInvitationsAddUserInvitationPost?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -487,21 +487,21 @@ namespace HNTAS.Api.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsOrganisationsOrganisationIdContributorsGet;
+        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsOrganisationsOrganisationIdUsersGet;
 
         /// <summary>
         /// The event raised after an error querying the server
         /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet;
+        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsOrganisationsOrganisationIdUsersGet;
 
-        internal void ExecuteOnApiInvitationsOrganisationsOrganisationIdContributorsGet(InvitationsApi.ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse apiResponse)
+        internal void ExecuteOnApiInvitationsOrganisationsOrganisationIdUsersGet(InvitationsApi.ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse apiResponse)
         {
-            OnApiInvitationsOrganisationsOrganisationIdContributorsGet?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+            OnApiInvitationsOrganisationsOrganisationIdUsersGet?.Invoke(this, new ApiResponseEventArgs(apiResponse));
         }
 
-        internal void ExecuteOnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet(Exception exception)
+        internal void ExecuteOnErrorApiInvitationsOrganisationsOrganisationIdUsersGet(Exception exception)
         {
-            OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet?.Invoke(this, new ExceptionEventArgs(exception));
+            OnErrorApiInvitationsOrganisationsOrganisationIdUsersGet?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -947,19 +947,15 @@ namespace HNTAS.Api.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatApiInvitationsIdAddUserInvitationPost(ref string id, AddInvitationRequest addInvitationRequest);
+        partial void FormatApiInvitationsAddUserInvitationPost(AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <returns></returns>
-        private void ValidateApiInvitationsIdAddUserInvitationPost(string id, AddInvitationRequest addInvitationRequest)
+        private void ValidateApiInvitationsAddUserInvitationPost(AddInvitationRequest addInvitationRequest)
         {
-            if (id == null)
-                throw new ArgumentNullException(nameof(id));
-
             if (addInvitationRequest == null)
                 throw new ArgumentNullException(nameof(addInvitationRequest));
         }
@@ -968,12 +964,11 @@ namespace HNTAS.Api.Client.Api
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        private void AfterApiInvitationsIdAddUserInvitationPostDefaultImplementation(IApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar, string id, AddInvitationRequest addInvitationRequest)
+        private void AfterApiInvitationsAddUserInvitationPostDefaultImplementation(IApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar, AddInvitationRequest addInvitationRequest)
         {
             bool suppressDefaultLog = false;
-            AfterApiInvitationsIdAddUserInvitationPost(ref suppressDefaultLog, apiResponseLocalVar, id, addInvitationRequest);
+            AfterApiInvitationsAddUserInvitationPost(ref suppressDefaultLog, apiResponseLocalVar, addInvitationRequest);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -983,9 +978,8 @@ namespace HNTAS.Api.Client.Api
         /// </summary>
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        partial void AfterApiInvitationsIdAddUserInvitationPost(ref bool suppressDefaultLog, IApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar, string id, AddInvitationRequest addInvitationRequest);
+        partial void AfterApiInvitationsAddUserInvitationPost(ref bool suppressDefaultLog, IApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar, AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -993,12 +987,11 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        private void OnErrorApiInvitationsIdAddUserInvitationPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, AddInvitationRequest addInvitationRequest)
+        private void OnErrorApiInvitationsAddUserInvitationPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddInvitationRequest addInvitationRequest)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorApiInvitationsIdAddUserInvitationPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, addInvitationRequest);
+            OnErrorApiInvitationsAddUserInvitationPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, addInvitationRequest);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1010,22 +1003,20 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        partial void OnErrorApiInvitationsIdAddUserInvitationPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, AddInvitationRequest addInvitationRequest);
+        partial void OnErrorApiInvitationsAddUserInvitationPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         ///  
         /// </summary>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsIdAddUserInvitationPostApiResponse?> ApiInvitationsIdAddUserInvitationPostOrDefaultAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsAddUserInvitationPostApiResponse?> ApiInvitationsAddUserInvitationPostOrDefaultAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ApiInvitationsIdAddUserInvitationPostAsync(id, addInvitationRequest, cancellationToken).ConfigureAwait(false);
+                return await ApiInvitationsAddUserInvitationPostAsync(addInvitationRequest, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1037,19 +1028,18 @@ namespace HNTAS.Api.Client.Api
         ///  
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsIdAddUserInvitationPostApiResponse> ApiInvitationsIdAddUserInvitationPostAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsAddUserInvitationPostApiResponse> ApiInvitationsAddUserInvitationPostAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateApiInvitationsIdAddUserInvitationPost(id, addInvitationRequest);
+                ValidateApiInvitationsAddUserInvitationPost(addInvitationRequest);
 
-                FormatApiInvitationsIdAddUserInvitationPost(ref id, addInvitationRequest);
+                FormatApiInvitationsAddUserInvitationPost(addInvitationRequest);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1057,9 +1047,8 @@ namespace HNTAS.Api.Client.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/Invitations/{id}/add-user-invitation"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/{id}/add-user-invitation");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+                        ? "/api/Invitations/add-user-invitation"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/add-user-invitation");
 
                     httpRequestMessageLocalVar.Content = (addInvitationRequest as object) is System.IO.Stream stream
                         ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
@@ -1101,21 +1090,21 @@ namespace HNTAS.Api.Client.Api
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsIdAddUserInvitationPostApiResponse>();
-                        ApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar;
+                        ILogger<ApiInvitationsAddUserInvitationPostApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsAddUserInvitationPostApiResponse>();
+                        ApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/{id}/add-user-invitation", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/add-user-invitation", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
                         }
 
-                        AfterApiInvitationsIdAddUserInvitationPostDefaultImplementation(apiResponseLocalVar, id, addInvitationRequest);
+                        AfterApiInvitationsAddUserInvitationPostDefaultImplementation(apiResponseLocalVar, addInvitationRequest);
 
-                        Events.ExecuteOnApiInvitationsIdAddUserInvitationPost(apiResponseLocalVar);
+                        Events.ExecuteOnApiInvitationsAddUserInvitationPost(apiResponseLocalVar);
 
                         if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
                             foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
@@ -1127,24 +1116,24 @@ namespace HNTAS.Api.Client.Api
             }
             catch(Exception e)
             {
-                OnErrorApiInvitationsIdAddUserInvitationPostDefaultImplementation(e, "/api/Invitations/{id}/add-user-invitation", uriBuilderLocalVar.Path, id, addInvitationRequest);
-                Events.ExecuteOnErrorApiInvitationsIdAddUserInvitationPost(e);
+                OnErrorApiInvitationsAddUserInvitationPostDefaultImplementation(e, "/api/Invitations/add-user-invitation", uriBuilderLocalVar.Path, addInvitationRequest);
+                Events.ExecuteOnErrorApiInvitationsAddUserInvitationPost(e);
                 throw;
             }
         }
 
         /// <summary>
-        /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+        /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
         /// </summary>
-        public partial class ApiInvitationsIdAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsIdAddUserInvitationPostApiResponse
+        public partial class ApiInvitationsAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsAddUserInvitationPostApiResponse
         {
             /// <summary>
             /// The logger
             /// </summary>
-            public ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> Logger { get; }
+            public ILogger<ApiInvitationsAddUserInvitationPostApiResponse> Logger { get; }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+            /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -1153,14 +1142,14 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsIdAddUserInvitationPostApiResponse(ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsAddUserInvitationPostApiResponse(ILogger<ApiInvitationsAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
             }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+            /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -1169,7 +1158,7 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsIdAddUserInvitationPostApiResponse(ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsAddUserInvitationPostApiResponse(ILogger<ApiInvitationsAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -2175,19 +2164,23 @@ namespace HNTAS.Api.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatApiInvitationsOrganisationsOrganisationIdContributorsGet(ref string organisationId, ref Option<int> pageNumber, ref Option<int> pageSize, ref Option<string> sortBy, ref Option<string> sortDirection);
+        partial void FormatApiInvitationsOrganisationsOrganisationIdUsersGet(ref string organisationId, Option<List<string>> roles, ref Option<int> pageNumber, ref Option<int> pageSize, ref Option<string> sortBy, ref Option<string> sortDirection);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
         /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
         /// <param name="sortBy"></param>
         /// <param name="sortDirection"></param>
         /// <returns></returns>
-        private void ValidateApiInvitationsOrganisationsOrganisationIdContributorsGet(string organisationId, Option<string> sortBy, Option<string> sortDirection)
+        private void ValidateApiInvitationsOrganisationsOrganisationIdUsersGet(string organisationId, Option<List<string>> roles, Option<string> sortBy, Option<string> sortDirection)
         {
             if (organisationId == null)
                 throw new ArgumentNullException(nameof(organisationId));
+
+            if (roles.IsSet && roles.Value == null)
+                throw new ArgumentNullException(nameof(roles));
 
             if (sortBy.IsSet && sortBy.Value == null)
                 throw new ArgumentNullException(nameof(sortBy));
@@ -2201,14 +2194,15 @@ namespace HNTAS.Api.Client.Api
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
         /// <param name="pageNumber"></param>
         /// <param name="pageSize"></param>
         /// <param name="sortBy"></param>
         /// <param name="sortDirection"></param>
-        private void AfterApiInvitationsOrganisationsOrganisationIdContributorsGetDefaultImplementation(IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse apiResponseLocalVar, string organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
+        private void AfterApiInvitationsOrganisationsOrganisationIdUsersGetDefaultImplementation(IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse apiResponseLocalVar, string organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
         {
             bool suppressDefaultLog = false;
-            AfterApiInvitationsOrganisationsOrganisationIdContributorsGet(ref suppressDefaultLog, apiResponseLocalVar, organisationId, pageNumber, pageSize, sortBy, sortDirection);
+            AfterApiInvitationsOrganisationsOrganisationIdUsersGet(ref suppressDefaultLog, apiResponseLocalVar, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -2219,11 +2213,12 @@ namespace HNTAS.Api.Client.Api
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
         /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
         /// <param name="pageNumber"></param>
         /// <param name="pageSize"></param>
         /// <param name="sortBy"></param>
         /// <param name="sortDirection"></param>
-        partial void AfterApiInvitationsOrganisationsOrganisationIdContributorsGet(ref bool suppressDefaultLog, IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse apiResponseLocalVar, string organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
+        partial void AfterApiInvitationsOrganisationsOrganisationIdUsersGet(ref bool suppressDefaultLog, IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse apiResponseLocalVar, string organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -2232,14 +2227,15 @@ namespace HNTAS.Api.Client.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
         /// <param name="pageNumber"></param>
         /// <param name="pageSize"></param>
         /// <param name="sortBy"></param>
         /// <param name="sortDirection"></param>
-        private void OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGetDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
+        private void OnErrorApiInvitationsOrganisationsOrganisationIdUsersGetDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, organisationId, pageNumber, pageSize, sortBy, sortDirection);
+            OnErrorApiInvitationsOrganisationsOrganisationIdUsersGet(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -2252,27 +2248,29 @@ namespace HNTAS.Api.Client.Api
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
         /// <param name="organisationId"></param>
+        /// <param name="roles"></param>
         /// <param name="pageNumber"></param>
         /// <param name="pageSize"></param>
         /// <param name="sortBy"></param>
         /// <param name="sortDirection"></param>
-        partial void OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string organisationId, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
+        partial void OnErrorApiInvitationsOrganisationsOrganisationIdUsersGet(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string organisationId, Option<List<string>> roles, Option<int> pageNumber, Option<int> pageSize, Option<string> sortBy, Option<string> sortDirection);
 
         /// <summary>
         ///  
         /// </summary>
         /// <param name="organisationId"></param>
+        /// <param name="roles"> (optional)</param>
         /// <param name="pageNumber"> (optional, default to 1)</param>
         /// <param name="pageSize"> (optional, default to 20)</param>
         /// <param name="sortBy"> (optional, default to &quot;name&quot;)</param>
         /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse?> ApiInvitationsOrganisationsOrganisationIdContributorsGetOrDefaultAsync(string organisationId, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse?> ApiInvitationsOrganisationsOrganisationIdUsersGetOrDefaultAsync(string organisationId, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ApiInvitationsOrganisationsOrganisationIdContributorsGetAsync(organisationId, pageNumber, pageSize, sortBy, sortDirection, cancellationToken).ConfigureAwait(false);
+                return await ApiInvitationsOrganisationsOrganisationIdUsersGetAsync(organisationId, roles, pageNumber, pageSize, sortBy, sortDirection, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -2285,21 +2283,22 @@ namespace HNTAS.Api.Client.Api
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
         /// <param name="organisationId"></param>
+        /// <param name="roles"> (optional)</param>
         /// <param name="pageNumber"> (optional, default to 1)</param>
         /// <param name="pageSize"> (optional, default to 20)</param>
         /// <param name="sortBy"> (optional, default to &quot;name&quot;)</param>
         /// <param name="sortDirection"> (optional, default to &quot;asc&quot;)</param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> ApiInvitationsOrganisationsOrganisationIdContributorsGetAsync(string organisationId, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> ApiInvitationsOrganisationsOrganisationIdUsersGetAsync(string organisationId, Option<List<string>> roles = default, Option<int> pageNumber = default, Option<int> pageSize = default, Option<string> sortBy = default, Option<string> sortDirection = default, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateApiInvitationsOrganisationsOrganisationIdContributorsGet(organisationId, sortBy, sortDirection);
+                ValidateApiInvitationsOrganisationsOrganisationIdUsersGet(organisationId, roles, sortBy, sortDirection);
 
-                FormatApiInvitationsOrganisationsOrganisationIdContributorsGet(ref organisationId, ref pageNumber, ref pageSize, ref sortBy, ref sortDirection);
+                FormatApiInvitationsOrganisationsOrganisationIdUsersGet(ref organisationId, roles, ref pageNumber, ref pageSize, ref sortBy, ref sortDirection);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -2307,11 +2306,14 @@ namespace HNTAS.Api.Client.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/Invitations/organisations/{organisationId}/contributors"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/organisations/{organisationId}/contributors");
+                        ? "/api/Invitations/organisations/{organisationId}/users"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/organisations/{organisationId}/users");
                     uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7BorganisationId%7D", Uri.EscapeDataString(organisationId.ToString()));
 
                     System.Collections.Specialized.NameValueCollection parseQueryStringLocalVar = System.Web.HttpUtility.ParseQueryString(string.Empty);
+
+                    if (roles.IsSet)
+                        parseQueryStringLocalVar["roles"] = ClientUtils.ParameterToString(roles.Value);
 
                     if (pageNumber.IsSet)
                         parseQueryStringLocalVar["pageNumber"] = ClientUtils.ParameterToString(pageNumber.Value);
@@ -2353,21 +2355,21 @@ namespace HNTAS.Api.Client.Api
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        ILogger<ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse>();
-                        ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse apiResponseLocalVar;
+                        ILogger<ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse>();
+                        ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/organisations/{organisationId}/contributors", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/organisations/{organisationId}/users", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
                         }
 
-                        AfterApiInvitationsOrganisationsOrganisationIdContributorsGetDefaultImplementation(apiResponseLocalVar, organisationId, pageNumber, pageSize, sortBy, sortDirection);
+                        AfterApiInvitationsOrganisationsOrganisationIdUsersGetDefaultImplementation(apiResponseLocalVar, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
 
-                        Events.ExecuteOnApiInvitationsOrganisationsOrganisationIdContributorsGet(apiResponseLocalVar);
+                        Events.ExecuteOnApiInvitationsOrganisationsOrganisationIdUsersGet(apiResponseLocalVar);
 
                         if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
                             foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
@@ -2379,24 +2381,24 @@ namespace HNTAS.Api.Client.Api
             }
             catch(Exception e)
             {
-                OnErrorApiInvitationsOrganisationsOrganisationIdContributorsGetDefaultImplementation(e, "/api/Invitations/organisations/{organisationId}/contributors", uriBuilderLocalVar.Path, organisationId, pageNumber, pageSize, sortBy, sortDirection);
-                Events.ExecuteOnErrorApiInvitationsOrganisationsOrganisationIdContributorsGet(e);
+                OnErrorApiInvitationsOrganisationsOrganisationIdUsersGetDefaultImplementation(e, "/api/Invitations/organisations/{organisationId}/users", uriBuilderLocalVar.Path, organisationId, roles, pageNumber, pageSize, sortBy, sortDirection);
+                Events.ExecuteOnErrorApiInvitationsOrganisationsOrganisationIdUsersGet(e);
                 throw;
             }
         }
 
         /// <summary>
-        /// The <see cref="ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>
+        /// The <see cref="ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>
         /// </summary>
-        public partial class ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse
+        public partial class ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse
         {
             /// <summary>
             /// The logger
             /// </summary>
-            public ILogger<ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> Logger { get; }
+            public ILogger<ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> Logger { get; }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>
+            /// The <see cref="ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -2405,14 +2407,14 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse(ILogger<ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse(ILogger<ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
             }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse"/>
+            /// The <see cref="ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -2421,7 +2423,7 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse(ILogger<ApiInvitationsOrganisationsOrganisationIdContributorsGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse(ILogger<ApiInvitationsOrganisationsOrganisationIdUsersGetApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
@@ -2439,11 +2441,11 @@ namespace HNTAS.Api.Client.Api
             /// Deserializes the response if the response is 200 Ok
             /// </summary>
             /// <returns></returns>
-            public HNTAS.Api.Client.Model.PagedResultOfContributorResult? Ok()
+            public HNTAS.Api.Client.Model.PagedResultOfGroupedUserResult? Ok()
             {
                 // This logic may be modified with the AsModel.mustache template
                 return IsOk
-                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.PagedResultOfContributorResult>(RawContent, _jsonSerializerOptions)
+                    ? System.Text.Json.JsonSerializer.Deserialize<HNTAS.Api.Client.Model.PagedResultOfGroupedUserResult>(RawContent, _jsonSerializerOptions)
                     : null;
             }
 
@@ -2452,7 +2454,7 @@ namespace HNTAS.Api.Client.Api
             /// </summary>
             /// <param name="result"></param>
             /// <returns></returns>
-            public bool TryOk([NotNullWhen(true)]out HNTAS.Api.Client.Model.PagedResultOfContributorResult? result)
+            public bool TryOk([NotNullWhen(true)]out HNTAS.Api.Client.Model.PagedResultOfGroupedUserResult? result)
             {
                 result = null;
 

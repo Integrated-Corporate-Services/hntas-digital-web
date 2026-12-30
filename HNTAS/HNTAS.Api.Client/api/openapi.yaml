@@ -1111,8 +1111,16 @@ paths:
       - Bearer: []
       tags:
       - HeatNetworks
-  /api/HeatNetworks/add-heat-network:
+  /api/HeatNetworks/{orgId}/add-heat-network:
     post:
+      parameters:
+      - explode: false
+        in: path
+        name: orgId
+        required: true
+        schema:
+          type: string
+        style: simple
       requestBody:
         content:
           application/json:
@@ -1491,18 +1499,8 @@ paths:
           description: Internal Server Error
       tags:
       - Invitations
-  /api/Invitations/{id}/add-user-invitation:
+  /api/Invitations/add-user-invitation:
     post:
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          maxLength: 24
-          minLength: 24
-          type: string
-        style: simple
       requestBody:
         content:
           application/json:
@@ -1726,7 +1724,7 @@ paths:
           description: Not Found
       tags:
       - Invitations
-  /api/Invitations/organisations/{organisationId}/contributors:
+  /api/Invitations/organisations/{organisationId}/users:
     get:
       parameters:
       - explode: false
@@ -1736,6 +1734,15 @@ paths:
         schema:
           type: string
         style: simple
+      - explode: true
+        in: query
+        name: roles
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
+        style: form
       - explode: true
         in: query
         name: pageNumber
@@ -1775,13 +1782,13 @@ paths:
           content:
             text/plain:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
             application/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
             text/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfContributorResult"
+                $ref: "#/components/schemas/PagedResultOfGroupedUserResult"
           description: OK
       security:
       - Bearer: []
@@ -2764,18 +2771,8 @@ paths:
       - Bearer: []
       tags:
       - Users
-  /api/Users/{id}/org-details:
+  /api/Users/update-user-org-details:
     patch:
-      parameters:
-      - explode: false
-        in: path
-        name: id
-        required: true
-        schema:
-          maxLength: 24
-          minLength: 24
-          type: string
-        style: simple
       requestBody:
         content:
           application/json:
@@ -3062,7 +3059,7 @@ paths:
             application/json:
               schema:
                 items:
-                  $ref: "#/components/schemas/ManagedUserResponse"
+                  $ref: "#/components/schemas/InvitedUserDetailsResponse"
                 type: array
           description: OK
         "404":
@@ -3075,7 +3072,7 @@ paths:
       - Bearer: []
       tags:
       - Users
-  /api/Users/ddh-and-contributors-paginated:
+  /api/Users/invited-users-paginated:
     get:
       parameters:
       - explode: true
@@ -3091,6 +3088,15 @@ paths:
         required: false
         schema:
           type: string
+        style: form
+      - explode: true
+        in: query
+        name: roles
+        required: false
+        schema:
+          items:
+            type: string
+          type: array
         style: form
       - explode: true
         in: query
@@ -3131,7 +3137,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: "#/components/schemas/PagedResultOfManagedUserResponse"
+                $ref: "#/components/schemas/PagedResultOfInvitedUserDetailsResponse"
           description: OK
         "404":
           content:
@@ -4373,26 +4379,6 @@ components:
       - CommercialConnection
       - OtherDistrictNetwork
       type: string
-    ContributorResult:
-      example:
-        organisationId: organisationId
-        name: name
-        userId: userId
-        email: email
-        workingOrgName: workingOrgName
-      properties:
-        userId:
-          type: string
-        name:
-          type: string
-        email:
-          type: string
-        organisationId:
-          type: string
-        workingOrgName:
-          nullable: true
-          type: string
-      type: object
     ContributorRole:
       enum:
       - ResponsibleParty
@@ -5677,6 +5663,7 @@ components:
             updatedAt: 2000-01-23T04:56:07.000+00:00
           orgId: orgId
           mainEnergyCentreName: mainEnergyCentreName
+          isNetworkChangedSinceAuthenticated: true
           createdAt: 2000-01-23T04:56:07.000+00:00
           ofgemUserEmailId: ofgemUserEmailId
           additionalDescription: additionalDescription
@@ -6128,6 +6115,7 @@ components:
             updatedAt: 2000-01-23T04:56:07.000+00:00
           orgId: orgId
           mainEnergyCentreName: mainEnergyCentreName
+          isNetworkChangedSinceAuthenticated: true
           createdAt: 2000-01-23T04:56:07.000+00:00
           ofgemUserEmailId: ofgemUserEmailId
           additionalDescription: additionalDescription
@@ -6229,6 +6217,26 @@ components:
           format: int32
           type: integer
         type:
+          type: string
+      type: object
+    GroupedUserResult:
+      example:
+        organisationId: organisationId
+        name: name
+        userId: userId
+        email: email
+        workingOrgName: workingOrgName
+      properties:
+        userId:
+          type: string
+        name:
+          type: string
+        email:
+          type: string
+        organisationId:
+          type: string
+        workingOrgName:
+          nullable: true
           type: string
       type: object
     HeatNetwork:
@@ -6588,6 +6596,7 @@ components:
           updatedAt: 2000-01-23T04:56:07.000+00:00
         orgId: orgId
         mainEnergyCentreName: mainEnergyCentreName
+        isNetworkChangedSinceAuthenticated: true
         createdAt: 2000-01-23T04:56:07.000+00:00
         ofgemUserEmailId: ofgemUserEmailId
         energyCentreType: SuppliesMultipleBuildings
@@ -6669,6 +6678,7 @@ components:
           nullable: true
           type: string
         suppliesSixOrMoreUnits:
+          nullable: true
           type: boolean
         networkBuildStatus:
           $ref: "#/components/schemas/NullableOfNetworkBuildStatus"
@@ -6729,6 +6739,9 @@ components:
           format: date-time
           nullable: true
           type: string
+        isNetworkChangedSinceAuthenticated:
+          nullable: true
+          type: boolean
         createdBy:
           type: string
         createdAt:
@@ -7512,6 +7525,7 @@ components:
           updatedAt: 2000-01-23T04:56:07.000+00:00
         orgId: orgId
         mainEnergyCentreName: mainEnergyCentreName
+        isNetworkChangedSinceAuthenticated: true
         createdAt: 2000-01-23T04:56:07.000+00:00
         ofgemUserEmailId: ofgemUserEmailId
         additionalDescription: additionalDescription
@@ -7589,6 +7603,7 @@ components:
           nullable: true
           type: string
         suppliesSixOrMoreUnits:
+          nullable: true
           type: boolean
         networkBuildStatus:
           $ref: "#/components/schemas/NullableOfNetworkBuildStatus"
@@ -7654,6 +7669,37 @@ components:
         ofgemUserEmailId:
           nullable: true
           type: string
+        isNetworkChangedSinceAuthenticated:
+          nullable: true
+          type: boolean
+      type: object
+    HeatNetworkSummaryResponse:
+      example:
+        hnId: hnId
+        ecDetails:
+          latitude: 1.4658129805029452
+          longitude: 5.962133916683182
+        address:
+          country: country
+          town: town
+          county: county
+          postcode: postcode
+          addressLine1: addressLine1
+          addressLine2: addressLine2
+        name: name
+        orgId: orgId
+      properties:
+        hnId:
+          type: string
+        name:
+          type: string
+        orgId:
+          nullable: true
+          type: string
+        ecDetails:
+          $ref: "#/components/schemas/ECDetails"
+        address:
+          $ref: "#/components/schemas/RegisteredAddress"
       type: object
     HeatNetworkType:
       enum:
@@ -8020,6 +8066,45 @@ components:
       - Accepted
       - Rejected
       type: string
+    InvitedUserDetailsResponse:
+      example:
+        heatNetworks:
+        - hnId: hnId
+          name: name
+        - hnId: hnId
+          name: name
+        roles:
+        - roles
+        - roles
+        name: name
+        emailId: emailId
+        id: id
+        status: status
+        invitedAt: 2000-01-23T04:56:07.000+00:00
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        emailId:
+          type: string
+        status:
+          type: string
+        heatNetworks:
+          items:
+            $ref: "#/components/schemas/HeatNetworkInfo"
+          nullable: true
+          type: array
+        roles:
+          items:
+            type: string
+          nullable: true
+          type: array
+        invitedAt:
+          format: date-time
+          nullable: true
+          type: string
+      type: object
     InvitedUserRequest:
       example:
         oneLoginId: oneLoginId
@@ -8630,45 +8715,6 @@ components:
           type: string
       required:
       - value
-      type: object
-    ManagedUserResponse:
-      example:
-        heatNetworks:
-        - hnId: hnId
-          name: name
-        - hnId: hnId
-          name: name
-        roles:
-        - roles
-        - roles
-        name: name
-        emailId: emailId
-        id: id
-        status: status
-        invitedAt: 2000-01-23T04:56:07.000+00:00
-      properties:
-        id:
-          type: string
-        name:
-          type: string
-        emailId:
-          type: string
-        status:
-          type: string
-        heatNetworks:
-          items:
-            $ref: "#/components/schemas/HeatNetworkInfo"
-          nullable: true
-          type: array
-        roles:
-          items:
-            type: string
-          nullable: true
-          type: array
-        invitedAt:
-          format: date-time
-          nullable: true
-          type: string
       type: object
     MeteringAndMonitoringStrategy:
       example:
@@ -10255,7 +10301,7 @@ components:
         orgAddress:
           $ref: "#/components/schemas/Address"
       type: object
-    PagedResultOfContributorResult:
+    PagedResultOfGroupedUserResult:
       example:
         pageNumber: 0
         hasNextPage: true
@@ -10277,7 +10323,7 @@ components:
       properties:
         items:
           items:
-            $ref: "#/components/schemas/ContributorResult"
+            $ref: "#/components/schemas/GroupedUserResult"
           type: array
         pageNumber:
           format: int32
@@ -10296,7 +10342,7 @@ components:
         hasNextPage:
           type: boolean
       type: object
-    PagedResultOfManagedUserResponse:
+    PagedResultOfInvitedUserDetailsResponse:
       example:
         pageNumber: 0
         hasNextPage: true
@@ -10334,7 +10380,7 @@ components:
       properties:
         items:
           items:
-            $ref: "#/components/schemas/ManagedUserResponse"
+            $ref: "#/components/schemas/InvitedUserDetailsResponse"
           type: array
         pageNumber:
           format: int32
@@ -10542,6 +10588,61 @@ components:
       - HNTAS
       - OFGEM
       type: string
+    RoleMapping:
+      example:
+        hnId: hnId
+        role: ResponsibleParty
+        orgId: orgId
+      properties:
+        orgId:
+          type: string
+        hnId:
+          nullable: true
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+      type: object
+    RoleMappingsUserResult:
+      example:
+        role: role
+        heatNetworks:
+        - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
+          name: name
+          orgId: orgId
+        - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
+          name: name
+          orgId: orgId
+        orgId: orgId
+      properties:
+        orgId:
+          type: string
+        heatNetworks:
+          items:
+            $ref: "#/components/schemas/HeatNetworkSummaryResponse"
+          type: array
+        role:
+          type: string
+      type: object
     SendInvitationEmailRequest:
       example:
         token: token
@@ -11246,9 +11347,16 @@ components:
         mobileNumber: mobileNumber
         jobTitle: jobTitle
         roles:
-        - ResponsibleParty
-        - ResponsibleParty
+        - null
+        - null
         oneLoginId: oneLoginId
+        roleMappings:
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
         emailId: emailId
         landlineNumber: landlineNumber
         contributingOrganisations:
@@ -11300,22 +11408,9 @@ components:
         contactNumberExtension:
           nullable: true
           type: string
-        roles:
+        roleMappings:
           items:
-            $ref: "#/components/schemas/UserRole"
-          type: array
-        hnRoleMappings:
-          items:
-            $ref: "#/components/schemas/HnRoleMapping"
-          type: array
-        status:
-          $ref: "#/components/schemas/UserStatus"
-        createdAt:
-          format: date-time
-          type: string
-        contributingOrganisations:
-          items:
-            type: string
+            $ref: "#/components/schemas/RoleMapping"
           nullable: true
           type: array
         activeContributingOrgId:
@@ -11584,6 +11679,363 @@ components:
         roles:
           items:
             $ref: "#/components/schemas/UserRole"
+          type: array
+        hnRoleMappings:
+          items:
+            $ref: "#/components/schemas/HnRoleMapping"
+          type: array
+        status:
+          $ref: "#/components/schemas/UserStatus"
+        createdAt:
+          format: date-time
+          type: string
+        contributingOrganisations:
+          items:
+            type: string
+          nullable: true
+          type: array
+        activeContributingOrgId:
+          nullable: true
+          type: string
+        workingOrgName:
+          nullable: true
+          type: string
+        notificationStats:
+          items:
+            $ref: "#/components/schemas/NotificationStats"
+          nullable: true
+          type: array
+      type: object
+    UserDetailsResponse:
+      example:
+        lastName: lastName
+        hnRoleMappings:
+        - role: role
+          heatNetwork:
+            hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            role: role
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+        - role: role
+          heatNetwork:
+            hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            role: role
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+        invitedRoles:
+        - ResponsibleParty
+        - ResponsibleParty
+        preferredContactType: Landline
+        mobileNumber: mobileNumber
+        jobTitle: jobTitle
+        roles:
+        - ResponsibleParty
+        - ResponsibleParty
+        oneLoginId: oneLoginId
+        fullName: fullName
+        roleMappings:
+        - role: role
+          heatNetworks:
+          - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+          - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+          orgId: orgId
+        - role: role
+          heatNetworks:
+          - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+          - hnId: hnId
+            ecDetails:
+              latitude: 1.4658129805029452
+              longitude: 5.962133916683182
+            address:
+              country: country
+              town: town
+              county: county
+              postcode: postcode
+              addressLine1: addressLine1
+              addressLine2: addressLine2
+            name: name
+            orgId: orgId
+          orgId: orgId
+        organisation:
+          registeredAddress:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
+          name: name
+          type: UkCompaniesHouse
+          companiesHouseNumber: companiesHouseNumber
+          orgId: orgId
+        emailId: emailId
+        landlineNumber: landlineNumber
+        contributingOrganisations:
+        - contributingOrganisations
+        - contributingOrganisations
+        contactNumberExtension: contactNumberExtension
+        firstName: firstName
+        heatNetworks:
+        - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          role: role
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
+          name: name
+          orgId: orgId
+        - hnId: hnId
+          ecDetails:
+            latitude: 1.4658129805029452
+            longitude: 5.962133916683182
+          role: role
+          address:
+            country: country
+            town: town
+            county: county
+            postcode: postcode
+            addressLine1: addressLine1
+            addressLine2: addressLine2
+          name: name
+          orgId: orgId
+        id: id
+        activeContributingOrgId: activeContributingOrgId
+        workingOrgName: workingOrgName
+        status: Active
+      properties:
+        id:
+          type: string
+        oneLoginId:
+          type: string
+        emailId:
+          type: string
+        firstName:
+          nullable: true
+          type: string
+        lastName:
+          nullable: true
+          type: string
+        fullName:
+          nullable: true
+          type: string
+        jobTitle:
+          nullable: true
+          type: string
+        preferredContactType:
+          $ref: "#/components/schemas/NullableOfPreferredContactType"
+        landlineNumber:
+          nullable: true
+          type: string
+        contactNumberExtension:
+          nullable: true
+          type: string
+        mobileNumber:
+          nullable: true
+          type: string
+        status:
+          $ref: "#/components/schemas/UserStatus"
+        roles:
+          items:
+            $ref: "#/components/schemas/UserRole"
+          nullable: true
+          type: array
+        hnRoleMappings:
+          items:
+            $ref: "#/components/schemas/HnRoleMappingsUserResult"
+          nullable: true
+          type: array
+        roleMappings:
+          items:
+            $ref: "#/components/schemas/RoleMappingsUserResult"
+          nullable: true
+          type: array
+        organisation:
+          $ref: "#/components/schemas/OrganisationResponse"
+        heatNetworks:
+          items:
+            $ref: "#/components/schemas/HeatNetworkUserResponse"
+          nullable: true
+          type: array
+        contributingOrganisations:
+          items:
+            type: string
+          nullable: true
+          type: array
+        activeContributingOrgId:
+          nullable: true
+          type: string
+        invitedRoles:
+          items:
+            $ref: "#/components/schemas/ContributorRole"
+          nullable: true
+          type: array
+        workingOrgName:
+          nullable: true
+          type: string
+      type: object
+    UserNetworkDetailsResponse:
+      example:
+        hnId: hnId
+        organisationName: organisationName
+        additionalDescription: additionalDescription
+        name: name
+        orgId: orgId
+      properties:
+        hnId:
+          type: string
+        name:
+          type: string
+        additionalDescription:
+          nullable: true
+          type: string
+        organisationName:
+          nullable: true
+          type: string
+        orgId:
+          nullable: true
+          type: string
+      type: object
+    UserResponse:
+      example:
+        lastName: lastName
+        hnRoleMappings:
+        - hnId: hnId
+          role: ResponsibleParty
+        - hnId: hnId
+          role: ResponsibleParty
+        preferredContactType: Landline
+        mobileNumber: mobileNumber
+        jobTitle: jobTitle
+        roles:
+        - ResponsibleParty
+        - ResponsibleParty
+        oneLoginId: oneLoginId
+        fullName: fullName
+        roleMappings:
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
+        - hnId: hnId
+          role: ResponsibleParty
+          orgId: orgId
+        emailId: emailId
+        landlineNumber: landlineNumber
+        contributingOrganisations:
+        - contributingOrganisations
+        - contributingOrganisations
+        contactNumberExtension: contactNumberExtension
+        orgId: orgId
+        firstName: firstName
+        id: id
+        activeContributingOrgId: activeContributingOrgId
+        workingOrgName: workingOrgName
+        status: Active
+      properties:
+        id:
+          type: string
+        oneLoginId:
+          type: string
+        emailId:
+          type: string
+        firstName:
+          nullable: true
+          type: string
+        lastName:
+          nullable: true
+          type: string
+        fullName:
+          nullable: true
+          type: string
+        jobTitle:
+          nullable: true
+          type: string
+        preferredContactType:
+          $ref: "#/components/schemas/NullableOfPreferredContactType"
+        landlineNumber:
+          nullable: true
+          type: string
+        mobileNumber:
+          nullable: true
+          type: string
+        contactNumberExtension:
+          nullable: true
+          type: string
+        orgId:
+          nullable: true
+          type: string
+        workingOrgName:
+          nullable: true
+          type: string
+        roles:
+          items:
+            $ref: "#/components/schemas/UserRole"
+          nullable: true
+          type: array
+        roleMappings:
+          items:
+            $ref: "#/components/schemas/RoleMapping"
           nullable: true
           type: array
         status:

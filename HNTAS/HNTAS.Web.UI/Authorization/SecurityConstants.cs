@@ -2,6 +2,13 @@
 {
     public static class SecurityConstants
     {
+        public static class Claims
+        {
+            public const string OneLoginId = "sub";
+            public const string UserId = "userId";
+            public const string Email = "email";
+        }
+
         public static class Policies
         {
             public const string CanStartRegistration = "CanStartRegistration";

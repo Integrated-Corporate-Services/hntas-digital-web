@@ -43,8 +43,29 @@ public class PolicyAssistantServiceTests
         Assert.Equal("https://example.gov.uk/policy.pdf#page=21", source.Url);
     }
 
+    [Theory]
+    [InlineData("not_found")]
+    [InlineData("needs_clarification")]
+    [InlineData("outside_capability")]
+    [InlineData("blocked")]
+    [InlineData("greeting")]
+    public async Task AskAsync_PreservesMessageResponses(string status)
+    {
+        var json = JsonSerializer.Serialize(new { status, answer = "Helpful message", sources = Array.Empty<object>() });
+        var service = CreateService(CreateHandler(_ => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
+        {
+            Content = new StringContent(json)
+        })));
+
+        var reply = await service.AskAsync("Question", CancellationToken.None);
+
+        Assert.Equal(status, reply.Status);
+        Assert.Equal("Helpful message", reply.Answer);
+        Assert.Empty(reply.Sources);
+    }
+
     [Fact]
-    public async Task AskAsync_PreservesNoAnswerResponse()
+    public async Task AskAsync_PreservesLegacyNoAnswerResponse()
     {
         var service = CreateService(CreateHandler(_ => Task.FromResult(new HttpResponseMessage(HttpStatusCode.OK)
         {
@@ -64,8 +85,11 @@ public class PolicyAssistantServiceTests
     [InlineData("not json")]
     [InlineData("""{"status":"answered","answer":"Answer","sources":[]}""")]
     [InlineData("""{"status":"answered","answer":null,"sources":[]}""")]
-    [InlineData("""{"status":"not_found","answer":"Unexpected answer","sources":[]}""")]
-    [InlineData("""{"status":"unknown","answer":null,"sources":[]}""")]
+    [InlineData("""{"status":"not_found","answer":" ","sources":[]}""")]
+    [InlineData("""{"status":"needs_clarification","answer":null,"sources":[]}""")]
+    [InlineData("""{"status":"outside_capability","answer":"","sources":[]}""")]
+    [InlineData("""{"status":"blocked","answer":"Message","sources":[{"title":"Policy","section":"1","version":"1","url":"https://example.gov.uk"}]}""")]
+    [InlineData("""{"status":"unknown","answer":"Message","sources":[]}""")]
     [InlineData("""{"status":"answered","answer":"Answer","sources":[null]}""")]
     public async Task AskAsync_RejectsMalformedAnswers(string json)
     {

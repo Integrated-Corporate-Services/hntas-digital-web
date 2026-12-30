@@ -17,7 +17,6 @@ namespace HNTAS.Web.UI.Services.Core
         Task<List<EnumItemResponse>> GetContributorRolesAsync();
         Task<List<EnumItemResponse>> GetUserRolesAsync();
         Task<UserDetailsResponse> GetUserDetails(string userId);
-        Task<List<ManagedUserResponse>> GetManagedUsers(string userId, bool networkManagersOnly = false);
         Task<List<InvitedUserResponse>> GetNetworkLeads(string userId);
         Task<List<UserResponse>> GetRegisteredUsersAsync(string rpUserId);
         Task<bool?> IsRpUserAsync(string emailId);
@@ -27,10 +26,13 @@ namespace HNTAS.Web.UI.Services.Core
         Task<List<UserResponse>> GetUsersByOrganisationIdAsync(string organisationId);
 
         Task<bool> IsSuperUser(string emailId);
-        Task<PagedResultOfManagedUserResponse> GetDdhAndContributorsPaginated(string invitaionId, string orgId, int pageNumber = 1,
-              int pageSize = 1,
-              string sortBy = "firstName",
-              string sortDirection = "asc",
-              CancellationToken cancellationToken = default);
+        public Task<PagedResultOfInvitedUserDetailsResponse> GetInvitedUsersPaginated(string invitaionId,
+            string orgId,
+            List<string> roles,
+            int pageNumber = 1,
+            int pageSize = 1,
+            string sortBy = "firstName",
+            string sortDirection = "asc",
+            CancellationToken cancellationToken = default);
     }
 }
