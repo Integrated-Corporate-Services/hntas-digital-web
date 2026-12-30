@@ -1,5 +1,4 @@
-﻿using DocumentFormat.OpenXml.EMMA;
-using HNTAS.Api.Client.Model;
+﻿using HNTAS.Api.Client.Model;
 using HNTAS.Web.UI.Authorization;
 using HNTAS.Web.UI.Extensions;
 using HNTAS.Web.UI.Filters;
@@ -29,7 +28,7 @@ namespace HNTAS.Web.UI.Controllers
         private readonly ISessionHelper _sessionHelper;
         private readonly ICountriesAndTerritoriesService _countriesAndTerritoriesService;
         private readonly IOrganisationService _organisationService;
-        private readonly IRoleService _roleService;
+        private readonly IUserCacheService _roleService;
 
         public OrganisationController(ICompaniesHouseService companiesHouseService,
             ILogger<OrganisationController> logger,
@@ -38,7 +37,7 @@ namespace HNTAS.Web.UI.Controllers
             IAddressLookupService addressLookUpService,
             ICountriesAndTerritoriesService countriesAndTerritoriesService,
             IOrganisationService organisationService,
-            IRoleService roleService)
+            IUserCacheService roleService)
         {
             _companiesHouseService = companiesHouseService;
             _logger = logger;
@@ -584,7 +583,7 @@ namespace HNTAS.Web.UI.Controllers
             _sessionHelper.SetIsCheckAnswerFlow(HttpContext, false);
             var oneloginId = User.GetOneLoginId(_logger);
             //Clear the role cache to ensure any new roles are picked up on their next request
-            _roleService.ClearRoleCache(oneloginId!);
+            await _roleService.ClearUserCacheAsync(oneloginId!);
 
             return RedirectToAction("Confirmation");
         }

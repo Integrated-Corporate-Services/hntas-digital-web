@@ -431,7 +431,7 @@ if (!string.IsNullOrEmpty(useGovUkSimulator) && useGovUkSimulator.Equals("true",
                         Issuer = clientId,
                         Subject = new ClaimsIdentity(new[]
                         {
-                            new Claim("sub", clientId ?? string.Empty), // Must match client_id
+                            new Claim(SecurityConstants.Claims.OneLoginId, clientId ?? string.Empty), // Must match client_id
                             new Claim("jti", Guid.NewGuid().ToString()) // Required unique JWT ID
                         }),
                         Audience = options.Authority.TrimEnd('/') + "/token",
@@ -450,10 +450,10 @@ if (!string.IsNullOrEmpty(useGovUkSimulator) && useGovUkSimulator.Equals("true",
                 {
                     var identity = (ClaimsIdentity)context.Principal.Identity!;
                     // Existing mapping code
-                    var email = context.Principal.FindFirst("email")?.Value;
+                    var email = context.Principal.FindFirst(SecurityConstants.Claims.Email)?.Value;
                     if (!string.IsNullOrEmpty(email))
                         identity.AddClaim(new Claim(ClaimTypes.Email, email));
-                    var sub = context.Principal.FindFirst("sub")?.Value;
+                    var sub = context.Principal.FindFirst(SecurityConstants.Claims.OneLoginId)?.Value;
                     if (!string.IsNullOrEmpty(sub))
                         identity.AddClaim(new Claim(ClaimTypes.NameIdentifier, sub));
                     return Task.CompletedTask;
@@ -493,18 +493,20 @@ else
                 return Task.CompletedTask;
             };
 
-            options.Events.OnTokenValidated = context =>
+            options.Events.OnTokenValidated = async context =>
             {
-                var oneLoginId = context.Principal?.FindFirst("sub")?.Value;
+                var oneLoginId = context.Principal?.FindFirst(SecurityConstants.Claims.OneLoginId)?.Value;
+                if (string.IsNullOrWhiteSpace(oneLoginId))
+                {
+                    return;
+                }
 
                 var jwtService = context.HttpContext.RequestServices
-                .GetRequiredService<IJwtTokenService>();
+                    .GetRequiredService<IJwtTokenService>();
 
-                var hntasJwt = jwtService.GenerateToken(oneLoginId!);
+                var hntasJwt = jwtService.GenerateToken(oneLoginId, null);
 
                 context.HttpContext.Session.SetString(SessionKeys.HntasJwt, hntasJwt);
-
-                return Task.CompletedTask;
             };
             using (var rsa = RSA.Create())
             {

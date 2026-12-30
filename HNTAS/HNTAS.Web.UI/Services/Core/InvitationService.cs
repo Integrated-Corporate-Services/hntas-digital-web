@@ -59,7 +59,7 @@ namespace HNTAS.Web.UI.Services.Core
 
             try
             {
-                var response = await _invitationsApi.ApiInvitationsIdAddUserInvitationPostAsync(id, invitationRequest);
+                var response = await _invitationsApi.ApiInvitationsAddUserInvitationPostAsync(invitationRequest);
 
                 if (response.IsCreated)
                 {

@@ -65,11 +65,10 @@ namespace HNTAS.Api.Client.Api
         /// 
         /// </remarks>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        Task<IApiInvitationsIdAddUserInvitationPostApiResponse> ApiInvitationsIdAddUserInvitationPostAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        Task<IApiInvitationsAddUserInvitationPostApiResponse> ApiInvitationsAddUserInvitationPostAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -77,11 +76,10 @@ namespace HNTAS.Api.Client.Api
         /// <remarks>
         /// 
         /// </remarks>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>?&gt;</returns>
-        Task<IApiInvitationsIdAddUserInvitationPostApiResponse?> ApiInvitationsIdAddUserInvitationPostOrDefaultAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>?&gt;</returns>
+        Task<IApiInvitationsAddUserInvitationPostApiResponse?> ApiInvitationsAddUserInvitationPostOrDefaultAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// 
@@ -250,9 +248,9 @@ namespace HNTAS.Api.Client.Api
     }
 
     /// <summary>
-    /// The <see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>
+    /// The <see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>
     /// </summary>
-    public interface IApiInvitationsIdAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.IApiResponse, ICreated<string?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>, IBadRequest<HNTAS.Api.Client.Model.ProblemDetails?>
+    public interface IApiInvitationsAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.IApiResponse, ICreated<string?>, INotFound<HNTAS.Api.Client.Model.ProblemDetails?>, IBadRequest<HNTAS.Api.Client.Model.ProblemDetails?>
     {
         /// <summary>
         /// Returns true if the response is 201 Created
@@ -409,21 +407,21 @@ namespace HNTAS.Api.Client.Api
         /// <summary>
         /// The event raised after the server response
         /// </summary>
-        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsIdAddUserInvitationPost;
+        public event EventHandler<ApiResponseEventArgs>? OnApiInvitationsAddUserInvitationPost;
 
         /// <summary>
         /// The event raised after an error querying the server
         /// </summary>
-        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsIdAddUserInvitationPost;
+        public event EventHandler<ExceptionEventArgs>? OnErrorApiInvitationsAddUserInvitationPost;
 
-        internal void ExecuteOnApiInvitationsIdAddUserInvitationPost(InvitationsApi.ApiInvitationsIdAddUserInvitationPostApiResponse apiResponse)
+        internal void ExecuteOnApiInvitationsAddUserInvitationPost(InvitationsApi.ApiInvitationsAddUserInvitationPostApiResponse apiResponse)
         {
-            OnApiInvitationsIdAddUserInvitationPost?.Invoke(this, new ApiResponseEventArgs(apiResponse));
+            OnApiInvitationsAddUserInvitationPost?.Invoke(this, new ApiResponseEventArgs(apiResponse));
         }
 
-        internal void ExecuteOnErrorApiInvitationsIdAddUserInvitationPost(Exception exception)
+        internal void ExecuteOnErrorApiInvitationsAddUserInvitationPost(Exception exception)
         {
-            OnErrorApiInvitationsIdAddUserInvitationPost?.Invoke(this, new ExceptionEventArgs(exception));
+            OnErrorApiInvitationsAddUserInvitationPost?.Invoke(this, new ExceptionEventArgs(exception));
         }
 
         /// <summary>
@@ -949,19 +947,15 @@ namespace HNTAS.Api.Client.Api
             partial void OnDeserializationError(ref bool suppressDefaultLog, Exception exception, HttpStatusCode httpStatusCode);
         }
 
-        partial void FormatApiInvitationsIdAddUserInvitationPost(ref string id, AddInvitationRequest addInvitationRequest);
+        partial void FormatApiInvitationsAddUserInvitationPost(AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         /// Validates the request parameters
         /// </summary>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <returns></returns>
-        private void ValidateApiInvitationsIdAddUserInvitationPost(string id, AddInvitationRequest addInvitationRequest)
+        private void ValidateApiInvitationsAddUserInvitationPost(AddInvitationRequest addInvitationRequest)
         {
-            if (id == null)
-                throw new ArgumentNullException(nameof(id));
-
             if (addInvitationRequest == null)
                 throw new ArgumentNullException(nameof(addInvitationRequest));
         }
@@ -970,12 +964,11 @@ namespace HNTAS.Api.Client.Api
         /// Processes the server response
         /// </summary>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        private void AfterApiInvitationsIdAddUserInvitationPostDefaultImplementation(IApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar, string id, AddInvitationRequest addInvitationRequest)
+        private void AfterApiInvitationsAddUserInvitationPostDefaultImplementation(IApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar, AddInvitationRequest addInvitationRequest)
         {
             bool suppressDefaultLog = false;
-            AfterApiInvitationsIdAddUserInvitationPost(ref suppressDefaultLog, apiResponseLocalVar, id, addInvitationRequest);
+            AfterApiInvitationsAddUserInvitationPost(ref suppressDefaultLog, apiResponseLocalVar, addInvitationRequest);
             if (!suppressDefaultLog)
                 Logger.LogInformation("{0,-9} | {1} | {2}", (apiResponseLocalVar.DownloadedAt - apiResponseLocalVar.RequestedAt).TotalSeconds, apiResponseLocalVar.StatusCode, apiResponseLocalVar.Path);
         }
@@ -985,9 +978,8 @@ namespace HNTAS.Api.Client.Api
         /// </summary>
         /// <param name="suppressDefaultLog"></param>
         /// <param name="apiResponseLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        partial void AfterApiInvitationsIdAddUserInvitationPost(ref bool suppressDefaultLog, IApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar, string id, AddInvitationRequest addInvitationRequest);
+        partial void AfterApiInvitationsAddUserInvitationPost(ref bool suppressDefaultLog, IApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar, AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         /// Logs exceptions that occur while retrieving the server response
@@ -995,12 +987,11 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        private void OnErrorApiInvitationsIdAddUserInvitationPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, AddInvitationRequest addInvitationRequest)
+        private void OnErrorApiInvitationsAddUserInvitationPostDefaultImplementation(Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddInvitationRequest addInvitationRequest)
         {
             bool suppressDefaultLogLocalVar = false;
-            OnErrorApiInvitationsIdAddUserInvitationPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, id, addInvitationRequest);
+            OnErrorApiInvitationsAddUserInvitationPost(ref suppressDefaultLogLocalVar, exceptionLocalVar, pathFormatLocalVar, pathLocalVar, addInvitationRequest);
             if (!suppressDefaultLogLocalVar)
                 Logger.LogError(exceptionLocalVar, "An error occurred while sending the request to the server.");
         }
@@ -1012,22 +1003,20 @@ namespace HNTAS.Api.Client.Api
         /// <param name="exceptionLocalVar"></param>
         /// <param name="pathFormatLocalVar"></param>
         /// <param name="pathLocalVar"></param>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
-        partial void OnErrorApiInvitationsIdAddUserInvitationPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, string id, AddInvitationRequest addInvitationRequest);
+        partial void OnErrorApiInvitationsAddUserInvitationPost(ref bool suppressDefaultLogLocalVar, Exception exceptionLocalVar, string pathFormatLocalVar, string pathLocalVar, AddInvitationRequest addInvitationRequest);
 
         /// <summary>
         ///  
         /// </summary>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsIdAddUserInvitationPostApiResponse?> ApiInvitationsIdAddUserInvitationPostOrDefaultAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsAddUserInvitationPostApiResponse?> ApiInvitationsAddUserInvitationPostOrDefaultAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             try
             {
-                return await ApiInvitationsIdAddUserInvitationPostAsync(id, addInvitationRequest, cancellationToken).ConfigureAwait(false);
+                return await ApiInvitationsAddUserInvitationPostAsync(addInvitationRequest, cancellationToken).ConfigureAwait(false);
             }
             catch (Exception)
             {
@@ -1039,19 +1028,18 @@ namespace HNTAS.Api.Client.Api
         ///  
         /// </summary>
         /// <exception cref="ApiException">Thrown when fails to make API call</exception>
-        /// <param name="id"></param>
         /// <param name="addInvitationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsIdAddUserInvitationPostApiResponse"/>&gt;</returns>
-        public async Task<IApiInvitationsIdAddUserInvitationPostApiResponse> ApiInvitationsIdAddUserInvitationPostAsync(string id, AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns><see cref="Task"/>&lt;<see cref="IApiInvitationsAddUserInvitationPostApiResponse"/>&gt;</returns>
+        public async Task<IApiInvitationsAddUserInvitationPostApiResponse> ApiInvitationsAddUserInvitationPostAsync(AddInvitationRequest addInvitationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             UriBuilder uriBuilderLocalVar = new UriBuilder();
 
             try
             {
-                ValidateApiInvitationsIdAddUserInvitationPost(id, addInvitationRequest);
+                ValidateApiInvitationsAddUserInvitationPost(addInvitationRequest);
 
-                FormatApiInvitationsIdAddUserInvitationPost(ref id, addInvitationRequest);
+                FormatApiInvitationsAddUserInvitationPost(addInvitationRequest);
 
                 using (HttpRequestMessage httpRequestMessageLocalVar = new HttpRequestMessage())
                 {
@@ -1059,9 +1047,8 @@ namespace HNTAS.Api.Client.Api
                     uriBuilderLocalVar.Port = HttpClient.BaseAddress.Port;
                     uriBuilderLocalVar.Scheme = HttpClient.BaseAddress.Scheme;
                     uriBuilderLocalVar.Path = HttpClient.BaseAddress.AbsolutePath == "/"
-                        ? "/api/Invitations/{id}/add-user-invitation"
-                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/{id}/add-user-invitation");
-                    uriBuilderLocalVar.Path = uriBuilderLocalVar.Path.Replace("%7Bid%7D", Uri.EscapeDataString(id.ToString()));
+                        ? "/api/Invitations/add-user-invitation"
+                        : string.Concat(HttpClient.BaseAddress.AbsolutePath, "/api/Invitations/add-user-invitation");
 
                     httpRequestMessageLocalVar.Content = (addInvitationRequest as object) is System.IO.Stream stream
                         ? httpRequestMessageLocalVar.Content = new StreamContent(stream)
@@ -1103,21 +1090,21 @@ namespace HNTAS.Api.Client.Api
 
                     using (HttpResponseMessage httpResponseMessageLocalVar = await HttpClient.SendAsync(httpRequestMessageLocalVar, cancellationToken).ConfigureAwait(false))
                     {
-                        ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsIdAddUserInvitationPostApiResponse>();
-                        ApiInvitationsIdAddUserInvitationPostApiResponse apiResponseLocalVar;
+                        ILogger<ApiInvitationsAddUserInvitationPostApiResponse> apiResponseLoggerLocalVar = LoggerFactory.CreateLogger<ApiInvitationsAddUserInvitationPostApiResponse>();
+                        ApiInvitationsAddUserInvitationPostApiResponse apiResponseLocalVar;
 
                         switch ((int)httpResponseMessageLocalVar.StatusCode) {
                             default: {
                                 string responseContentLocalVar = await httpResponseMessageLocalVar.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/{id}/add-user-invitation", requestedAtLocalVar, _jsonSerializerOptions);
+                                apiResponseLocalVar = new(apiResponseLoggerLocalVar, httpRequestMessageLocalVar, httpResponseMessageLocalVar, responseContentLocalVar, "/api/Invitations/add-user-invitation", requestedAtLocalVar, _jsonSerializerOptions);
 
                                 break;
                             }
                         }
 
-                        AfterApiInvitationsIdAddUserInvitationPostDefaultImplementation(apiResponseLocalVar, id, addInvitationRequest);
+                        AfterApiInvitationsAddUserInvitationPostDefaultImplementation(apiResponseLocalVar, addInvitationRequest);
 
-                        Events.ExecuteOnApiInvitationsIdAddUserInvitationPost(apiResponseLocalVar);
+                        Events.ExecuteOnApiInvitationsAddUserInvitationPost(apiResponseLocalVar);
 
                         if (apiResponseLocalVar.StatusCode == (HttpStatusCode) 429)
                             foreach(TokenBase tokenBaseLocalVar in tokenBaseLocalVars)
@@ -1129,24 +1116,24 @@ namespace HNTAS.Api.Client.Api
             }
             catch(Exception e)
             {
-                OnErrorApiInvitationsIdAddUserInvitationPostDefaultImplementation(e, "/api/Invitations/{id}/add-user-invitation", uriBuilderLocalVar.Path, id, addInvitationRequest);
-                Events.ExecuteOnErrorApiInvitationsIdAddUserInvitationPost(e);
+                OnErrorApiInvitationsAddUserInvitationPostDefaultImplementation(e, "/api/Invitations/add-user-invitation", uriBuilderLocalVar.Path, addInvitationRequest);
+                Events.ExecuteOnErrorApiInvitationsAddUserInvitationPost(e);
                 throw;
             }
         }
 
         /// <summary>
-        /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+        /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
         /// </summary>
-        public partial class ApiInvitationsIdAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsIdAddUserInvitationPostApiResponse
+        public partial class ApiInvitationsAddUserInvitationPostApiResponse : HNTAS.Api.Client.Client.ApiResponse, IApiInvitationsAddUserInvitationPostApiResponse
         {
             /// <summary>
             /// The logger
             /// </summary>
-            public ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> Logger { get; }
+            public ILogger<ApiInvitationsAddUserInvitationPostApiResponse> Logger { get; }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+            /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -1155,14 +1142,14 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsIdAddUserInvitationPostApiResponse(ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsAddUserInvitationPostApiResponse(ILogger<ApiInvitationsAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, string rawContent, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, rawContent, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
             }
 
             /// <summary>
-            /// The <see cref="ApiInvitationsIdAddUserInvitationPostApiResponse"/>
+            /// The <see cref="ApiInvitationsAddUserInvitationPostApiResponse"/>
             /// </summary>
             /// <param name="logger"></param>
             /// <param name="httpRequestMessage"></param>
@@ -1171,7 +1158,7 @@ namespace HNTAS.Api.Client.Api
             /// <param name="path"></param>
             /// <param name="requestedAt"></param>
             /// <param name="jsonSerializerOptions"></param>
-            public ApiInvitationsIdAddUserInvitationPostApiResponse(ILogger<ApiInvitationsIdAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
+            public ApiInvitationsAddUserInvitationPostApiResponse(ILogger<ApiInvitationsAddUserInvitationPostApiResponse> logger, System.Net.Http.HttpRequestMessage httpRequestMessage, System.Net.Http.HttpResponseMessage httpResponseMessage, System.IO.Stream contentStream, string path, DateTime requestedAt, System.Text.Json.JsonSerializerOptions jsonSerializerOptions) : base(httpRequestMessage, httpResponseMessage, contentStream, path, requestedAt, jsonSerializerOptions)
             {
                 Logger = logger;
                 OnCreated(httpRequestMessage, httpResponseMessage);
