@@ -777,9 +777,6 @@ namespace HNTAS.Api.Client.Model
             if (hnId.IsSet && hnId.Value == null)
                 throw new ArgumentNullException(nameof(hnId), "Property is not nullable for class HeatNetworkResponse.");
 
-            if (hasAddressAndPostcode.IsSet && hasAddressAndPostcode.Value == null)
-                throw new ArgumentNullException(nameof(hasAddressAndPostcode), "Property is not nullable for class HeatNetworkResponse.");
-
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name), "Property is not nullable for class HeatNetworkResponse.");
 
@@ -893,7 +890,10 @@ namespace HNTAS.Api.Client.Model
                     writer.WriteNull("noOfResponsibleDistrictNetwork");
 
             if (heatNetworkResponse.HasAddressAndPostcodeOption.IsSet)
-                writer.WriteBoolean("hasAddressAndPostcode", heatNetworkResponse.HasAddressAndPostcodeOption.Value!.Value);
+                if (heatNetworkResponse.HasAddressAndPostcodeOption.Value != null)
+                    writer.WriteBoolean("hasAddressAndPostcode", heatNetworkResponse.HasAddressAndPostcodeOption.Value!.Value);
+                else
+                    writer.WriteNull("hasAddressAndPostcode");
 
             if (heatNetworkResponse.EcDetailsOption.IsSet)
                 if (heatNetworkResponse.EcDetailsOption.Value != null)
