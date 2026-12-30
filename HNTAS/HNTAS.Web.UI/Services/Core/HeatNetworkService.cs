@@ -130,14 +130,17 @@ namespace HNTAS.Web.UI.Services.Core
                     return createdHeatNetwork;
                 }
 
+                // Log the actual API error response
                 _logger.LogError(
-                    "Failed to create heat network. StatusCode: {StatusCode}, Name: {Name}, OrgId: {OrgId}",
+                    "Failed to create heat network. StatusCode: {StatusCode}, Reason: {Reason}, ErrorDetails: {ErrorDetails}, Name: {Name}, OrgId: {OrgId}",
                     response.StatusCode,
+                    response.ReasonPhrase,
+                    response.RawContent,
                     heatNetwork.Name,
                     heatNetwork.OrgId);
 
                 throw new Exception(
-                    $"Failed to add heat network with status code: {response.StatusCode}");
+                        $"Failed to add heat network. StatusCode: {response.StatusCode}, Reason: {response.ReasonPhrase}, Details: {response.RawContent}");
             }
             catch (Exception ex)
             {

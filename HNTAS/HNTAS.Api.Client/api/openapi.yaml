@@ -6695,6 +6695,7 @@ components:
           nullable: true
           type: string
         hasAddressAndPostcode:
+          nullable: true
           type: boolean
         address:
           $ref: "#/components/schemas/RegisteredAddress"
@@ -7621,6 +7622,7 @@ components:
           nullable: true
           type: integer
         hasAddressAndPostcode:
+          nullable: true
           type: boolean
         ecDetails:
           $ref: "#/components/schemas/ECDetails"
