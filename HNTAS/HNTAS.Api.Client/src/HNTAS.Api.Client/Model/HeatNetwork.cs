@@ -62,11 +62,12 @@ namespace HNTAS.Api.Client.Model
         /// <param name="designConstructionLog">designConstructionLog</param>
         /// <param name="ofgemUserEmailId">ofgemUserEmailId</param>
         /// <param name="ofgemImportedDate">ofgemImportedDate</param>
+        /// <param name="isNetworkChangedSinceAuthenticated">isNetworkChangedSinceAuthenticated</param>
         /// <param name="createdBy">createdBy</param>
         /// <param name="createdAt">createdAt</param>
         /// <param name="phase">phase</param>
         [JsonConstructor]
-        public HeatNetwork(Option<string?> id = default, Option<string?> uHnId = default, Option<string?> hnId = default, Option<string?> orgId = default, Option<bool?> suppliesSixOrMoreUnits = default, Option<NullableOfNetworkBuildStatus?> networkBuildStatus = default, Option<NullableOfEnergyCentreType?> energyCentreType = default, Option<string?> mainEnergyCentreName = default, Option<NullableOfMainEnergyCentreStatus?> mainEnergyCentreStatus = default, Option<string?> name = default, Option<string?> additionalDescription = default, Option<bool?> hasAddressAndPostcode = default, Option<RegisteredAddress?> address = default, Option<ECDetails?> ecDetails = default, Option<string?> pathway = default, Option<RegistrationSource?> registrationSource = default, Option<HeatNetworkType?> heatNetworkType = default, Option<bool?> hasOwnEnergyCenter = default, Option<bool?> ecSuppliesOneCommunalBuilding = default, Option<HeatNetworkConnections?> heatNetworkConnections = default, Option<int?> noOfResponsibleCommunalBuilding = default, Option<int?> noOfResponsibleDistrictNetwork = default, Option<NetworkElements?> networkElements = default, Option<Soa?> soa = default, Option<MeteringAndMonitoringStrategy?> meteringAndMonitoringStrategy = default, Option<AssessmentPlan?> assessmentPlan = default, Option<DesignConstructionLog?> designConstructionLog = default, Option<string?> ofgemUserEmailId = default, Option<DateTimeOffset?> ofgemImportedDate = default, Option<string?> createdBy = default, Option<DateTimeOffset?> createdAt = default, Option<string?> phase = default)
+        public HeatNetwork(Option<string?> id = default, Option<string?> uHnId = default, Option<string?> hnId = default, Option<string?> orgId = default, Option<bool?> suppliesSixOrMoreUnits = default, Option<NullableOfNetworkBuildStatus?> networkBuildStatus = default, Option<NullableOfEnergyCentreType?> energyCentreType = default, Option<string?> mainEnergyCentreName = default, Option<NullableOfMainEnergyCentreStatus?> mainEnergyCentreStatus = default, Option<string?> name = default, Option<string?> additionalDescription = default, Option<bool?> hasAddressAndPostcode = default, Option<RegisteredAddress?> address = default, Option<ECDetails?> ecDetails = default, Option<string?> pathway = default, Option<RegistrationSource?> registrationSource = default, Option<HeatNetworkType?> heatNetworkType = default, Option<bool?> hasOwnEnergyCenter = default, Option<bool?> ecSuppliesOneCommunalBuilding = default, Option<HeatNetworkConnections?> heatNetworkConnections = default, Option<int?> noOfResponsibleCommunalBuilding = default, Option<int?> noOfResponsibleDistrictNetwork = default, Option<NetworkElements?> networkElements = default, Option<Soa?> soa = default, Option<MeteringAndMonitoringStrategy?> meteringAndMonitoringStrategy = default, Option<AssessmentPlan?> assessmentPlan = default, Option<DesignConstructionLog?> designConstructionLog = default, Option<string?> ofgemUserEmailId = default, Option<DateTimeOffset?> ofgemImportedDate = default, Option<bool?> isNetworkChangedSinceAuthenticated = default, Option<string?> createdBy = default, Option<DateTimeOffset?> createdAt = default, Option<string?> phase = default)
         {
             IdOption = id;
             UHnIdOption = uHnId;
@@ -97,6 +98,7 @@ namespace HNTAS.Api.Client.Model
             DesignConstructionLogOption = designConstructionLog;
             OfgemUserEmailIdOption = ofgemUserEmailId;
             OfgemImportedDateOption = ofgemImportedDate;
+            IsNetworkChangedSinceAuthenticatedOption = isNetworkChangedSinceAuthenticated;
             CreatedByOption = createdBy;
             CreatedAtOption = createdAt;
             PhaseOption = phase;
@@ -483,6 +485,19 @@ namespace HNTAS.Api.Client.Model
         public DateTimeOffset? OfgemImportedDate { get { return this.OfgemImportedDateOption; } set { this.OfgemImportedDateOption = new(value); } }
 
         /// <summary>
+        /// Used to track the state of IsNetworkChangedSinceAuthenticated
+        /// </summary>
+        [JsonIgnore]
+        [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+        public Option<bool?> IsNetworkChangedSinceAuthenticatedOption { get; private set; }
+
+        /// <summary>
+        /// Gets or Sets IsNetworkChangedSinceAuthenticated
+        /// </summary>
+        [JsonPropertyName("isNetworkChangedSinceAuthenticated")]
+        public bool? IsNetworkChangedSinceAuthenticated { get { return this.IsNetworkChangedSinceAuthenticatedOption; } set { this.IsNetworkChangedSinceAuthenticatedOption = new(value); } }
+
+        /// <summary>
         /// Used to track the state of CreatedBy
         /// </summary>
         [JsonIgnore]
@@ -558,6 +573,7 @@ namespace HNTAS.Api.Client.Model
             sb.Append("  DesignConstructionLog: ").Append(DesignConstructionLog).Append("\n");
             sb.Append("  OfgemUserEmailId: ").Append(OfgemUserEmailId).Append("\n");
             sb.Append("  OfgemImportedDate: ").Append(OfgemImportedDate).Append("\n");
+            sb.Append("  IsNetworkChangedSinceAuthenticated: ").Append(IsNetworkChangedSinceAuthenticated).Append("\n");
             sb.Append("  CreatedBy: ").Append(CreatedBy).Append("\n");
             sb.Append("  CreatedAt: ").Append(CreatedAt).Append("\n");
             sb.Append("  Phase: ").Append(Phase).Append("\n");
@@ -637,6 +653,7 @@ namespace HNTAS.Api.Client.Model
             Option<DesignConstructionLog?> designConstructionLog = default;
             Option<string?> ofgemUserEmailId = default;
             Option<DateTimeOffset?> ofgemImportedDate = default;
+            Option<bool?> isNetworkChangedSinceAuthenticated = default;
             Option<string?> createdBy = default;
             Option<DateTimeOffset?> createdAt = default;
             Option<string?> phase = default;
@@ -753,6 +770,9 @@ namespace HNTAS.Api.Client.Model
                         case "ofgemImportedDate":
                             ofgemImportedDate = new Option<DateTimeOffset?>(JsonSerializer.Deserialize<DateTime?>(ref utf8JsonReader, jsonSerializerOptions));
                             break;
+                        case "isNetworkChangedSinceAuthenticated":
+                            isNetworkChangedSinceAuthenticated = new Option<bool?>(utf8JsonReader.TokenType == JsonTokenType.Null ? (bool?)null : utf8JsonReader.GetBoolean());
+                            break;
                         case "createdBy":
                             createdBy = new Option<string?>(utf8JsonReader.GetString()!);
                             break;
@@ -767,9 +787,6 @@ namespace HNTAS.Api.Client.Model
                     }
                 }
             }
-
-            if (suppliesSixOrMoreUnits.IsSet && suppliesSixOrMoreUnits.Value == null)
-                throw new ArgumentNullException(nameof(suppliesSixOrMoreUnits), "Property is not nullable for class HeatNetwork.");
 
             if (name.IsSet && name.Value == null)
                 throw new ArgumentNullException(nameof(name), "Property is not nullable for class HeatNetwork.");
@@ -792,7 +809,7 @@ namespace HNTAS.Api.Client.Model
             if (createdAt.IsSet && createdAt.Value == null)
                 throw new ArgumentNullException(nameof(createdAt), "Property is not nullable for class HeatNetwork.");
 
-            return new HeatNetwork(id, uHnId, hnId, orgId, suppliesSixOrMoreUnits, networkBuildStatus, energyCentreType, mainEnergyCentreName, mainEnergyCentreStatus, name, additionalDescription, hasAddressAndPostcode, address, ecDetails, pathway, registrationSource, heatNetworkType, hasOwnEnergyCenter, ecSuppliesOneCommunalBuilding, heatNetworkConnections, noOfResponsibleCommunalBuilding, noOfResponsibleDistrictNetwork, networkElements, soa, meteringAndMonitoringStrategy, assessmentPlan, designConstructionLog, ofgemUserEmailId, ofgemImportedDate, createdBy, createdAt, phase);
+            return new HeatNetwork(id, uHnId, hnId, orgId, suppliesSixOrMoreUnits, networkBuildStatus, energyCentreType, mainEnergyCentreName, mainEnergyCentreStatus, name, additionalDescription, hasAddressAndPostcode, address, ecDetails, pathway, registrationSource, heatNetworkType, hasOwnEnergyCenter, ecSuppliesOneCommunalBuilding, heatNetworkConnections, noOfResponsibleCommunalBuilding, noOfResponsibleDistrictNetwork, networkElements, soa, meteringAndMonitoringStrategy, assessmentPlan, designConstructionLog, ofgemUserEmailId, ofgemImportedDate, isNetworkChangedSinceAuthenticated, createdBy, createdAt, phase);
         }
 
         /// <summary>
@@ -850,7 +867,10 @@ namespace HNTAS.Api.Client.Model
                     writer.WriteNull("orgId");
 
             if (heatNetwork.SuppliesSixOrMoreUnitsOption.IsSet)
-                writer.WriteBoolean("suppliesSixOrMoreUnits", heatNetwork.SuppliesSixOrMoreUnitsOption.Value!.Value);
+                if (heatNetwork.SuppliesSixOrMoreUnitsOption.Value != null)
+                    writer.WriteBoolean("suppliesSixOrMoreUnits", heatNetwork.SuppliesSixOrMoreUnitsOption.Value!.Value);
+                else
+                    writer.WriteNull("suppliesSixOrMoreUnits");
 
             if (heatNetwork.NetworkBuildStatusOption.IsSet)
                 if (heatNetwork.NetworkBuildStatusOption!.Value != null)
@@ -1006,6 +1026,12 @@ namespace HNTAS.Api.Client.Model
                     writer.WriteString("ofgemImportedDate", heatNetwork.OfgemImportedDateOption.Value!.Value.ToString(OfgemImportedDateFormat));
                 else
                     writer.WriteNull("ofgemImportedDate");
+
+            if (heatNetwork.IsNetworkChangedSinceAuthenticatedOption.IsSet)
+                if (heatNetwork.IsNetworkChangedSinceAuthenticatedOption.Value != null)
+                    writer.WriteBoolean("isNetworkChangedSinceAuthenticated", heatNetwork.IsNetworkChangedSinceAuthenticatedOption.Value!.Value);
+                else
+                    writer.WriteNull("isNetworkChangedSinceAuthenticated");
 
             if (heatNetwork.CreatedByOption.IsSet)
                 writer.WriteString("createdBy", heatNetwork.CreatedBy);

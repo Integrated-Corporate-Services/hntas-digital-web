@@ -17,14 +17,14 @@ public class HomeController : Controller
     private readonly ISessionHelper _sessionHelper;
     private readonly IInvitationService _invitationService;
     private readonly IConfiguration _configuration;
-    private readonly IRoleService _roleService;
+    private readonly IUserCacheService _roleService;
 
     public HomeController(IUserService iUserService,
         ILogger<HomeController> logger,
         ISessionHelper sessionHelper,
         IInvitationService invitationService,
         IConfiguration configuration,
-        IRoleService roleService)
+        IUserCacheService roleService)
     {
         _iUserService = iUserService;
         _logger = logger;
@@ -37,7 +37,7 @@ public class HomeController : Controller
     [Authorize]
     public async Task<IActionResult> Index()
     {
-        var email = User.FindFirstValue("email");
+        var email = User.FindFirstValue(SecurityConstants.Claims.Email);
         var oneLoginId = User.GetOneLoginId(_logger);
 
         var isFirstLoginInSession = string.IsNullOrEmpty(_sessionHelper.GetFromSession<string>(HttpContext, SessionKeys.UserModel_Id_SessionKey));
@@ -45,7 +45,7 @@ public class HomeController : Controller
         if (isFirstLoginInSession)
         {
             // Clear cache for user roles to ensure we get the latest roles from the DB
-            _roleService.ClearRoleCache(oneLoginId);
+            await _roleService.ClearUserCacheAsync(oneLoginId);
         }
 
         var isSuperUserEnabled = _configuration.GetValue<bool>("SuperUserLogin:Enabled");
@@ -134,6 +134,8 @@ public class HomeController : Controller
 
                     // Clear the invitation ID from session after successful acceptance.
                     _sessionHelper.ClearFromSession(HttpContext, SessionKeys.InvitationId);
+                    // Clear cache for user roles to ensure we get the latest roles from the DB
+                    await _roleService.ClearUserCacheAsync(oneLoginId);
 
                     _logger.LogInformation("Invitation updated successfully for the invitationId: {InvitationId}", invitationId);
 
@@ -174,14 +176,19 @@ public class HomeController : Controller
                     _logger.LogInformation("User successfully logged in. UserId: {UserId}", existingUser.Id);
                 }
 
-                if (existingUser.OrgId == null && existingUser.Roles.Count() == 0)
+                bool hasRoleMappings = existingUser.RoleMappings?.Any() == true;
+
+                bool hasRoles = hasRoleMappings
+                    || existingUser.Roles?.Any() == true;
+
+                if (existingUser.OrgId == null && !hasRoles)
                 {
                     return RedirectToAction("StartRegistration", "Organisation");
                 }
-                else if (existingUser.Roles?.FirstOrDefault() == UserRole.ResponsibleParty && existingUser.OrgId == null && existingUser.Roles.Count() != 0)
-                {
-                    return RedirectToAction("AddOrRegister", "ExistingOrganisation");
-                }
+                //else if (existingUser.Roles?.FirstOrDefault() == UserRole.ResponsibleParty && existingUser.OrgId == null && existingUser.Roles.Count() != 0)
+                //{
+                //    return RedirectToAction("AddOrRegister", "ExistingOrganisation");
+                //}
                 else
                 {
                     return RedirectToAction("UserAccount", "Dashboard");

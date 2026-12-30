@@ -1,4 +1,5 @@
-﻿@{
+﻿@using HNTAS.Api.Client.Model
+@{
     ViewData["Title"] = "Confirmation";
     string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
 }
@@ -16,12 +17,27 @@
                 </div>
 
             </div>
+        @if (ViewBag.RegistrationSource == RegistrationSource.OFGEM)
+        {
+            <p class="govuk-body">You have successfully added this Ofgem-registered heat network to HNTAS.</p>
+            <ul class="govuk-list govuk-list--bullet">
+                <li>@ViewBag.HNNameWithDescription</li>
+            </ul>
+            <h2 class="govuk-heading-m">What happens next</h2>
+            <p class="govuk-body">
+                You can now provide technical information and evidence needed to certify this heat network through HNTAS.
+            </p>
+            <p class="govuk-body">You can do this now or return later from your dashboard.</p>
+        }
+        else
+        {
             <p class="govuk-body">We have:</p>
             <ul class="govuk-list govuk-list--bullet">
                 <li>registered @ViewBag.HNNameWithDescription</li>
                 <li>sent a confirmation email with the unique heat network ID (UHNID)</li>
             </ul>
             <p class="govuk-body">You can now provide technical information on your heat network and add team members to help you.</p>
+        }        
 
             <a class="govuk-button" role="button" draggable="false" asp-controller="@controllerName" asp-action="HeatNetworkSuccessRedirection">
                 Continue

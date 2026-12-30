@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using HNTAS.Web.UI.Authorization;
+using System.Security.Claims;
 
 namespace HNTAS.Web.UI.Extensions
 {
@@ -27,7 +28,7 @@ namespace HNTAS.Web.UI.Extensions
                 return oneLoginId;
             }
 
-            return principal.FindFirstValue("sub");
+            return principal.FindFirstValue(SecurityConstants.Claims.OneLoginId);
         }
     }
 }

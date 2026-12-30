@@ -52,7 +52,6 @@ docs/models/ChpInput.md
 docs/models/CombinedHeatAndPowerSystem.md
 docs/models/ConfigDefault.md
 docs/models/ConnectionType.md
-docs/models/ContributorResult.md
 docs/models/ContributorRole.md
 docs/models/CountryAndTerritory.md
 docs/models/CreateFeedbackRequest.md
@@ -75,6 +74,7 @@ docs/models/EnumItemResponse.md
 docs/models/ExistingNetworkRequest.md
 docs/models/ExistingNetworkResponse.md
 docs/models/FuelType.md
+docs/models/GroupedUserResult.md
 docs/models/HeatNetwork.md
 docs/models/HeatNetworkConnections.md
 docs/models/HeatNetworkDashboardResponse.md
@@ -86,6 +86,7 @@ docs/models/HeatNetworkElementType.md
 docs/models/HeatNetworkExternalResponse.md
 docs/models/HeatNetworkInfo.md
 docs/models/HeatNetworkResponse.md
+docs/models/HeatNetworkSummaryResponse.md
 docs/models/HeatNetworkType.md
 docs/models/HeatNetworkUserResponse.md
 docs/models/HeatPumpInput.md
@@ -98,6 +99,7 @@ docs/models/ImportResult.md
 docs/models/InitialUserRegistrationRequest.md
 docs/models/Invitation.md
 docs/models/InvitationStatus.md
+docs/models/InvitedUserDetailsResponse.md
 docs/models/InvitedUserRequest.md
 docs/models/InvitedUserResponse.md
 docs/models/JourneyDataResponse.md
@@ -116,7 +118,6 @@ docs/models/KpiSubmissionRequestV2.md
 docs/models/KpiThresholdRule.md
 docs/models/KpiValueAggregatedRequest.md
 docs/models/KpiValueRequest.md
-docs/models/ManagedUserResponse.md
 docs/models/MeteringAndMonitoringStrategy.md
 docs/models/MeteringAndMonitoringStrategyResponse.md
 docs/models/Milestone.md
@@ -150,8 +151,8 @@ docs/models/Organisation.md
 docs/models/OrganisationRequest.md
 docs/models/OrganisationResponse.md
 docs/models/OrganisationType.md
-docs/models/PagedResultOfContributorResult.md
-docs/models/PagedResultOfManagedUserResponse.md
+docs/models/PagedResultOfGroupedUserResult.md
+docs/models/PagedResultOfInvitedUserDetailsResponse.md
 docs/models/PagedResultOfUserNetworkDetailsResponse.md
 docs/models/ProblemDetails.md
 docs/models/RecoveredInput.md
@@ -159,6 +160,8 @@ docs/models/RegisteredAddress.md
 docs/models/RegisteredAddress2.md
 docs/models/RegistrationSource.md
 docs/models/RegistrationSource2.md
+docs/models/RoleMapping.md
+docs/models/RoleMappingsUserResult.md
 docs/models/SendInvitationEmailRequest.md
 docs/models/Soa.md
 docs/models/SoaAssessor.md
@@ -266,7 +269,6 @@ src/HNTAS.Api.Client/Model/ChpInput.cs
 src/HNTAS.Api.Client/Model/CombinedHeatAndPowerSystem.cs
 src/HNTAS.Api.Client/Model/ConfigDefault.cs
 src/HNTAS.Api.Client/Model/ConnectionType.cs
-src/HNTAS.Api.Client/Model/ContributorResult.cs
 src/HNTAS.Api.Client/Model/ContributorRole.cs
 src/HNTAS.Api.Client/Model/CountryAndTerritory.cs
 src/HNTAS.Api.Client/Model/CreateFeedbackRequest.cs
@@ -289,6 +291,7 @@ src/HNTAS.Api.Client/Model/EnumItemResponse.cs
 src/HNTAS.Api.Client/Model/ExistingNetworkRequest.cs
 src/HNTAS.Api.Client/Model/ExistingNetworkResponse.cs
 src/HNTAS.Api.Client/Model/FuelType.cs
+src/HNTAS.Api.Client/Model/GroupedUserResult.cs
 src/HNTAS.Api.Client/Model/HeatNetwork.cs
 src/HNTAS.Api.Client/Model/HeatNetworkConnections.cs
 src/HNTAS.Api.Client/Model/HeatNetworkDashboardResponse.cs
@@ -300,6 +303,7 @@ src/HNTAS.Api.Client/Model/HeatNetworkElementType.cs
 src/HNTAS.Api.Client/Model/HeatNetworkExternalResponse.cs
 src/HNTAS.Api.Client/Model/HeatNetworkInfo.cs
 src/HNTAS.Api.Client/Model/HeatNetworkResponse.cs
+src/HNTAS.Api.Client/Model/HeatNetworkSummaryResponse.cs
 src/HNTAS.Api.Client/Model/HeatNetworkType.cs
 src/HNTAS.Api.Client/Model/HeatNetworkUserResponse.cs
 src/HNTAS.Api.Client/Model/HeatPumpInput.cs
@@ -312,6 +316,7 @@ src/HNTAS.Api.Client/Model/ImportResult.cs
 src/HNTAS.Api.Client/Model/InitialUserRegistrationRequest.cs
 src/HNTAS.Api.Client/Model/Invitation.cs
 src/HNTAS.Api.Client/Model/InvitationStatus.cs
+src/HNTAS.Api.Client/Model/InvitedUserDetailsResponse.cs
 src/HNTAS.Api.Client/Model/InvitedUserRequest.cs
 src/HNTAS.Api.Client/Model/InvitedUserResponse.cs
 src/HNTAS.Api.Client/Model/JourneyDataResponse.cs
@@ -330,7 +335,6 @@ src/HNTAS.Api.Client/Model/KpiSubmissionRequestV2.cs
 src/HNTAS.Api.Client/Model/KpiThresholdRule.cs
 src/HNTAS.Api.Client/Model/KpiValueAggregatedRequest.cs
 src/HNTAS.Api.Client/Model/KpiValueRequest.cs
-src/HNTAS.Api.Client/Model/ManagedUserResponse.cs
 src/HNTAS.Api.Client/Model/MeteringAndMonitoringStrategy.cs
 src/HNTAS.Api.Client/Model/MeteringAndMonitoringStrategyResponse.cs
 src/HNTAS.Api.Client/Model/Milestone.cs
@@ -364,8 +368,8 @@ src/HNTAS.Api.Client/Model/Organisation.cs
 src/HNTAS.Api.Client/Model/OrganisationRequest.cs
 src/HNTAS.Api.Client/Model/OrganisationResponse.cs
 src/HNTAS.Api.Client/Model/OrganisationType.cs
-src/HNTAS.Api.Client/Model/PagedResultOfContributorResult.cs
-src/HNTAS.Api.Client/Model/PagedResultOfManagedUserResponse.cs
+src/HNTAS.Api.Client/Model/PagedResultOfGroupedUserResult.cs
+src/HNTAS.Api.Client/Model/PagedResultOfInvitedUserDetailsResponse.cs
 src/HNTAS.Api.Client/Model/PagedResultOfUserNetworkDetailsResponse.cs
 src/HNTAS.Api.Client/Model/ProblemDetails.cs
 src/HNTAS.Api.Client/Model/RecoveredInput.cs
@@ -373,6 +377,8 @@ src/HNTAS.Api.Client/Model/RegisteredAddress.cs
 src/HNTAS.Api.Client/Model/RegisteredAddress2.cs
 src/HNTAS.Api.Client/Model/RegistrationSource.cs
 src/HNTAS.Api.Client/Model/RegistrationSource2.cs
+src/HNTAS.Api.Client/Model/RoleMapping.cs
+src/HNTAS.Api.Client/Model/RoleMappingsUserResult.cs
 src/HNTAS.Api.Client/Model/SendInvitationEmailRequest.cs
 src/HNTAS.Api.Client/Model/Soa.cs
 src/HNTAS.Api.Client/Model/SoaAssessor.cs

@@ -1,4 +1,5 @@
-﻿@model HNTAS.Web.UI.Models.ECDetailsModel
+﻿@using HNTAS.Api.Client.Model
+@model HNTAS.Web.UI.Models.ECDetailsModel
 
 @{
     ViewData["Title"] = "Primary Energy Centre Coordinates";
@@ -8,7 +9,7 @@
 
     <div class="govuk-grid-row">
         <div class="govuk-grid-column-two-thirds">
-            <span class="govuk-caption-l">Add a heat network</span>
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
             <h1 class="govuk-heading-l">@question</h1>
 
             <p class="govuk-body">

@@ -8,7 +8,7 @@ namespace HNTAS.Web.UI.Authorization
         public static IServiceCollection AddApplicationAuthorization(this IServiceCollection services)
         {
             services.AddScoped<IAuthorizationHandler, RolesHandler>();
-            services.AddScoped<IRoleService, RoleService>();
+            services.AddScoped<IUserCacheService, UserCacheService>();
 
             services.AddAuthorization(options =>
             {

@@ -146,5 +146,6 @@
         public static string SameOrganisationViewModelSessionKey = "SameOrganisationViewModelSessionKey";
 
         public static string NewContributorEmailViewModelSessionKey = "NewContributorEmailViewModelSessionKey";
+        public static string HeatNetworkChangeViewModelSessionKey = "HeatNetworkChangeViewModelSessionKey";
     }
 }

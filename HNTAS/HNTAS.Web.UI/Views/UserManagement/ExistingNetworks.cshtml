@@ -117,8 +117,8 @@
                                 @if (heatNetwork.HeatNetworkType == NullableOfHeatNetworkType.Unset)
                                 {
                                     <td class="govuk-table__cell">
-                                        <a class="govuk-link" href="@Url.Action("HeatNetworkDwellingsCheck", "ExistingHeatNetworkRegistration", new { hnid = heatNetwork.HnId, registrationSource = RegistrationSource.OFGEM })" aria-describedby="@heatNetwork.HnId">
-                                            Register with HNTAS
+                                        <a class="govuk-link" href="@Url.Action("HeatNetworkChangeCheck", "ExistingHeatNetworkRegistration", new { hnid = heatNetwork.HnId, registrationSource = RegistrationSource.OFGEM })" aria-describedby="@heatNetwork.HnId">
+                                            Register with CYHN
                                         </a>
                                     </td>
                                 }

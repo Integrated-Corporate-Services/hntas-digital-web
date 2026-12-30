@@ -6,10 +6,24 @@
 @{
     ViewData["Title"] = "User Account";
     var disabled = Model.HasHntasNetworks ? "" : "dashboard-card--disabled";
-    var userIsRP = Model.UserRoles.Contains(UserRole.ResponsibleParty);
-    var userIsActingRP = Model.InvitedRoles.Contains(ContributorRole.NetworkManager);
-    var userIsContributor = Model.InvitedRoles.Contains(ContributorRole.Contributor);
-    var userIsDesignatedDutyHolder = Model.InvitedRoles.Contains(ContributorRole.DesignatedDutyHolder);
+    var useNewRoleModel = Model.RoleMappings?.Any() == true;
+
+    var userIsRP = useNewRoleModel
+        ? Model.RoleMappings!.Any(r => r.Role == UserRole.ResponsibleParty.ToString())
+        : Model.UserRoles.Contains(UserRole.ResponsibleParty);
+
+    var userIsActingRP = useNewRoleModel
+        ? Model.RoleMappings!.Any(r => r.Role == UserRole.NetworkManager.ToString())
+        : Model.InvitedRoles.Contains(ContributorRole.NetworkManager);
+
+    var userIsContributor = useNewRoleModel
+        ? Model.RoleMappings!.Any(r => r.Role == UserRole.Contributor.ToString())
+        : Model.InvitedRoles.Contains(ContributorRole.Contributor);
+
+    var userIsDesignatedDutyHolder = useNewRoleModel
+        ? Model.RoleMappings!.Any(r => r.Role == UserRole.DesignatedDutyHolder.ToString())
+        : Model.InvitedRoles.Contains(ContributorRole.DesignatedDutyHolder);
+
     var newNetworksLabel = @ViewBag.IsExistingNetworksFeatureEnabled ? "Your heat networks (New build)" : "Your heat networks";
 }
 

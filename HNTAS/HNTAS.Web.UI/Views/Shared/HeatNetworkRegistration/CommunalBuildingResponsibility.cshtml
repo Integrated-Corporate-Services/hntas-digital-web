@@ -1,0 +1,63 @@
+﻿@using HNTAS.Api.Client.Model
+@using HNTAS.Web.UI.Models.HeatNetworkRegistration
+@model CommunalBuildingResponsibilityViewModel
+
+@{
+    ViewData["Title"] = "How many of the new communal building networks are you responsible for beyond the initial connection point – Certify your heat networks with the Heat Network Technical Assurance Scheme (HNTAS)";
+
+    if (!ViewData.ModelState.IsValid)
+    {
+        ViewData["Title"] = "Error: " + ViewData["Title"];
+    }
+
+    var fieldName = nameof(Model.ResponsibleCommunalNetworks);
+    var hasError = ViewData.ModelState.TryGetValue(fieldName, out var state) && state.Errors.Count > 0;
+    string controllerName = Convert.ToString(ViewBag.ControllerName) ?? string.Empty;
+}
+
+<div class="govuk-grid-row">
+    <div class="govuk-grid-column-two-thirds">
+
+        <span class="govuk-caption-l">Add a heat network@(ViewBag.OfgemIdCaption)</span>
+
+        <form asp-controller="@controllerName" asp-action="SaveCommunalBuildingResponsibility" method="post" novalidate>
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" asp-for="MaxAllowedCommunalBuildings" />
+
+            <div class="govuk-form-group @(hasError ? "govuk-form-group--error" : "")">
+                <h1 class="govuk-label-wrapper">
+                    <label class="govuk-label govuk-label--l" for="@fieldName">
+                        How many of the new communal building networks are you responsible for beyond the initial connection point?
+                    </label>
+                </h1>
+
+                <p class="govuk-body">
+                    Within HNTAS, building responsibility means you are designing, constructing or operating network elements within a communal building and not just the supply up to the building.
+                </p>
+
+                <label class="govuk-label" for="@fieldName">
+                    Number of new communal building networks
+                </label>
+
+                @if (hasError)
+                {
+                    <p class="govuk-error-message" id="@(fieldName)-error">
+                        <span class="govuk-visually-hidden">Error:</span> @ViewData.ModelState[fieldName]!.Errors.First().ErrorMessage
+                    </p>
+                }
+
+
+                <input class="govuk-input govuk-input--width-4 @(hasError ? "govuk-input--error" : "")"
+                       id="@fieldName.ToLower()"
+                       name="@fieldName"
+                       type="number"
+                       value="@Model.ResponsibleCommunalNetworks"
+                       aria-describedby="@(hasError ? $"{fieldName}-error" : $"{fieldName}-hint")" />
+            </div>
+
+            <button type="submit" class="govuk-button" data-module="govuk-button">Continue</button>
+        </form>
+
+    </div>
+</div>
