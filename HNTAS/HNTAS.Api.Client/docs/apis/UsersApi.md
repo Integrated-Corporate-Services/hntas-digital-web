@@ -235,44 +235,6 @@ void (empty response body)
 
 [[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
 
-<a id="apiusersiduserdetailspatch"></a>
-# **ApiUsersIdUserDetailsPatch**
-> void ApiUsersIdUserDetailsPatch (string id, UpdateUserDetailsRequest updateUserDetailsRequest)
-
-
-
-
-### Parameters
-
-| Name | Type | Description | Notes |
-|------|------|-------------|-------|
-| **id** | **string** |  |  |
-| **updateUserDetailsRequest** | [**UpdateUserDetailsRequest**](UpdateUserDetailsRequest.md) |  |  |
-
-### Return type
-
-void (empty response body)
-
-### Authorization
-
-[Bearer](../README.md#Bearer)
-
-### HTTP request headers
-
- - **Content-Type**: application/json, application/*+json
- - **Accept**: text/plain, application/json, text/json
-
-
-### HTTP response details
-| Status code | Description | Response headers |
-|-------------|-------------|------------------|
-| **204** | No Content |  -  |
-| **400** | Bad Request |  -  |
-| **404** | Not Found |  -  |
-| **500** | Internal Server Error |  -  |
-
-[[Back to top]](#) [[Back to API list]](../../README.md#documentation-for-api-endpoints) [[Back to Model list]](../../README.md#documentation-for-models) [[Back to README]](../../README.md)
-
 <a id="apiusersinitialentrypost"></a>
 # **ApiUsersInitialEntryPost**
 > string ApiUsersInitialEntryPost (InitialUserRegistrationRequest initialUserRegistrationRequest)
