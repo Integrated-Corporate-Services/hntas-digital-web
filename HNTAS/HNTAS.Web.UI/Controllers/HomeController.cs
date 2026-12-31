@@ -118,6 +118,27 @@ public class HomeController : Controller
                     return BadRequest();
                 }
 
+                // Validate invitation email against logged-in user's email
+                if (string.IsNullOrWhiteSpace(email) ||
+                    !string.Equals(
+                        invitation.Email,
+                        email,
+                        StringComparison.OrdinalIgnoreCase))
+                {
+                    _logger.LogWarning(
+                        "Invitation email does not match logged-in user email. InvitationId: {InvitationId}, OneLoginId: {OneLoginId}",
+                        invitationId,
+                        oneLoginId);
+
+                    TempData["ErrorMessage"] =
+                        "This invitation is associated with a different email address. Please sign in with the invited email address.";
+
+                    // Clear the invitation ID from session after successful acceptance.
+                    _sessionHelper.ClearFromSession(HttpContext, SessionKeys.InvitationId);
+
+                    return RedirectToAction("InvitationError", "Home");
+                }
+
                 if (invitation.Status == InvitationStatus.Invited)
                 {
                     _logger.LogInformation("Processing invitation acceptance. InvitationId: {InvitationId}, OneLoginId: {OneLoginId}", invitationId, oneLoginId);
@@ -214,6 +235,11 @@ public class HomeController : Controller
             return View("Error");
 
         return View("Error");
+    }
+
+    public IActionResult InvitationError()
+    {
+        return View();
     }
 
     [HttpGet]
